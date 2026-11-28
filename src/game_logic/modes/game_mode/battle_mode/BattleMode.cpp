@@ -15,8 +15,9 @@
 
 namespace Engine::ECS {
 BattleMode::BattleMode(BattleMessageBus &messageBus, World &world, BattleState battleState,
-                       const CombatActionExecutor executor)
-    : battleModeMessageBus(messageBus), world(world), battleState(std::move(battleState)), executor(executor)
+                       CombatActionExecutor &executor, const TargetResolver &targetResolver)
+    : battleModeMessageBus(messageBus), world(world), battleState(std::move(battleState)), executor(executor),
+      targetResolver(targetResolver)
 {
 	subscribeToEvents();
 	registerSystems();
@@ -32,8 +33,8 @@ void BattleMode::subscribeToEvents()
 
 void BattleMode::registerSystems()
 {
-	systemManager.RegisterSystem<EnemyAISystem>(battleState);
-	systemManager.RegisterSystem<TurnExecutionSystem>(battleState, battleModeMessageBus, executor);
+	systemManager.RegisterSystem<EnemyAISystem>(battleState, targetResolver);
+	systemManager.RegisterSystem<TurnExecutionSystem>(battleState, battleModeMessageBus, executor, targetResolver);
 }
 
 void BattleMode::Update(const float deltaTime)
@@ -58,24 +59,24 @@ void BattleMode::createParties(std::vector<Entity> &partyMembers, std::vector<En
 	    world, {{},
 	            {},
 	            "Fireball",
-	            TargetScope::SINGLE_ENEMY,
+	            TargetScope::SingleEnemy,
 	            {{DamageEffect{.power = 10, .element = ElementType::FIRE, .magical = true}, CostMPEffect{5}}}});
 
 	auto heal =
-	    Prefabs::createSpell(world, {{}, {}, "Heal", TargetScope::SINGLE_ALLY, {{HealingEffect{10}, CostMPEffect{5}}}});
+	    Prefabs::createSpell(world, {{}, {}, "Heal", TargetScope::SingleAlly, {{HealingEffect{10}, CostMPEffect{5}}}});
 
 	auto iceSlash = Prefabs::createCombatSkill(
 	    world, {{},
 	            {},
 	            "Ice Slash",
-	            TargetScope::ALL_ENEMIES,
+	            TargetScope::AllEnemies,
 	            {{DamageEffect{.power = 4, .element = ElementType::WATER, .magical = false}}}});
 
 	auto baseAttack = Prefabs::createBaseAttack(
 	    world, {{},
 	            {},
 	            "Base Attack",
-	            TargetScope::SINGLE_ENEMY,
+	            TargetScope::SingleEnemy,
 	            {{DamageEffect{.power = 10, .element = ElementType::NEUTRAL, .magical = false}}}});
 
 	auto flee = Prefabs::createFlee(world, {{}, {}, "Flee"});

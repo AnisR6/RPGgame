@@ -13,8 +13,9 @@
 #include "game_state/ecs/components/combat/StatsComponent.hpp"
 #include "presentation/screens/battle_screen/BattleScreen.hpp"
 
-BattleController::BattleController(BattleMessageBus &messageBus, Engine::ECS::World &world)
-    : battleMessageBus(messageBus), world(world)
+BattleController::BattleController(BattleMessageBus &messageBus, const Engine::ECS::World &world,
+                                   const Engine::ECS::TargetResolver &targetResolver)
+    : battleMessageBus(messageBus), world(world), targetResolver(targetResolver)
 {
 	messageBus.subscribe<BattleInfoResponse>(
 	    [this](const BattleInfoResponse &response) { updateBattleInfo(response); });
@@ -47,14 +48,16 @@ void BattleController::requestBattleInfo() const
 }
 
 // create entries for UI
-BattleActionMenuEntry BattleController::createActionEntry(const Engine::ECS::Entity actionEntity) const
+BattleActionMenuEntry BattleController::createActionEntry(const Engine::ECS::Entity actionEntity,
+                                                          const Engine::ECS::Entity actor) const
 {
 	if (!world.HasComponent<TargetScopeComponent>(actionEntity)) {
 		throw std::runtime_error("BattleController: Action has no TargetScopeComponent");
 	}
 	auto [name] = world.GetComponent<NameComponent>(actionEntity);
 	auto [targetScope] = world.GetComponent<TargetScopeComponent>(actionEntity);
-	return {.entity = actionEntity, .name = name, .targetScope = targetScope};
+	auto targetGroups = targetResolver.resolve(targetScope, actor, partyMembers, enemies);
+	return {.entity = actionEntity, .name = name, .targetScope = targetScope, .targetGroups = std::move(targetGroups)};
 }
 
 CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS::Entity combatantEntity) const
@@ -143,13 +146,13 @@ void BattleController::setBattleActorMenuDataForBattleScreen() const
 
 	for (const auto knownAction : knownActionsEntities) {
 		if (world.HasComponent<BaseAttackComponent>(knownAction)) {
-			baseAttack = createActionEntry(knownAction);
+			baseAttack = createActionEntry(knownAction, actor);
 		} else if (world.HasComponent<FleeComponent>(knownAction)) {
-			flee = createActionEntry(knownAction);
+			flee = createActionEntry(knownAction, actor);
 		} else if (world.HasComponent<SpellComponent>(knownAction)) {
-			spells.push_back(createActionEntry(knownAction));
+			spells.push_back(createActionEntry(knownAction, actor));
 		} else if (world.HasComponent<CombatSkillComponent>(knownAction)) {
-			skills.push_back(createActionEntry(knownAction));
+			skills.push_back(createActionEntry(knownAction, actor));
 		}
 	}
 

@@ -1,6 +1,6 @@
 #pragma once
 
-enum class TargetScope { SINGLE_ENEMY, ALL_ENEMIES, SINGLE_ALLY, ALL_ALLIES, SELF };
+enum class TargetScope { SingleEnemy, AllEnemies, SingleAlly, AllAllies, Self, SingleDeadAlly, AllDeadAllies };
 
 struct TargetScopeComponent {
 	TargetScope targetScope;

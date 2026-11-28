@@ -33,7 +33,7 @@ void TurnExecutionSystem::startNextAction(const SystemContext &context)
 			continue;
 		}
 
-		if (!TargetResolver::retarget(context, battleState, action)) {
+		if (!targetResolver.retarget(battleState, action)) {
 			++currentActionIndex;
 			continue;
 		}

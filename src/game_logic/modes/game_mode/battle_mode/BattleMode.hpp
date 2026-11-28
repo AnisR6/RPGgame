@@ -3,6 +3,7 @@
 #include "game_logic/mappers/BattleMapper.hpp"
 #include "game_state/ecs/system/combat/battle_state/BattleState.hpp"
 #include "game_state/ecs/system/combat/combat_action/combat_action_executor/CombatActionExecutor.hpp"
+#include "game_state/ecs/system/combat/target_resolver/TargetResolver.hpp"
 #include "game_state/ecs/world/World.hpp"
 
 namespace Engine::ECS {
@@ -12,7 +13,8 @@ class BattleMode {
 	World &world;
 	SystemManager systemManager;
 	BattleState battleState;
-	CombatActionExecutor executor;
+	CombatActionExecutor &executor;
+	const TargetResolver &targetResolver;
 
 	void subscribeToEvents();
 	void registerSystems();
@@ -24,7 +26,8 @@ class BattleMode {
 	void createParties(std::vector<Entity> &partyMembers, std::vector<Entity> &enemies) const;
 
   public:
-	BattleMode(BattleMessageBus &messageBus, World &world, BattleState battleState, CombatActionExecutor executor);
+	BattleMode(BattleMessageBus &messageBus, World &world, BattleState battleState, CombatActionExecutor &executor,
+	           const TargetResolver &targetResolver);
 
 	void startBattle();
 	void Update(float deltaTime);

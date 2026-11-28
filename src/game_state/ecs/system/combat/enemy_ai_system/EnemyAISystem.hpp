@@ -4,7 +4,6 @@
 #include "game_state/ecs/components/combat/EnemyAIComponent.hpp"
 #include "game_state/ecs/components/combat/KnownActionsComponent.hpp"
 #include "game_state/ecs/components/combat/StatsComponent.hpp"
-#include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
 #include "game_state/ecs/system/ISystem.hpp"
 #include "game_state/ecs/system/combat/combat_action/CombatAction.hpp"
 
@@ -19,6 +18,7 @@ namespace Engine::ECS {
 class EnemyAISystem : public ISystem {
   private:
 	BattleState &battleState;
+	const TargetResolver &targetResolver;
 
 	[[nodiscard]] std::vector<CombatAction> possibleActions(const SystemContext &context, Entity actor,
 	                                                        const std::vector<Entity> &knownActions) const;
@@ -33,7 +33,10 @@ class EnemyAISystem : public ISystem {
 	                                         const std::vector<Entity> &knownActions, const StatsComponent &actorStats);
 
   public:
-	explicit EnemyAISystem(BattleState &battleState) : battleState(battleState) {}
+	EnemyAISystem(BattleState &battleState, const TargetResolver &targetResolver)
+	    : battleState(battleState), targetResolver(targetResolver)
+	{
+	}
 
 	void Update(SystemContext &context, float deltaTime) override
 	{

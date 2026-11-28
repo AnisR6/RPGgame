@@ -3,8 +3,6 @@
 #include "../target_resolver/TargetResolver.hpp"
 #include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
 
-#include <algorithm>
-
 namespace Engine::ECS {
 
 std::vector<CombatAction> EnemyAISystem::possibleActions(const SystemContext &context, const Entity actor,
@@ -15,10 +13,10 @@ std::vector<CombatAction> EnemyAISystem::possibleActions(const SystemContext &co
 		const auto targetScope = context.GetComponent<TargetScopeComponent>(action).targetScope;
 
 		// the allies and enemies are seen from the actor's perspective
-		const auto targetGroups = TargetResolver::resolve(targetScope, actor, battleState.turnOrderState.enemyEntities,
-		                                                  battleState.turnOrderState.playerPartyEntities);
+		const auto targetGroups = targetResolver.resolve(targetScope, actor, battleState.turnOrderState.enemyEntities,
+		                                                 battleState.turnOrderState.playerPartyEntities);
 
-		for (const auto targets : targetGroups) {
+		for (const auto &targets : targetGroups) {
 			posActions.push_back({.actorEntity = actor, .targetEntities = targets, .actionEntity = action});
 		}
 	}

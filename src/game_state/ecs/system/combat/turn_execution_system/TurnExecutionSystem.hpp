@@ -2,7 +2,6 @@
 #include "../combat_action/combat_action_executor/CombatActionExecutor.hpp"
 #include "BattleOutcomeEvaluator.hpp"
 #include "application/bus/BattleMessageBus.hpp"
-#include "game_state/ecs/components/combat/DeadComponent.hpp"
 #include "game_state/ecs/system/ISystem.hpp"
 #include "game_state/ecs/system/combat/battle_state/BattleState.hpp"
 #include "game_state/ecs/system/combat/death_system/DeathSystem.hpp"
@@ -19,6 +18,7 @@ class TurnExecutionSystem : public ISystem {
 	BattleState &battleState;
 	BattleMessageBus &battleMessageBus;
 	CombatActionExecutor &executor;
+	const TargetResolver &targetResolver;
 	ExecutionState executionState = ExecutionState::Idle;
 	bool dialogFinished = false;
 	bool animationFinished = false;
@@ -31,8 +31,9 @@ class TurnExecutionSystem : public ISystem {
 	void finishBattle(BattleOutcome outcome);
 
   public:
-	TurnExecutionSystem(BattleState &battleState, BattleMessageBus &messageBus, CombatActionExecutor &executor)
-	    : battleState(battleState), battleMessageBus(messageBus), executor(executor)
+	TurnExecutionSystem(BattleState &battleState, BattleMessageBus &messageBus, CombatActionExecutor &executor,
+	                    const TargetResolver &targetResolver)
+	    : battleState(battleState), battleMessageBus(messageBus), executor(executor), targetResolver(targetResolver)
 	{
 		battleMessageBus.subscribe<ShowBattleDialogFinished>([this](const ShowBattleDialogFinished &) {
 			if (executionState == ExecutionState::ShowDialog) {
@@ -79,7 +80,7 @@ class TurnExecutionSystem : public ISystem {
 			// check if actor is still alive before executing their action
 			const CombatAction &action = actions.at(currentActionIndex);
 
-			executor.execute(action);
+			executor.execute(action, ExecutionMode::Execute);
 
 			const auto &partyMembers = battleState.turnOrderState.playerPartyEntities;
 			const auto &enemies = battleState.turnOrderState.enemyEntities;

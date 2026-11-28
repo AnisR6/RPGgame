@@ -1,45 +1,92 @@
 #include "CombatActionExecutor.hpp"
-
 #include "game_state/ecs/components/combat/StatsComponent.hpp"
 
-void CombatActionExecutor::execute(CombatAction action)
+ActionResult CombatActionExecutor::execute(const CombatAction &action, const ExecutionMode executionMode)
 {
-	const auto &[actionEffects] = world.GetComponent<ActionEffectsComponent>(action.actionEntity);
-	for (const auto &effect : actionEffects) {
-		std::visit([this, &action](const auto &concreteEffect) { applyEffect(concreteEffect, action); }, effect);
+	const auto &actionEffects = world.GetComponent<ActionEffectsComponent>(action.actionEntity);
+	if (executionMode == ExecutionMode::Simulate) {
+		auto copiedActorStats = getStats(action.actorEntity);
+
+		std::vector<StatsComponent> copiedTargetStats;
+		copiedTargetStats.reserve(action.targetEntities.size());
+
+		std::vector<std::reference_wrapper<StatsComponent>> targetStats;
+		targetStats.reserve(action.targetEntities.size());
+
+		for (const auto targetEntity : action.targetEntities) {
+			if (targetEntity == action.actorEntity) {
+				targetStats.emplace_back(copiedActorStats);
+			} else {
+				copiedTargetStats.push_back(getStats(targetEntity));
+				targetStats.emplace_back(copiedTargetStats.back());
+			}
+		}
+
+		const StatsContext copiedStatsContext{.actorStats = copiedActorStats, .targetStats = targetStats};
+		return applyEffects(actionEffects, copiedStatsContext);
 	}
+	if (executionMode == ExecutionMode::Execute) {
+		auto &originalActorStats = getStats(action.actorEntity);
+
+		std::vector<std::reference_wrapper<StatsComponent>> targetStats;
+		targetStats.reserve(action.targetEntities.size());
+		for (auto &target : action.targetEntities) {
+			targetStats.emplace_back(world.GetComponent<StatsComponent>(target));
+		}
+
+		const StatsContext originalStatsContext{.actorStats = originalActorStats, .targetStats = targetStats};
+		return applyEffects(actionEffects, originalStatsContext);
+	}
+	return {};
 }
 
-void CombatActionExecutor::applyEffect(const DamageEffect &effect, const CombatAction &action) const
+ActionResult CombatActionExecutor::applyEffects(const ActionEffectsComponent &actionEffectsComponent,
+                                                const StatsContext &statsContext)
 {
-	const auto &actorStats = getStats(action.actorEntity);
-
-	for (const auto target : action.targetEntities) {
-		auto &targetStats = getStats(target);
-		const auto damage = effect.magical ? effect.power + actorStats.magic - targetStats.resistance
-		                                   : effect.power + actorStats.attack - targetStats.defense;
-		targetStats.currHP = std::max(0, targetStats.currHP - std::max(0, damage));
+	ActionResult result;
+	for (const auto &effect : actionEffectsComponent.actionEffects) {
+		result.push_back(std::visit(
+		    [&statsContext](const auto &concreteEffect) { return applyEffect(concreteEffect, statsContext); }, effect));
 	}
+	return result;
 }
 
-void CombatActionExecutor::applyEffect(const HealingEffect &effect, const CombatAction &action) const
+EffectResult CombatActionExecutor::applyEffect(const DamageEffect &effect, const StatsContext &statsContext)
 {
-	const auto &actorStats = getStats(action.actorEntity);
-
-	for (const auto target : action.targetEntities) {
-		auto &targetStats = getStats(target);
-		const auto healingPower = effect.power + actorStats.magic;
-		targetStats.currHP = std::min(targetStats.maxHP, targetStats.currHP + healingPower);
+	for (auto &singleTargetStats : statsContext.targetStats) {
+		const auto damage = effect.magical
+		                        ? effect.power + statsContext.actorStats.magic - singleTargetStats.get().resistance
+		                        : effect.power + statsContext.actorStats.attack - singleTargetStats.get().defense;
+		singleTargetStats.get().currHP = std::max(0, singleTargetStats.get().currHP - std::max(0, damage));
 	}
+
+	return DamageEffectResult{};
 }
 
-void CombatActionExecutor::applyEffect(const CostMPEffect &effect, const CombatAction &action) const
+EffectResult CombatActionExecutor::applyEffect(const HealingEffect &effect, const StatsContext &statsContext)
 {
-	auto &actorStats = getStats(action.actorEntity);
+
+	for (auto &singleTargetStats : statsContext.targetStats) {
+		const auto healingPower = effect.power + statsContext.actorStats.magic;
+		singleTargetStats.get().currHP =
+		    std::min(singleTargetStats.get().maxHP, singleTargetStats.get().currHP + healingPower);
+	}
+	return HealingEffectResult{};
+}
+
+EffectResult CombatActionExecutor::applyEffect(const CostMPEffect &effect, const StatsContext &statsContext)
+{
+	auto &actorStats = statsContext.actorStats;
 	actorStats.currMP = std::max(0, actorStats.currMP - effect.mpCost);
+	return CostMPEffectResult{};
 }
 
-StatsComponent &CombatActionExecutor::getStats(const Engine::ECS::Entity combatantEntity) const
+StatsComponent &CombatActionExecutor::getStats(const Engine::ECS::Entity combatantEntity)
+{
+	return world.GetComponent<StatsComponent>(combatantEntity);
+}
+
+const StatsComponent &CombatActionExecutor::getStats(const Engine::ECS::Entity combatantEntity) const
 {
 	return world.GetComponent<StatsComponent>(combatantEntity);
 }

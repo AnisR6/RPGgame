@@ -22,14 +22,14 @@ class BattleScreen : public Screen {
 	std::unique_ptr<Widget> createSubMenu(const std::vector<BattleActionMenuEntry> &entries);
 
 	std::unique_ptr<Widget>
-	createTargetMenu(TargetScope targetScope,
+	createTargetMenu(TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
 	                 const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected);
 
 	void selectAction(const BattleActionMenuEntry &action);
 	void showMain();
 	void showSpellMenu();
 	void showSkillMenu();
-	void showTargetMenu(TargetScope targetScope,
+	void showTargetMenu(TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
 	                    const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected);
 
 	[[nodiscard]] std::optional<std::string> getTargetLabel(TargetScope scope,
