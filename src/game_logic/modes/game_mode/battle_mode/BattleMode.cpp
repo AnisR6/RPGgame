@@ -131,6 +131,7 @@ void BattleMode::handleBattleInfoRequest() const
 
 void BattleMode::handleCombatActionRequest(const CombatActionRequest &combatActionRequest)
 {
+	const auto &combatAction = combatActionRequest.combatAction;
 	if (battleState.battlePhaseState.currentPhase != BattlePhase::PlayerTurn) {
 		return;
 	}
@@ -142,13 +143,11 @@ void BattleMode::handleCombatActionRequest(const CombatActionRequest &combatActi
 	}
 	const Entity currentActor = turnOrder.playerPartyEntities.at(turnOrder.currentActorIndex);
 
-	if (currentActor != combatActionRequest.actorEntity) {
+	if (currentActor != combatAction.actorEntity) {
 		return;
 	}
 
-	const CombatAction action = BattleMapper::mapToCombatAction(combatActionRequest);
-
-	battleState.roundActionsState.roundActions.push_back(action);
+	battleState.roundActionsState.roundActions.push_back(combatAction);
 
 	turnOrder.currentActorIndex = TurnOrderUtils::findNextLivingPartyMemberIndex(
 	    battleState.turnOrderState.playerPartyEntities, turnOrder.currentActorIndex + 1, world);

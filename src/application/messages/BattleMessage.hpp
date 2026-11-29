@@ -1,12 +1,12 @@
 #pragma once
 #include "game_state/ecs/entity/Entity.hpp"
+#include "game_state/ecs/system/combat/combat_action/ActionResult.hpp"
+#include "game_state/ecs/system/combat/combat_action/CombatAction.hpp"
 
 #include <string>
 #include <variant>
 #include <vector>
 
-// this request gets all spells, skills, items in inventory, etc.
-// when the battle starts
 struct BattleInfoRequest {};
 
 struct BattleInfoResponse {
@@ -16,15 +16,15 @@ struct BattleInfoResponse {
 };
 
 struct CombatActionRequest {
-	Engine::ECS::Entity actorEntity;
-	std::vector<Engine::ECS::Entity> targetEntities;
-	Engine::ECS::Entity actionEntity;
+	CombatAction combatAction;
 };
 
-struct ShowBattleDialogRequest {
-	Engine::ECS::Entity actorEntity;
-	Engine::ECS::Entity actionEntity;
-	std::vector<Engine::ECS::Entity> targetEntities;
+struct ShowPreActionDialogRequest {
+	CombatAction combatAction;
+};
+
+struct ShowPostActionDialogRequest {
+	ActionResult actionResult;
 };
 
 struct ShowPreActionDialogFinished {};
@@ -32,15 +32,14 @@ struct ShowPreActionDialogFinished {};
 struct ShowPostActionDialogFinished {};
 
 struct PlayBattleAnimationRequest {
-	Engine::ECS::Entity actorEntity;
-	Engine::ECS::Entity actionEntity;
-	std::vector<Engine::ECS::Entity> targetEntities;
+	CombatAction combatAction;
 };
 
 struct PlayBattleAnimationFinished {};
 
 struct PlayerTurnStarted {};
 
-using BattleMessage = std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowBattleDialogRequest,
-                                   ShowPostActionDialogFinished, ShowPreActionDialogFinished,
-                                   PlayBattleAnimationRequest, PlayBattleAnimationFinished, PlayerTurnStarted>;
+using BattleMessage =
+    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowPreActionDialogRequest,
+                 ShowPostActionDialogRequest, ShowPostActionDialogFinished, ShowPreActionDialogFinished,
+                 PlayBattleAnimationRequest, PlayBattleAnimationFinished, PlayerTurnStarted>;

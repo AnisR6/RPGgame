@@ -26,9 +26,10 @@ class BattleController {
 	                                                      Engine::ECS::Entity actor) const;
 	[[nodiscard]] CombatantMenuEntry createCombatantMenuEntry(Engine::ECS::Entity combatantEntity) const;
 
-	void showPreActionDialog(const ShowBattleDialogRequest &request) const;
-	void showPostActionDialog(const ActionResult &actionResult) const;
-	void displayMessageInBattleScreen(const std::string &message) const;
+	void showPreActionDialog(const ShowPreActionDialogRequest &request) const;
+	void showPostActionDialog(const ShowPostActionDialogRequest &request) const;
+	static void displayMessageInBattleScreen(const std::vector<std::string> &messages,
+	                                         const std::function<void()> &onFinished);
 
 	void playBattleAnimation(const PlayBattleAnimationRequest &request) const;
 

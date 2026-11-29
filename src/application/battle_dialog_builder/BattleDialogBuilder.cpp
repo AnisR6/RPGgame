@@ -1,35 +1,60 @@
 #include "BattleDialogBuilder.hpp"
 
+#include "game_state/ecs/components/NameComponent.hpp"
+#include "game_state/ecs/components/combat/SpellComponent.hpp"
+#include "game_state/ecs/system/combat/combat_action/CombatAction.hpp"
+#include "game_state/ecs/world/World.hpp"
+
 namespace BattleDialogBuilder {
 
 namespace {
-std::string buildEffectDialog(const DamageEffectResult &effectResult)
+std::vector<std::string> buildEffectDialog(const Engine::ECS::World &world, const DamageEffectResult &effectResult)
 {
-	// targetName should not be part of DamageEffectResult
-	std::string message;
-	message +=
-	    "Does " + std::to_string(effectResult.dealtDamage) + " points of damage to the " + effectResult.targetName;
+	std::vector<std::string> messages;
+	for (const auto &outcome : effectResult.outcomes) {
+		std::string message;
+		const auto targetName = world.GetComponent<NameComponent>(outcome.targetEntity).name;
 
-	if (effectResult.gotKilled) {
-		message += "The " + effectResult.targetName + " is defeated.";
+		message += targetName + " takes " + std::to_string(outcome.dealtDamage) + " points of damage.";
+
+		if (outcome.gotKilled) {
+			message += " " + targetName + " is defeated.";
+		}
+		messages.push_back(message);
 	}
-	return message;
+	return messages;
 }
 
-std::string buildEffectDialog(const HealingEffectResult &effectResult)
+std::vector<std::string> buildEffectDialog(const Engine::ECS::World &world, const HealingEffectResult &effectResult)
 {
-	return "";
+	std::vector<std::string> messages;
+	for (const auto &outcome : effectResult.outcomes) {
+		std::string message;
+		const auto &targetName = world.GetComponent<NameComponent>(outcome.targetEntity).name;
+		message += targetName + " recovers " + std::to_string(outcome.healedHP) + " HP.";
+		messages.push_back(message);
+	}
+	return messages;
 }
 
-std::string buildEffectDialog(const CostMPEffectResult &effectResult)
+std::vector<std::string> buildEffectDialog(const Engine::ECS::World &world, const CostMPEffectResult &effectResult)
 {
-	return "";
+	return {};
 }
 } // namespace
 
-std::string buildPreActionDialog(const std::string &actorName, const std::string &actionVerb,
-                                 const std::string &actionName, const std::vector<std::string> &targetNames)
+std::string buildPreActionDialog(const Engine::ECS::World &world, const CombatAction &combatAction)
 {
+	auto &actorName = world.GetComponent<NameComponent>(combatAction.actorEntity).name;
+	const auto &actionName = world.GetComponent<NameComponent>(combatAction.actionEntity).name;
+	const auto actionVerb = world.HasComponent<SpellComponent>(combatAction.actionEntity) ? "casts" : "uses";
+
+	std::vector<std::string> targetNames;
+	targetNames.reserve(combatAction.targetEntities.size());
+	for (const auto target : combatAction.targetEntities) {
+		targetNames.emplace_back(world.GetComponent<NameComponent>(target).name);
+	}
+
 	std::string message = actorName + " " + actionVerb + " " + actionName;
 	if (!targetNames.empty()) {
 		message += " on ";
@@ -47,12 +72,18 @@ std::string buildPreActionDialog(const std::string &actorName, const std::string
 	return message;
 }
 
-std::vector<std::string> buildPostActionDialog(const ActionResult &actionResult)
+std::vector<std::string> buildPostActionDialog(const Engine::ECS::World &world, const ActionResult &actionResult)
 {
 	std::vector<std::string> messages;
 	messages.reserve(actionResult.size());
 	for (const auto &effectResult : actionResult) {
-		messages.push_back(std::visit([](const auto &result) { return buildEffectDialog(result); }, effectResult));
+		std::visit(
+		    [&world, &messages](const auto &result) {
+			    for (auto &message : buildEffectDialog(world, result)) {
+				    messages.push_back(std::move(message));
+			    }
+		    },
+		    effectResult);
 	}
 	return messages;
 }

@@ -7,9 +7,14 @@
 
 enum class ExecutionMode { Execute, Simulate };
 
+struct CombatantStatsRef {
+	Engine::ECS::Entity combatantEntity;
+	StatsComponent &stats;
+};
+
 struct StatsContext {
-	StatsComponent &actorStats;
-	std::vector<std::reference_wrapper<StatsComponent>> &targetStats;
+	CombatantStatsRef actor;
+	std::vector<CombatantStatsRef> targets;
 };
 
 class CombatActionExecutor {

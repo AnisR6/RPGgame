@@ -1,9 +1,6 @@
 #include "BattleController.hpp"
 
 #include "application/battle_dialog_builder/BattleDialogBuilder.hpp"
-
-#include <utility>
-
 #include "application/messages/BattleMessage.hpp"
 #include "game_state/ecs/components/NameComponent.hpp"
 #include "game_state/ecs/components/combat/BaseAttackComponent.hpp"
@@ -14,6 +11,7 @@
 #include "game_state/ecs/components/combat/SpellComponent.hpp"
 #include "game_state/ecs/components/combat/StatsComponent.hpp"
 #include "presentation/screens/battle_screen/BattleScreen.hpp"
+#include <stdexcept>
 
 BattleController::BattleController(BattleMessageBus &messageBus, const Engine::ECS::World &world,
                                    const Engine::ECS::TargetResolver &targetResolver)
@@ -22,12 +20,13 @@ BattleController::BattleController(BattleMessageBus &messageBus, const Engine::E
 	messageBus.subscribe<BattleInfoResponse>(
 	    [this](const BattleInfoResponse &response) { updateBattleInfo(response); });
 
-	messageBus.subscribe<ShowBattleDialogRequest>(
-	    [this](const ShowBattleDialogRequest &request) { showPreActionDialog(request); });
+	messageBus.subscribe<ShowPreActionDialogRequest>(
+	    [this](const ShowPreActionDialogRequest &request) { showPreActionDialog(request); });
 
 	messageBus.subscribe<PlayBattleAnimationRequest>(
 	    [this](const PlayBattleAnimationRequest &request) { playBattleAnimation(request); });
-	;
+	messageBus.subscribe<ShowPostActionDialogRequest>(
+	    [this](const ShowPostActionDialogRequest &request) { showPostActionDialog(request); });
 	messageBus.subscribe<PlayerTurnStarted>([this](const PlayerTurnStarted &) { requestBattleInfo(); });
 }
 
@@ -75,33 +74,22 @@ CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS:
 	        .isDead = world.HasComponent<DeadComponent>(combatantEntity)};
 }
 
-void BattleController::showPreActionDialog(const ShowBattleDialogRequest &request) const
+void BattleController::showPreActionDialog(const ShowPreActionDialogRequest &request) const
 {
-	const auto &actorName = world.GetComponent<NameComponent>(request.actorEntity).name;
-	const auto &actionName = world.GetComponent<NameComponent>(request.actionEntity).name;
-	const auto actionVerb = world.HasComponent<SpellComponent>(request.actionEntity) ? "casts" : "uses";
-	std::vector<std::string> targetNames;
-	targetNames.reserve(request.targetEntities.size());
-	for (const auto target : request.targetEntities) {
-		targetNames.emplace_back(world.GetComponent<NameComponent>(target).name);
-	}
-	const auto &message = BattleDialogBuilder::buildPreActionDialog(actorName, actionVerb, actionName, targetNames);
-	displayMessageInBattleScreen(message);
+	const auto &message = BattleDialogBuilder::buildPreActionDialog(world, request.combatAction);
+	displayMessageInBattleScreen({message}, [this]() { battleMessageBus.publish(ShowPreActionDialogFinished{}); });
 }
 
-void BattleController::showPostActionDialog(const ActionResult &actionResult) const
+void BattleController::showPostActionDialog(const ShowPostActionDialogRequest &request) const
 {
-	const std::vector<std::string> &messages = BattleDialogBuilder::buildPostActionDialog(actionResult);
-	for (const auto &message : messages) {
-		displayMessageInBattleScreen(message);
-	}
+	const std::vector<std::string> &messages = BattleDialogBuilder::buildPostActionDialog(world, request.actionResult);
+	displayMessageInBattleScreen(messages, [this]() { battleMessageBus.publish(ShowPostActionDialogFinished{}); });
 }
 
-// TODO: ShowBattleDialogFinished should not be published after every single message but every last
-void BattleController::displayMessageInBattleScreen(const std::string &message) const
+void BattleController::displayMessageInBattleScreen(const std::vector<std::string> &messages,
+                                                    const std::function<void()> &onFinished)
 {
-	BattleScreen::getInstance().showBattleDialog(message,
-	                                             [this]() { battleMessageBus.publish(ShowPreActionDialogFinished{}); });
+	BattleScreen::getInstance().showBattleDialog(messages, [onFinished]() { onFinished(); });
 }
 
 void BattleController::playBattleAnimation(const PlayBattleAnimationRequest &request) const
@@ -128,12 +116,12 @@ void BattleController::setBattleInfoForBattleScreen() const
 
 void BattleController::setCallbacksForBattleScreen()
 {
-	callbacks.onActionSelected = [this](std::vector<Engine::ECS::Entity> targetEntities,
+	callbacks.onActionSelected = [this](const std::vector<Engine::ECS::Entity> &targetEntities,
 	                                    const Engine::ECS::Entity actionEntity) {
 		const auto actor = partyMembers.at(currentActorIndex);
 
 		battleMessageBus.publish(CombatActionRequest{
-		    .actorEntity = actor, .targetEntities = std::move(targetEntities), .actionEntity = actionEntity});
+		    {.actorEntity = actor, .targetEntities = targetEntities, .actionEntity = actionEntity}});
 	};
 
 	BattleScreen::getInstance().setCallbacks(std::move(callbacks));
@@ -141,8 +129,8 @@ void BattleController::setCallbacksForBattleScreen()
 
 void BattleController::setBattleActorMenuDataForBattleScreen() const
 {
-	const auto actor = partyMembers.at(currentActorIndex);
-	const auto knownActionsEntities = world.GetComponent<KnownActionsComponent>(actor).knownActionEntities;
+	const auto &actor = partyMembers.at(currentActorIndex);
+	const auto &knownActionsEntities = world.GetComponent<KnownActionsComponent>(actor).knownActionEntities;
 
 	std::optional<BattleActionMenuEntry> baseAttack;
 	std::optional<BattleActionMenuEntry> flee;
@@ -161,12 +149,10 @@ void BattleController::setBattleActorMenuDataForBattleScreen() const
 		}
 	}
 
-	BattleActorMenuData data{
-	    .baseAttack = baseAttack,
-	    .flee = flee,
-	    .spells = spells,
-	    .skills = skills,
-	};
+	BattleActorMenuData data{.baseAttack = std::move(baseAttack),
+	                         .flee = std::move(flee),
+	                         .spells = std::move(spells),
+	                         .skills = std::move(skills)};
 
 	BattleScreen::getInstance().setBattleActorMenuData(std::move(data));
 }

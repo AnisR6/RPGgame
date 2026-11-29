@@ -198,18 +198,39 @@ void BattleScreen::showTargetMenu(const TargetScope targetScope,
 	setRootWidget(createTargetMenu(targetScope, targetGroups, onTargetSelected));
 }
 
-void BattleScreen::showBattleDialog(const std::string &battleDialogMessage, std::function<void()> onFinished)
+void BattleScreen::showBattleDialog(std::vector<std::string> messages, std::function<void()> onFinished)
 {
-	setRootWidget(menu(padding(8.f, column(children(text(battleDialogMessage, 28, sf::Color::White),
+	battleDialogMessages = std::move(messages);
+	onDialogFinished = std::move(onFinished);
+	currentMessageIndex = 0;
+	renderBattleDialog();
+}
 
-	                                                button(onPressed([this, onFinished = std::move(onFinished)]() {
-		                                                       if (const auto callback = onFinished) {
-			                                                       callback();
-		                                                       } else {
-			                                                       showMain();
-		                                                       }
-	                                                       }),
-	                                                       padding(8.f, text("Continue", 20, sf::Color::White)))
+void BattleScreen::renderBattleDialog()
+{
 
-	                                                    )))));
+	setRootWidget(
+	    menu(padding(8.f, column(children(text(battleDialogMessages.at(currentMessageIndex), 28, sf::Color::White),
+	                                      button(onPressed([this]() { advanceBattleDialog(); }),
+	                                             padding(8.f, text("Continue", 20, sf::Color::White)))
+
+	                                          )))));
+}
+
+void BattleScreen::advanceBattleDialog()
+{
+	++currentMessageIndex;
+	if (currentMessageIndex < battleDialogMessages.size()) {
+		renderBattleDialog();
+		return;
+	}
+
+	battleDialogMessages.clear();
+	currentMessageIndex = 0;
+
+	if (const auto callback = std::move(onDialogFinished)) {
+		callback();
+	} else {
+		showMain();
+	}
 }

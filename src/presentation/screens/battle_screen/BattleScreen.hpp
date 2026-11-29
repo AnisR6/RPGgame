@@ -13,6 +13,10 @@ class BattleScreen : public Screen {
 	std::vector<CombatantMenuEntry> enemies;
 	std::size_t currentPartyMemberIndex = 0;
 
+	std::vector<std::string> battleDialogMessages;
+	std::size_t currentMessageIndex = 0;
+	std::function<void()> onDialogFinished;
+
 	BattleActorMenuData battleActorMenuData;
 
 	BattleMenuCallbacks callbacks;
@@ -42,7 +46,9 @@ class BattleScreen : public Screen {
 	                   std::size_t partyMemberIndex);
 	void setBattleActorMenuData(BattleActorMenuData data);
 
-	void showBattleDialog(const std::string &battleDialogMessage, std::function<void()> onFinished);
+	void showBattleDialog(std::vector<std::string> messages, std::function<void()> onFinished);
+	void renderBattleDialog();
+	void advanceBattleDialog();
 	void playBattleAnimation();
 
 	BattleScreen(const BattleScreen &) = delete;

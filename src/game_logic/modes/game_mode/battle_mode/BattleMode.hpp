@@ -1,6 +1,5 @@
 #pragma once
 #include "application/bus/BattleMessageBus.hpp"
-#include "game_logic/mappers/BattleMapper.hpp"
 #include "game_state/ecs/system/combat/battle_state/BattleState.hpp"
 #include "game_state/ecs/system/combat/combat_action/combat_action_executor/CombatActionExecutor.hpp"
 #include "game_state/ecs/system/combat/target_resolver/TargetResolver.hpp"

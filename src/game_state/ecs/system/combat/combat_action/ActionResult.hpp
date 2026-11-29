@@ -1,19 +1,30 @@
 #pragma once
-#include <string>
+#include "game_state/ecs/entity/Entity.hpp"
 #include <variant>
 #include <vector>
 
+struct DamageOutcome {
+	Engine::ECS::Entity targetEntity;
+	int dealtDamage{};
+	bool gotKilled{};
+};
+
+struct HealingOutcome {
+	Engine::ECS::Entity targetEntity;
+	int healedHP{};
+};
+
 struct DamageEffectResult {
-	std::string targetName;
-	int dealtDamage;
-	bool gotKilled;
+	std::vector<DamageOutcome> outcomes;
 };
 
 struct HealingEffectResult {
-	int healedHP;
+	std::vector<HealingOutcome> outcomes;
 };
 
-struct CostMPEffectResult {};
+struct CostMPEffectResult {
+	int consumedMP;
+};
 
 using EffectResult = std::variant<DamageEffectResult, HealingEffectResult, CostMPEffectResult>;
 
