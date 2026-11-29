@@ -1,5 +1,7 @@
 #include "BattleController.hpp"
 
+#include "application/battle_dialog_builder/BattleDialogBuilder.hpp"
+
 #include <utility>
 
 #include "application/messages/BattleMessage.hpp"
@@ -21,7 +23,7 @@ BattleController::BattleController(BattleMessageBus &messageBus, const Engine::E
 	    [this](const BattleInfoResponse &response) { updateBattleInfo(response); });
 
 	messageBus.subscribe<ShowBattleDialogRequest>(
-	    [this](const ShowBattleDialogRequest &request) { showBattleDialog(request); });
+	    [this](const ShowBattleDialogRequest &request) { showPreActionDialog(request); });
 
 	messageBus.subscribe<PlayBattleAnimationRequest>(
 	    [this](const PlayBattleAnimationRequest &request) { playBattleAnimation(request); });
@@ -73,30 +75,33 @@ CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS:
 	        .isDead = world.HasComponent<DeadComponent>(combatantEntity)};
 }
 
-void BattleController::showBattleDialog(const ShowBattleDialogRequest &request) const
+void BattleController::showPreActionDialog(const ShowBattleDialogRequest &request) const
 {
 	const auto &actorName = world.GetComponent<NameComponent>(request.actorEntity).name;
 	const auto &actionName = world.GetComponent<NameComponent>(request.actionEntity).name;
-
-	std::string message = actorName + " uses " + actionName;
-
-	if (!request.targetEntities.empty()) {
-		message += " on ";
-		for (std::size_t i = 0; i < request.targetEntities.size(); ++i) {
-			if (i > 0 && i != request.targetEntities.size() - 1) {
-				message += ", ";
-			}
-			if (i > 0 && i == request.targetEntities.size() - 1) {
-				message += " and ";
-			}
-			message += world.GetComponent<NameComponent>(request.targetEntities.at(i)).name;
-		}
+	const auto actionVerb = world.HasComponent<SpellComponent>(request.actionEntity) ? "casts" : "uses";
+	std::vector<std::string> targetNames;
+	targetNames.reserve(request.targetEntities.size());
+	for (const auto target : request.targetEntities) {
+		targetNames.emplace_back(world.GetComponent<NameComponent>(target).name);
 	}
-	message += '.';
+	const auto &message = BattleDialogBuilder::buildPreActionDialog(actorName, actionVerb, actionName, targetNames);
+	displayMessageInBattleScreen(message);
+}
 
-	// TODO: add a DialogManager later for more complex messages
+void BattleController::showPostActionDialog(const ActionResult &actionResult) const
+{
+	const std::vector<std::string> &messages = BattleDialogBuilder::buildPostActionDialog(actionResult);
+	for (const auto &message : messages) {
+		displayMessageInBattleScreen(message);
+	}
+}
+
+// TODO: ShowBattleDialogFinished should not be published after every single message but every last
+void BattleController::displayMessageInBattleScreen(const std::string &message) const
+{
 	BattleScreen::getInstance().showBattleDialog(message,
-	                                             [this]() { battleMessageBus.publish(ShowBattleDialogFinished{}); });
+	                                             [this]() { battleMessageBus.publish(ShowPreActionDialogFinished{}); });
 }
 
 void BattleController::playBattleAnimation(const PlayBattleAnimationRequest &request) const

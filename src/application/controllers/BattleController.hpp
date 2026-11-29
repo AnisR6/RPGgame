@@ -4,6 +4,7 @@
 #include "application/callbacks/BattleMenuCallbacks.hpp"
 #include "application/menu_entries/BattleActionMenuEntry.hpp"
 #include "application/menu_entries/CombatantMenuEntry.hpp"
+#include "game_state/ecs/system/combat/combat_action/ActionResult.hpp"
 #include "game_state/ecs/world/World.hpp"
 
 class BattleController {
@@ -25,7 +26,10 @@ class BattleController {
 	                                                      Engine::ECS::Entity actor) const;
 	[[nodiscard]] CombatantMenuEntry createCombatantMenuEntry(Engine::ECS::Entity combatantEntity) const;
 
-	void showBattleDialog(const ShowBattleDialogRequest &request) const;
+	void showPreActionDialog(const ShowBattleDialogRequest &request) const;
+	void showPostActionDialog(const ActionResult &actionResult) const;
+	void displayMessageInBattleScreen(const std::string &message) const;
+
 	void playBattleAnimation(const PlayBattleAnimationRequest &request) const;
 
   public:

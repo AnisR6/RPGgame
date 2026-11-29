@@ -27,7 +27,9 @@ struct ShowBattleDialogRequest {
 	std::vector<Engine::ECS::Entity> targetEntities;
 };
 
-struct ShowBattleDialogFinished {};
+struct ShowPreActionDialogFinished {};
+
+struct ShowPostActionDialogFinished {};
 
 struct PlayBattleAnimationRequest {
 	Engine::ECS::Entity actorEntity;
@@ -39,6 +41,6 @@ struct PlayBattleAnimationFinished {};
 
 struct PlayerTurnStarted {};
 
-using BattleMessage =
-    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowBattleDialogRequest,
-                 ShowBattleDialogFinished, PlayBattleAnimationRequest, PlayBattleAnimationFinished, PlayerTurnStarted>;
+using BattleMessage = std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowBattleDialogRequest,
+                                   ShowPostActionDialogFinished, ShowPreActionDialogFinished,
+                                   PlayBattleAnimationRequest, PlayBattleAnimationFinished, PlayerTurnStarted>;

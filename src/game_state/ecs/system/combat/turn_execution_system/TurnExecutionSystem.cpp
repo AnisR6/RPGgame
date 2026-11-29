@@ -3,14 +3,16 @@
 #include "game_state/ecs/system/combat/turn_order/TurnOrderUtils.hpp"
 
 namespace Engine::ECS {
-void TurnExecutionSystem::startDialog(const CombatAction &action)
+void TurnExecutionSystem::startPreActionDialog(const CombatAction &action)
 {
-	dialogFinished = false;
-	executionState = ExecutionState::ShowDialog;
+	preActionDialogFinished = false;
+	executionState = ExecutionState::ShowPreActionDialog;
 	battleMessageBus.publish(ShowBattleDialogRequest{.actorEntity = action.actorEntity,
 	                                                 .actionEntity = action.actionEntity,
 	                                                 .targetEntities = action.targetEntities});
 }
+
+// TODO: add startPostActionDialog
 
 void TurnExecutionSystem::startAnimation(const CombatAction &action)
 {
@@ -38,7 +40,7 @@ void TurnExecutionSystem::startNextAction(const SystemContext &context)
 			continue;
 		}
 
-		startDialog(action);
+		startPreActionDialog(action);
 		return;
 	}
 	// No actions left
@@ -49,7 +51,7 @@ void TurnExecutionSystem::finishTurn(const SystemContext &context)
 {
 	battleState.roundActionsState.roundActions.clear();
 	currentActionIndex = 0;
-	dialogFinished = false;
+	preActionDialogFinished = false;
 	animationFinished = false;
 	executionState = ExecutionState::Idle;
 
@@ -76,7 +78,7 @@ void TurnExecutionSystem::finishBattle(const BattleOutcome outcome)
 
 	battleState.roundActionsState.roundActions.clear();
 	currentActionIndex = 0;
-	dialogFinished = false;
+	preActionDialogFinished = false;
 	animationFinished = false;
 	executionState = ExecutionState::Idle;
 }

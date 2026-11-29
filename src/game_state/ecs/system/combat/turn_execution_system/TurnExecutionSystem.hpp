@@ -11,7 +11,14 @@
 
 namespace Engine::ECS {
 
-enum class ExecutionState { Idle, ShowDialog, ExecuteAction, PlayAnimation, CheckBattleOutcome };
+enum class ExecutionState {
+	Idle,
+	ShowPreActionDialog,
+	ExecuteAction,
+	ShowPostActionDialog,
+	PlayAnimation,
+	CheckBattleOutcome
+};
 
 class TurnExecutionSystem : public ISystem {
   private:
@@ -20,12 +27,13 @@ class TurnExecutionSystem : public ISystem {
 	CombatActionExecutor &executor;
 	const TargetResolver &targetResolver;
 	ExecutionState executionState = ExecutionState::Idle;
-	bool dialogFinished = false;
+	bool preActionDialogFinished = false;
+	bool postActionDialogFinished = false;
 	bool animationFinished = false;
 	std::size_t currentActionIndex = 0;
 
 	void startNextAction(const SystemContext &context);
-	void startDialog(const CombatAction &action);
+	void startPreActionDialog(const CombatAction &action);
 	void startAnimation(const CombatAction &action);
 	void finishTurn(const SystemContext &context);
 	void finishBattle(BattleOutcome outcome);
@@ -35,9 +43,14 @@ class TurnExecutionSystem : public ISystem {
 	                    const TargetResolver &targetResolver)
 	    : battleState(battleState), battleMessageBus(messageBus), executor(executor), targetResolver(targetResolver)
 	{
-		battleMessageBus.subscribe<ShowBattleDialogFinished>([this](const ShowBattleDialogFinished &) {
-			if (executionState == ExecutionState::ShowDialog) {
-				dialogFinished = true;
+		battleMessageBus.subscribe<ShowPreActionDialogFinished>([this](const ShowPreActionDialogFinished &) {
+			if (executionState == ExecutionState::ShowPreActionDialog) {
+				preActionDialogFinished = true;
+			}
+		});
+		battleMessageBus.subscribe<ShowPostActionDialogFinished>([this](const ShowPostActionDialogFinished &) {
+			if (executionState == ExecutionState::ShowPostActionDialog) {
+				postActionDialogFinished = true;
 			}
 		});
 		battleMessageBus.subscribe<PlayBattleAnimationFinished>([this](const PlayBattleAnimationFinished &) {
@@ -66,12 +79,12 @@ class TurnExecutionSystem : public ISystem {
 			startNextAction(context);
 			return;
 		}
-		case ExecutionState::ShowDialog: {
-			if (!dialogFinished) {
+		case ExecutionState::ShowPreActionDialog: {
+			if (!preActionDialogFinished) {
 				return;
 			}
 
-			dialogFinished = false;
+			preActionDialogFinished = false;
 			executionState = ExecutionState::ExecuteAction;
 			return;
 		}
@@ -101,6 +114,15 @@ class TurnExecutionSystem : public ISystem {
 			}
 
 			animationFinished = false;
+			executionState = ExecutionState::ShowPostActionDialog;
+			return;
+		}
+		case ExecutionState::ShowPostActionDialog: {
+			if (!postActionDialogFinished) {
+				return;
+			}
+
+			postActionDialogFinished = false;
 			executionState = ExecutionState::CheckBattleOutcome;
 			return;
 		}

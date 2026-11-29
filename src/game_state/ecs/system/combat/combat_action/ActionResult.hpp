@@ -1,10 +1,12 @@
 #pragma once
+#include <string>
 #include <variant>
 #include <vector>
 
 struct DamageEffectResult {
+	std::string targetName;
 	int dealtDamage;
-	bool killable;
+	bool gotKilled;
 };
 
 struct HealingEffectResult {
