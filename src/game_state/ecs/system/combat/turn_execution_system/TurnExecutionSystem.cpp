@@ -81,7 +81,6 @@ void TurnExecutionSystem::startPreActionDialog(const CombatAction &action)
 	battleMessageBus.publish(ShowPreActionDialogRequest{action});
 }
 
-// TODO: add startPostActionDialog
 void TurnExecutionSystem::startPostActionDialog()
 {
 	postActionDialogFinished = false;
@@ -165,23 +164,16 @@ void TurnExecutionSystem::finishTurn(const SystemContext &context)
 	battleMessageBus.publish(PlayerTurnStarted{});
 }
 
-// TODO: explicit handling via WonBattle / LostBattle Messages => initiating transition back to Overworld
-void TurnExecutionSystem::finishBattle(const BattleOutcome outcome)
+void TurnExecutionSystem::finishBattle(const BattleOutcome &outcome) const
 {
 	if (outcome == BattleOutcome::Ongoing) {
 		return;
 	}
 
-	if (outcome == BattleOutcome::Victory) {
-		battleState.battlePhaseState.currentPhase = BattlePhase::WonBattle;
-	} else if (outcome == BattleOutcome::Defeat) {
-		battleState.battlePhaseState.currentPhase = BattlePhase::LostBattle;
-	}
+	battleState.battlePhaseState.currentPhase =
+	    outcome == BattleOutcome::Victory ? BattlePhase::WonBattle : BattlePhase::LostBattle;
 
 	battleState.roundActionsState.roundActions.clear();
-	currentActionIndex = 0;
-	preActionDialogFinished = false;
-	animationFinished = false;
-	executionState = ExecutionState::Idle;
+	battleMessageBus.publish(ShowBattleOutcomeDialogRequest{outcome});
 }
 } // namespace Engine::ECS

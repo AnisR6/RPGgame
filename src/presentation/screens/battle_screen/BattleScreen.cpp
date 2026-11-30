@@ -219,6 +219,10 @@ void BattleScreen::renderBattleDialog()
 
 void BattleScreen::advanceBattleDialog()
 {
+	if (battleDialogMessages.empty()) {
+		return;
+	}
+
 	++currentMessageIndex;
 	if (currentMessageIndex < battleDialogMessages.size()) {
 		renderBattleDialog();

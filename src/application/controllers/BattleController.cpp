@@ -25,9 +25,14 @@ BattleController::BattleController(BattleMessageBus &messageBus, const Engine::E
 
 	messageBus.subscribe<PlayBattleAnimationRequest>(
 	    [this](const PlayBattleAnimationRequest &request) { playBattleAnimation(request); });
+
 	messageBus.subscribe<ShowPostActionDialogRequest>(
 	    [this](const ShowPostActionDialogRequest &request) { showPostActionDialog(request); });
+
 	messageBus.subscribe<PlayerTurnStarted>([this](const PlayerTurnStarted &) { requestBattleInfo(); });
+
+	messageBus.subscribe<ShowBattleOutcomeDialogRequest>(
+	    [this](const ShowBattleOutcomeDialogRequest &request) { showBattleOutcomeDialog(request); });
 }
 
 void BattleController::updateBattleInfo(const BattleInfoResponse &response)
@@ -84,6 +89,12 @@ void BattleController::showPostActionDialog(const ShowPostActionDialogRequest &r
 {
 	const std::vector<std::string> &messages = BattleDialogBuilder::buildPostActionDialog(world, request.actionResult);
 	displayMessageInBattleScreen(messages, [this]() { battleMessageBus.publish(ShowPostActionDialogFinished{}); });
+}
+
+void BattleController::showBattleOutcomeDialog(const ShowBattleOutcomeDialogRequest &request) const
+{
+	const std::string &message = BattleDialogBuilder::buildBattleOutcomeDialog(request.battleOutcome);
+	displayMessageInBattleScreen({message}, [this]() { battleMessageBus.publish(ShowBattleOutcomeDialogFinished{}); });
 }
 
 void BattleController::displayMessageInBattleScreen(const std::vector<std::string> &messages,

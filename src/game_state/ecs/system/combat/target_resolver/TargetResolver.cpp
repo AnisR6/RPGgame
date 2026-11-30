@@ -10,27 +10,34 @@ namespace Engine::ECS {
 	case TargetScope::Self:
 		return {{actor}};
 
-	case TargetScope::SingleAlly: {
-		std::vector<TargetGroup> result;
-
-		for (const auto ally : allies) {
-			result.push_back({ally});
-		}
-		return result;
-	}
+	case TargetScope::SingleAlly:
 	case TargetScope::SingleEnemy: {
+		const auto &candidates = targetScope == TargetScope::SingleAlly ? allies : enemies;
 		std::vector<TargetGroup> result;
 
-		for (const auto enemy : enemies) {
-			result.push_back({enemy});
+		for (const auto candidate : candidates) {
+			if (!world.HasComponent<DeadComponent>(candidate)) {
+				result.push_back({candidate});
+			}
 		}
 		return result;
 	}
-	case TargetScope::AllAllies: {
-		return allies.empty() ? std::vector<TargetGroup>{} : std::vector<TargetGroup>{allies};
-	}
+	case TargetScope::AllAllies:
 	case TargetScope::AllEnemies: {
-		return enemies.empty() ? std::vector<TargetGroup>{} : std::vector<TargetGroup>{enemies};
+		const auto &candidates = targetScope == TargetScope::AllAllies ? allies : enemies;
+		TargetGroup targetGroup;
+
+		for (const auto candidate : candidates) {
+			if (!world.HasComponent<DeadComponent>(candidate)) {
+				targetGroup.push_back(candidate);
+			}
+		}
+
+		if (targetGroup.empty()) {
+			return {};
+		}
+
+		return {std::move(targetGroup)};
 	}
 	case TargetScope::SingleDeadAlly: {
 		std::vector<TargetGroup> result;
@@ -44,17 +51,18 @@ namespace Engine::ECS {
 		return result;
 	}
 	case TargetScope::AllDeadAllies: {
-		std::vector<Entity> deadAllies;
+		TargetGroup targetGroup;
 
-		std::vector<TargetGroup> result;
 		for (const auto ally : allies) {
 			if (world.HasComponent<DeadComponent>(ally)) {
-				deadAllies.push_back(ally);
+				targetGroup.push_back(ally);
 			}
 		}
 
-		result.push_back(std::move(deadAllies));
-		return result;
+		if (targetGroup.empty()) {
+			return {};
+		}
+		return {std::move(targetGroup)};
 	}
 	}
 
@@ -71,79 +79,18 @@ bool TargetResolver::retarget(const BattleState &state, CombatAction &action) co
 	const auto &allies = actorIsPlayer ? players : enemies;
 	const auto &opponents = actorIsPlayer ? enemies : players;
 
-	switch (targetScope) {
-	case TargetScope::SingleEnemy:
-	case TargetScope::SingleAlly: {
-		const auto &candidates = targetScope == TargetScope::SingleEnemy ? opponents : allies;
+	auto targetGroups = resolve(targetScope, action.actorEntity, allies, opponents);
 
-		if (!action.targetEntities.empty()) {
-			// check if original target is still living
-			const auto originalTarget = action.targetEntities.front();
-
-			if (std::ranges::find(candidates, originalTarget) != candidates.end()
-			    && !world.HasComponent<DeadComponent>(originalTarget)) {
-				return true;
-			}
-		}
-
-		for (const auto candidate : candidates) {
-			if (!world.HasComponent<DeadComponent>(candidate)) {
-				action.targetEntities = {candidate};
-				return true;
-			}
-		}
-
-		// all targets are dead
+	if (targetGroups.empty()) {
 		action.targetEntities.clear();
 		return false;
 	}
-	case TargetScope::AllEnemies:
-	case TargetScope::AllAllies: {
-		const auto &candidates = targetScope == TargetScope::AllEnemies ? opponents : allies;
-		action.targetEntities.clear();
 
-		for (const auto candidate : candidates) {
-			if (!world.HasComponent<DeadComponent>(candidate)) {
-				action.targetEntities.push_back(candidate);
-			}
-		}
+	if (std::ranges::find(targetGroups, action.targetEntities) != targetGroups.end()) {
+		return true;
+	}
 
-		return !action.targetEntities.empty();
-	}
-	case TargetScope::Self: {
-		action.targetEntities = {action.actorEntity};
-		return !world.HasComponent<DeadComponent>(action.actorEntity);
-	}
-	case TargetScope::SingleDeadAlly: {
-		if (!action.targetEntities.empty()) {
-			const auto &originalTarget = action.targetEntities.front();
-
-			if (std::ranges::find(allies, originalTarget) != allies.end()
-			    && world.HasComponent<DeadComponent>(originalTarget)) {
-				return true;
-			}
-		}
-
-		for (const auto ally : allies) {
-			if (world.HasComponent<DeadComponent>(ally)) {
-				action.targetEntities = {ally};
-				return true;
-			}
-		}
-
-		action.targetEntities.clear();
-		return false;
-	}
-	case TargetScope::AllDeadAllies: {
-		action.targetEntities.clear();
-		for (const auto ally : allies) {
-			if (world.HasComponent<DeadComponent>(ally)) {
-				action.targetEntities.push_back(ally);
-			}
-		}
-		return !action.targetEntities.empty();
-	}
-	}
-	return false;
+	action.targetEntities = std::move(targetGroups.front());
+	return true;
 }
 } // namespace Engine::ECS

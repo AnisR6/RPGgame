@@ -17,7 +17,7 @@ enum class ExecutionState {
 	ExecuteAction,
 	ShowPostActionDialog,
 	PlayAnimation,
-	CheckBattleOutcome
+	CheckBattleOutcome,
 };
 
 class TurnExecutionSystem : public ISystem {
@@ -42,7 +42,7 @@ class TurnExecutionSystem : public ISystem {
 	void executeCurrentAction(SystemContext &context);
 
 	void finishTurn(const SystemContext &context);
-	void finishBattle(BattleOutcome outcome);
+	void finishBattle(const BattleOutcome &outcome) const;
 
   public:
 	TurnExecutionSystem(BattleState &battleState, BattleMessageBus &messageBus, CombatActionExecutor &executor,

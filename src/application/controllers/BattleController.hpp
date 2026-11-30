@@ -28,6 +28,7 @@ class BattleController {
 
 	void showPreActionDialog(const ShowPreActionDialogRequest &request) const;
 	void showPostActionDialog(const ShowPostActionDialogRequest &request) const;
+	void showBattleOutcomeDialog(const ShowBattleOutcomeDialogRequest &request) const;
 	static void displayMessageInBattleScreen(const std::vector<std::string> &messages,
 	                                         const std::function<void()> &onFinished);
 

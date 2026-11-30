@@ -88,4 +88,23 @@ std::vector<std::string> buildPostActionDialog(const Engine::ECS::World &world, 
 	return messages;
 }
 
+std::string buildBattleOutcomeDialog(const BattleOutcome &battleOutcome)
+{
+	switch (battleOutcome) {
+	case BattleOutcome::Ongoing: {
+		throw std::logic_error("Battle is still ongoing");
+	}
+	case BattleOutcome::Victory: {
+		return "Victory!";
+	}
+	case BattleOutcome::Defeat: {
+		return "Your party has been defeated!";
+	}
+	case BattleOutcome::Escaped: {
+		// TODO: flee logic
+	}
+	}
+
+	throw std::logic_error("Invalid battle outcome");
+}
 }; // namespace BattleDialogBuilder

@@ -29,6 +29,8 @@ void BattleMode::subscribeToEvents()
 	    [this](const BattleInfoRequest &request) { handleBattleInfoRequest(); });
 	battleModeMessageBus.subscribe<CombatActionRequest>(
 	    [this](const CombatActionRequest &request) { handleCombatActionRequest(request); });
+	// TODO: transition back into the overworld via this callback
+	// battleModeMessageBus.subscribe<ShowBattleOutcomeDialogFinished>();
 }
 
 void BattleMode::registerSystems()
@@ -70,7 +72,7 @@ void BattleMode::createParties(std::vector<Entity> &partyMembers, std::vector<En
 	            {},
 	            "Ice Slash",
 	            TargetScope::AllEnemies,
-	            {{DamageEffect{.power = 4, .element = ElementType::WATER, .magical = false}}}});
+	            {{DamageEffect{.power = 10000, .element = ElementType::WATER, .magical = false}}}});
 
 	auto baseAttack = Prefabs::createBaseAttack(
 	    world, {{},
