@@ -29,8 +29,8 @@ void BattleMode::subscribeToEvents()
 	    [this](const BattleInfoRequest &request) { handleBattleInfoRequest(); });
 	battleModeMessageBus.subscribe<CombatActionRequest>(
 	    [this](const CombatActionRequest &request) { handleCombatActionRequest(request); });
-	// TODO: transition back into the overworld via this callback
-	// battleModeMessageBus.subscribe<ShowBattleOutcomeDialogFinished>();
+	battleModeMessageBus.subscribe<ShowBattleOutcomeDialogFinished>(
+	    [this](const ShowBattleOutcomeDialogFinished &) { endBattle(); });
 }
 
 void BattleMode::registerSystems()
