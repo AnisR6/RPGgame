@@ -15,8 +15,9 @@
 
 namespace Engine::ECS {
 BattleMode::BattleMode(BattleMessageBus &messageBus, World &world, BattleState battleState,
-                       const CombatActionExecutor executor)
-    : battleModeMessageBus(messageBus), world(world), battleState(std::move(battleState)), executor(executor)
+                       CombatActionExecutor &executor, const TargetResolver &targetResolver)
+    : battleModeMessageBus(messageBus), world(world), battleState(std::move(battleState)), executor(executor),
+      targetResolver(targetResolver)
 {
 	subscribeToEvents();
 	registerSystems();
@@ -28,12 +29,14 @@ void BattleMode::subscribeToEvents()
 	    [this](const BattleInfoRequest &request) { handleBattleInfoRequest(); });
 	battleModeMessageBus.subscribe<CombatActionRequest>(
 	    [this](const CombatActionRequest &request) { handleCombatActionRequest(request); });
+	battleModeMessageBus.subscribe<ShowBattleOutcomeDialogFinished>(
+	    [this](const ShowBattleOutcomeDialogFinished &) { endBattle(); });
 }
 
 void BattleMode::registerSystems()
 {
-	systemManager.RegisterSystem<EnemyAISystem>(battleState);
-	systemManager.RegisterSystem<TurnExecutionSystem>(battleState, battleModeMessageBus, executor);
+	systemManager.RegisterSystem<EnemyAISystem>(battleState, targetResolver);
+	systemManager.RegisterSystem<TurnExecutionSystem>(battleState, battleModeMessageBus, executor, targetResolver);
 }
 
 void BattleMode::Update(const float deltaTime)
@@ -58,24 +61,24 @@ void BattleMode::createParties(std::vector<Entity> &partyMembers, std::vector<En
 	    world, {{},
 	            {},
 	            "Fireball",
-	            TargetScope::SINGLE_ENEMY,
+	            TargetScope::SingleEnemy,
 	            {{DamageEffect{.power = 10, .element = ElementType::FIRE, .magical = true}, CostMPEffect{5}}}});
 
 	auto heal =
-	    Prefabs::createSpell(world, {{}, {}, "Heal", TargetScope::SINGLE_ALLY, {{HealingEffect{10}, CostMPEffect{5}}}});
+	    Prefabs::createSpell(world, {{}, {}, "Heal", TargetScope::SingleAlly, {{HealingEffect{10}, CostMPEffect{5}}}});
 
 	auto iceSlash = Prefabs::createCombatSkill(
 	    world, {{},
 	            {},
 	            "Ice Slash",
-	            TargetScope::ALL_ENEMIES,
-	            {{DamageEffect{.power = 4, .element = ElementType::WATER, .magical = false}}}});
+	            TargetScope::AllEnemies,
+	            {{DamageEffect{.power = 10000, .element = ElementType::WATER, .magical = false}}}});
 
 	auto baseAttack = Prefabs::createBaseAttack(
 	    world, {{},
 	            {},
 	            "Base Attack",
-	            TargetScope::SINGLE_ENEMY,
+	            TargetScope::SingleEnemy,
 	            {{DamageEffect{.power = 10, .element = ElementType::NEUTRAL, .magical = false}}}});
 
 	auto flee = Prefabs::createFlee(world, {{}, {}, "Flee"});
@@ -130,6 +133,7 @@ void BattleMode::handleBattleInfoRequest() const
 
 void BattleMode::handleCombatActionRequest(const CombatActionRequest &combatActionRequest)
 {
+	const auto &combatAction = combatActionRequest.combatAction;
 	if (battleState.battlePhaseState.currentPhase != BattlePhase::PlayerTurn) {
 		return;
 	}
@@ -141,13 +145,11 @@ void BattleMode::handleCombatActionRequest(const CombatActionRequest &combatActi
 	}
 	const Entity currentActor = turnOrder.playerPartyEntities.at(turnOrder.currentActorIndex);
 
-	if (currentActor != combatActionRequest.actorEntity) {
+	if (currentActor != combatAction.actorEntity) {
 		return;
 	}
 
-	const CombatAction action = BattleMapper::mapToCombatAction(combatActionRequest);
-
-	battleState.roundActionsState.roundActions.push_back(action);
+	battleState.roundActionsState.roundActions.push_back(combatAction);
 
 	turnOrder.currentActorIndex = TurnOrderUtils::findNextLivingPartyMemberIndex(
 	    battleState.turnOrderState.playerPartyEntities, turnOrder.currentActorIndex + 1, world);

@@ -1,7 +1,6 @@
 #include "BattleController.hpp"
 
-#include <utility>
-
+#include "application/battle_dialog_builder/BattleDialogBuilder.hpp"
 #include "application/messages/BattleMessage.hpp"
 #include "game_state/ecs/components/NameComponent.hpp"
 #include "game_state/ecs/components/combat/BaseAttackComponent.hpp"
@@ -12,20 +11,28 @@
 #include "game_state/ecs/components/combat/SpellComponent.hpp"
 #include "game_state/ecs/components/combat/StatsComponent.hpp"
 #include "presentation/screens/battle_screen/BattleScreen.hpp"
+#include <stdexcept>
 
-BattleController::BattleController(BattleMessageBus &messageBus, Engine::ECS::World &world)
-    : battleMessageBus(messageBus), world(world)
+BattleController::BattleController(BattleMessageBus &messageBus, const Engine::ECS::World &world,
+                                   const Engine::ECS::TargetResolver &targetResolver)
+    : battleMessageBus(messageBus), world(world), targetResolver(targetResolver)
 {
 	messageBus.subscribe<BattleInfoResponse>(
 	    [this](const BattleInfoResponse &response) { updateBattleInfo(response); });
 
-	messageBus.subscribe<ShowBattleDialogRequest>(
-	    [this](const ShowBattleDialogRequest &request) { showBattleDialog(request); });
+	messageBus.subscribe<ShowPreActionDialogRequest>(
+	    [this](const ShowPreActionDialogRequest &request) { showPreActionDialog(request); });
 
 	messageBus.subscribe<PlayBattleAnimationRequest>(
 	    [this](const PlayBattleAnimationRequest &request) { playBattleAnimation(request); });
-	;
+
+	messageBus.subscribe<ShowPostActionDialogRequest>(
+	    [this](const ShowPostActionDialogRequest &request) { showPostActionDialog(request); });
+
 	messageBus.subscribe<PlayerTurnStarted>([this](const PlayerTurnStarted &) { requestBattleInfo(); });
+
+	messageBus.subscribe<ShowBattleOutcomeDialogRequest>(
+	    [this](const ShowBattleOutcomeDialogRequest &request) { showBattleOutcomeDialog(request); });
 }
 
 void BattleController::updateBattleInfo(const BattleInfoResponse &response)
@@ -47,14 +54,16 @@ void BattleController::requestBattleInfo() const
 }
 
 // create entries for UI
-BattleActionMenuEntry BattleController::createActionEntry(const Engine::ECS::Entity actionEntity) const
+BattleActionMenuEntry BattleController::createActionEntry(const Engine::ECS::Entity actionEntity,
+                                                          const Engine::ECS::Entity actor) const
 {
 	if (!world.HasComponent<TargetScopeComponent>(actionEntity)) {
 		throw std::runtime_error("BattleController: Action has no TargetScopeComponent");
 	}
 	auto [name] = world.GetComponent<NameComponent>(actionEntity);
 	auto [targetScope] = world.GetComponent<TargetScopeComponent>(actionEntity);
-	return {.entity = actionEntity, .name = name, .targetScope = targetScope};
+	auto targetGroups = targetResolver.resolve(targetScope, actor, partyMembers, enemies);
+	return {.entity = actionEntity, .name = name, .targetScope = targetScope, .targetGroups = std::move(targetGroups)};
 }
 
 CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS::Entity combatantEntity) const
@@ -70,30 +79,28 @@ CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS:
 	        .isDead = world.HasComponent<DeadComponent>(combatantEntity)};
 }
 
-void BattleController::showBattleDialog(const ShowBattleDialogRequest &request) const
+void BattleController::showPreActionDialog(const ShowPreActionDialogRequest &request) const
 {
-	const auto &actorName = world.GetComponent<NameComponent>(request.actorEntity).name;
-	const auto &actionName = world.GetComponent<NameComponent>(request.actionEntity).name;
+	const auto &message = BattleDialogBuilder::buildPreActionDialog(world, request.combatAction);
+	displayMessageInBattleScreen({message}, [this]() { battleMessageBus.publish(ShowPreActionDialogFinished{}); });
+}
 
-	std::string message = actorName + " uses " + actionName;
+void BattleController::showPostActionDialog(const ShowPostActionDialogRequest &request) const
+{
+	const std::vector<std::string> &messages = BattleDialogBuilder::buildPostActionDialog(world, request.actionResult);
+	displayMessageInBattleScreen(messages, [this]() { battleMessageBus.publish(ShowPostActionDialogFinished{}); });
+}
 
-	if (!request.targetEntities.empty()) {
-		message += " on ";
-		for (std::size_t i = 0; i < request.targetEntities.size(); ++i) {
-			if (i > 0 && i != request.targetEntities.size() - 1) {
-				message += ", ";
-			}
-			if (i > 0 && i == request.targetEntities.size() - 1) {
-				message += " and ";
-			}
-			message += world.GetComponent<NameComponent>(request.targetEntities.at(i)).name;
-		}
-	}
-	message += '.';
+void BattleController::showBattleOutcomeDialog(const ShowBattleOutcomeDialogRequest &request) const
+{
+	const std::string &message = BattleDialogBuilder::buildBattleOutcomeDialog(request.battleOutcome);
+	displayMessageInBattleScreen({message}, [this]() { battleMessageBus.publish(ShowBattleOutcomeDialogFinished{}); });
+}
 
-	// TODO: add a DialogManager later for more complex messages
-	BattleScreen::getInstance().showBattleDialog(message,
-	                                             [this]() { battleMessageBus.publish(ShowBattleDialogFinished{}); });
+void BattleController::displayMessageInBattleScreen(const std::vector<std::string> &messages,
+                                                    const std::function<void()> &onFinished)
+{
+	BattleScreen::getInstance().showBattleDialog(messages, [onFinished]() { onFinished(); });
 }
 
 void BattleController::playBattleAnimation(const PlayBattleAnimationRequest &request) const
@@ -120,12 +127,12 @@ void BattleController::setBattleInfoForBattleScreen() const
 
 void BattleController::setCallbacksForBattleScreen()
 {
-	callbacks.onActionSelected = [this](std::vector<Engine::ECS::Entity> targetEntities,
+	callbacks.onActionSelected = [this](const std::vector<Engine::ECS::Entity> &targetEntities,
 	                                    const Engine::ECS::Entity actionEntity) {
 		const auto actor = partyMembers.at(currentActorIndex);
 
 		battleMessageBus.publish(CombatActionRequest{
-		    .actorEntity = actor, .targetEntities = std::move(targetEntities), .actionEntity = actionEntity});
+		    {.actorEntity = actor, .targetEntities = targetEntities, .actionEntity = actionEntity}});
 	};
 
 	BattleScreen::getInstance().setCallbacks(std::move(callbacks));
@@ -133,8 +140,8 @@ void BattleController::setCallbacksForBattleScreen()
 
 void BattleController::setBattleActorMenuDataForBattleScreen() const
 {
-	const auto actor = partyMembers.at(currentActorIndex);
-	const auto knownActionsEntities = world.GetComponent<KnownActionsComponent>(actor).knownActionEntities;
+	const auto &actor = partyMembers.at(currentActorIndex);
+	const auto &knownActionsEntities = world.GetComponent<KnownActionsComponent>(actor).knownActionEntities;
 
 	std::optional<BattleActionMenuEntry> baseAttack;
 	std::optional<BattleActionMenuEntry> flee;
@@ -143,22 +150,20 @@ void BattleController::setBattleActorMenuDataForBattleScreen() const
 
 	for (const auto knownAction : knownActionsEntities) {
 		if (world.HasComponent<BaseAttackComponent>(knownAction)) {
-			baseAttack = createActionEntry(knownAction);
+			baseAttack = createActionEntry(knownAction, actor);
 		} else if (world.HasComponent<FleeComponent>(knownAction)) {
-			flee = createActionEntry(knownAction);
+			flee = createActionEntry(knownAction, actor);
 		} else if (world.HasComponent<SpellComponent>(knownAction)) {
-			spells.push_back(createActionEntry(knownAction));
+			spells.push_back(createActionEntry(knownAction, actor));
 		} else if (world.HasComponent<CombatSkillComponent>(knownAction)) {
-			skills.push_back(createActionEntry(knownAction));
+			skills.push_back(createActionEntry(knownAction, actor));
 		}
 	}
 
-	BattleActorMenuData data{
-	    .baseAttack = baseAttack,
-	    .flee = flee,
-	    .spells = spells,
-	    .skills = skills,
-	};
+	BattleActorMenuData data{.baseAttack = std::move(baseAttack),
+	                         .flee = std::move(flee),
+	                         .spells = std::move(spells),
+	                         .skills = std::move(skills)};
 
 	BattleScreen::getInstance().setBattleActorMenuData(std::move(data));
 }

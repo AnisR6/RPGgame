@@ -38,10 +38,11 @@ int main()
 	OverworldMode overworldMode;
 
 	Engine::ECS::World world;
+	Engine::ECS::TargetResolver targetResolver{world};
 	BattleMessageBus battleMessageBus;
 	CombatActionExecutor executor{world};
-	Engine::ECS::BattleMode battleMode{battleMessageBus, world, {}, executor};
-	BattleController battleController{battleMessageBus, world};
+	Engine::ECS::BattleMode battleMode{battleMessageBus, world, {}, executor, targetResolver};
+	BattleController battleController{battleMessageBus, world, targetResolver};
 
 	battleMode.startBattle();
 	battleController.requestBattleInfo();

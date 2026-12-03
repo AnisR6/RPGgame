@@ -10,7 +10,7 @@ struct FleeBlueprint {
 	ActionComponent actionComponent;
 	FleeComponent fleeComponent;
 	NameComponent nameComponent;
-	TargetScopeComponent targetScopeComponent{TargetScope::SELF};
+	TargetScopeComponent targetScopeComponent{TargetScope::Self};
 };
 
 inline Engine::ECS::Entity createFlee(Engine::ECS::World &world, FleeBlueprint &&blueprint)

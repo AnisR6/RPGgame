@@ -40,12 +40,13 @@ void BattleScreen::selectAction(const BattleActionMenuEntry &action)
 	auto actionCallback = callbacks.onActionSelected;
 	const auto actionEntity = action.entity;
 
-	showTargetMenu(action.targetScope, [actionCallback = std::move(actionCallback),
-	                                    actionEntity](std::vector<Engine::ECS::Entity> targetEntities) {
-		if (actionCallback) {
-			actionCallback(std::move(targetEntities), actionEntity);
-		}
-	});
+	showTargetMenu(
+	    action.targetScope, action.targetGroups,
+	    [actionCallback = std::move(actionCallback), actionEntity](std::vector<Engine::ECS::Entity> targetEntities) {
+		    if (actionCallback) {
+			    actionCallback(std::move(targetEntities), actionEntity);
+		    }
+	    });
 }
 
 std::unique_ptr<Widget> BattleScreen::createMainBattleMenu()
@@ -98,7 +99,7 @@ std::unique_ptr<Widget> BattleScreen::createSubMenu(const std::vector<BattleActi
 }
 
 std::unique_ptr<Widget>
-BattleScreen::createTargetMenu(const TargetScope targetScope,
+BattleScreen::createTargetMenu(const TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
                                const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected)
 {
 	std::vector<std::unique_ptr<Widget>> buttons;
@@ -116,17 +117,13 @@ BattleScreen::createTargetMenu(const TargetScope targetScope,
 		}
 	}
 
-	const Engine::ECS::Entity actor = playerParty.at(currentPartyMemberIndex).entity;
-
-	const auto targetGroups = Engine::ECS::TargetResolver::resolve(targetScope, actor, allyTargets, enemyTargets);
-
 	for (const auto &targets : targetGroups) {
 		const auto label = getTargetLabel(targetScope, targets);
 		if (!label) {
 			continue;
 		}
 		buttons.push_back(button(onPressed([onTargetSelected, targets] {
-			                         auto callback = onTargetSelected;
+			                         const auto callback = onTargetSelected;
 			                         auto safeTargets = targets;
 			                         if (callback) {
 				                         callback(std::move(safeTargets));
@@ -143,22 +140,22 @@ std::optional<std::string> BattleScreen::getTargetLabel(const TargetScope scope,
                                                         const std::vector<Engine::ECS::Entity> &targets) const
 {
 	switch (scope) {
-	case TargetScope::SELF:
+	case TargetScope::Self:
 		return "Self";
 
-	case TargetScope::ALL_ENEMIES:
+	case TargetScope::AllEnemies:
 		return "All Enemies";
 
-	case TargetScope::ALL_ALLIES:
+	case TargetScope::AllAllies:
 		return "All Allies";
 
-	case TargetScope::SINGLE_ENEMY:
-	case TargetScope::SINGLE_ALLY: {
+	case TargetScope::SingleEnemy:
+	case TargetScope::SingleAlly: {
 		if (targets.size() != 1) {
 			return std::nullopt;
 		}
 
-		const auto &entries = scope == TargetScope::SINGLE_ENEMY ? enemies : playerParty;
+		const auto &entries = scope == TargetScope::SingleEnemy ? enemies : playerParty;
 
 		const auto it = std::ranges::find(entries, targets.front(), &CombatantMenuEntry::entity);
 
@@ -168,6 +165,11 @@ std::optional<std::string> BattleScreen::getTargetLabel(const TargetScope scope,
 
 		return it->name;
 	}
+	// TODO: Add Target Label for dead
+	case TargetScope::SingleDeadAlly:
+		return {};
+	case TargetScope::AllDeadAllies:
+		return {};
 	}
 	return std::nullopt;
 }
@@ -190,24 +192,49 @@ void BattleScreen::showSkillMenu()
 }
 
 void BattleScreen::showTargetMenu(const TargetScope targetScope,
+                                  const std::vector<Engine::ECS::TargetGroup> &targetGroups,
                                   const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected)
 {
-	setRootWidget(createTargetMenu(targetScope, onTargetSelected));
+	setRootWidget(createTargetMenu(targetScope, targetGroups, onTargetSelected));
 }
 
-// Dialog
-void BattleScreen::showBattleDialog(const std::string &battleDialogMessage, std::function<void()> onFinished)
+void BattleScreen::showBattleDialog(std::vector<std::string> messages, std::function<void()> onFinished)
 {
-	setRootWidget(menu(padding(8.f, column(children(text(battleDialogMessage, 28, sf::Color::White),
+	battleDialogMessages = std::move(messages);
+	onDialogFinished = std::move(onFinished);
+	currentMessageIndex = 0;
+	renderBattleDialog();
+}
 
-	                                                button(onPressed([this, onFinished = std::move(onFinished)]() {
-		                                                       if (const auto callback = onFinished) {
-			                                                       callback();
-		                                                       } else {
-			                                                       showMain();
-		                                                       }
-	                                                       }),
-	                                                       padding(8.f, text("Continue", 20, sf::Color::White)))
+void BattleScreen::renderBattleDialog()
+{
 
-	                                                    )))));
+	setRootWidget(
+	    menu(padding(8.f, column(children(text(battleDialogMessages.at(currentMessageIndex), 28, sf::Color::White),
+	                                      button(onPressed([this]() { advanceBattleDialog(); }),
+	                                             padding(8.f, text("Continue", 20, sf::Color::White)))
+
+	                                          )))));
+}
+
+void BattleScreen::advanceBattleDialog()
+{
+	if (battleDialogMessages.empty()) {
+		return;
+	}
+
+	++currentMessageIndex;
+	if (currentMessageIndex < battleDialogMessages.size()) {
+		renderBattleDialog();
+		return;
+	}
+
+	battleDialogMessages.clear();
+	currentMessageIndex = 0;
+
+	if (const auto callback = std::move(onDialogFinished)) {
+		callback();
+	} else {
+		showMain();
+	}
 }

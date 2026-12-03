@@ -1,12 +1,13 @@
 #pragma once
 #include "game_state/ecs/entity/Entity.hpp"
+#include "game_state/ecs/system/combat/combat_action/ActionResult.hpp"
+#include "game_state/ecs/system/combat/combat_action/CombatAction.hpp"
+#include "game_state/ecs/system/combat/turn_execution_system/BattleOutcomeEvaluator.hpp"
 
 #include <string>
 #include <variant>
 #include <vector>
 
-// this request gets all spells, skills, items in inventory, etc.
-// when the battle starts
 struct BattleInfoRequest {};
 
 struct BattleInfoResponse {
@@ -16,23 +17,29 @@ struct BattleInfoResponse {
 };
 
 struct CombatActionRequest {
-	Engine::ECS::Entity actorEntity;
-	std::vector<Engine::ECS::Entity> targetEntities;
-	Engine::ECS::Entity actionEntity;
+	CombatAction combatAction;
 };
 
-struct ShowBattleDialogRequest {
-	Engine::ECS::Entity actorEntity;
-	Engine::ECS::Entity actionEntity;
-	std::vector<Engine::ECS::Entity> targetEntities;
+struct ShowPreActionDialogRequest {
+	CombatAction combatAction;
 };
 
-struct ShowBattleDialogFinished {};
+struct ShowPostActionDialogRequest {
+	ActionResult actionResult;
+};
+
+struct ShowBattleOutcomeDialogRequest {
+	BattleOutcome battleOutcome;
+};
+
+struct ShowPreActionDialogFinished {};
+
+struct ShowPostActionDialogFinished {};
+
+struct ShowBattleOutcomeDialogFinished {};
 
 struct PlayBattleAnimationRequest {
-	Engine::ECS::Entity actorEntity;
-	Engine::ECS::Entity actionEntity;
-	std::vector<Engine::ECS::Entity> targetEntities;
+	CombatAction combatAction;
 };
 
 struct PlayBattleAnimationFinished {};
@@ -40,5 +47,7 @@ struct PlayBattleAnimationFinished {};
 struct PlayerTurnStarted {};
 
 using BattleMessage =
-    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowBattleDialogRequest,
-                 ShowBattleDialogFinished, PlayBattleAnimationRequest, PlayBattleAnimationFinished, PlayerTurnStarted>;
+    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowPreActionDialogRequest,
+                 ShowPostActionDialogRequest, ShowPreActionDialogFinished, ShowPostActionDialogFinished,
+                 ShowBattleOutcomeDialogRequest, ShowBattleOutcomeDialogFinished, PlayBattleAnimationRequest,
+                 PlayBattleAnimationFinished, PlayerTurnStarted>;

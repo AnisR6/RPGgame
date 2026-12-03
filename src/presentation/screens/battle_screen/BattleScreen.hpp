@@ -13,6 +13,10 @@ class BattleScreen : public Screen {
 	std::vector<CombatantMenuEntry> enemies;
 	std::size_t currentPartyMemberIndex = 0;
 
+	std::vector<std::string> battleDialogMessages;
+	std::size_t currentMessageIndex = 0;
+	std::function<void()> onDialogFinished;
+
 	BattleActorMenuData battleActorMenuData;
 
 	BattleMenuCallbacks callbacks;
@@ -22,14 +26,14 @@ class BattleScreen : public Screen {
 	std::unique_ptr<Widget> createSubMenu(const std::vector<BattleActionMenuEntry> &entries);
 
 	std::unique_ptr<Widget>
-	createTargetMenu(TargetScope targetScope,
+	createTargetMenu(TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
 	                 const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected);
 
 	void selectAction(const BattleActionMenuEntry &action);
 	void showMain();
 	void showSpellMenu();
 	void showSkillMenu();
-	void showTargetMenu(TargetScope targetScope,
+	void showTargetMenu(TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
 	                    const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected);
 
 	[[nodiscard]] std::optional<std::string> getTargetLabel(TargetScope scope,
@@ -42,7 +46,9 @@ class BattleScreen : public Screen {
 	                   std::size_t partyMemberIndex);
 	void setBattleActorMenuData(BattleActorMenuData data);
 
-	void showBattleDialog(const std::string &battleDialogMessage, std::function<void()> onFinished);
+	void showBattleDialog(std::vector<std::string> messages, std::function<void()> onFinished);
+	void renderBattleDialog();
+	void advanceBattleDialog();
 	void playBattleAnimation();
 
 	BattleScreen(const BattleScreen &) = delete;
