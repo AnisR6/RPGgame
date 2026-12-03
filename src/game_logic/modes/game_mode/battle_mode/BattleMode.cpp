@@ -35,7 +35,7 @@ void BattleMode::subscribeToEvents()
 
 void BattleMode::registerSystems()
 {
-	systemManager.RegisterSystem<EnemyAISystem>(battleState, targetResolver);
+	systemManager.RegisterSystem<EnemyAISystem>(battleState, targetResolver, executor);
 	systemManager.RegisterSystem<TurnExecutionSystem>(battleState, battleModeMessageBus, executor, targetResolver);
 }
 
