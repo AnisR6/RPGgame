@@ -72,7 +72,7 @@ void BattleMode::createParties(std::vector<Entity> &partyMembers, std::vector<En
 	            {},
 	            "Ice Slash",
 	            TargetScope::AllEnemies,
-	            {{DamageEffect{.power = 10000, .element = ElementType::WATER, .magical = false}}}});
+	            {{DamageEffect{.power = 10, .element = ElementType::WATER, .magical = false}}}});
 
 	auto baseAttack = Prefabs::createBaseAttack(
 	    world, {{},

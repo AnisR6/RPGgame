@@ -19,21 +19,18 @@ class EnemyAISystem : public ISystem {
 	const TargetResolver &targetResolver;
 	CombatActionExecutor &executor;
 
-	float valuateEffectResult(const EffectResult &effectResult);
-	float valuateConcreteEffectResult(const DamageEffectResult &effectResult);
-	float valuateConcreteEffectResult(const HealingEffectResult &effectResult);
-	float valuateConcreteEffectResult(const CostMPEffectResult &effectResult);
-
 	[[nodiscard]] std::vector<CombatAction> possibleActions(const SystemContext &context, Entity actor,
 	                                                        const std::vector<Entity> &knownActions) const;
 
-	ScoredAction valuateAction(const SystemContext &context, const CombatAction &action, const EnemyAIProfile &profile);
+	ScoredAction valuateAction(const SystemContext &context, const CombatAction &action,
+	                           const EnemyAIProfile &profile) const;
 
 	std::vector<ScoredAction> valuateActions(const SystemContext &context, const EnemyAIProfile &profile,
-	                                         const std::vector<CombatAction> &possibleActions);
+	                                         const std::vector<CombatAction> &possibleActions) const;
 
 	CombatAction chooseHighestValuatedAction(const SystemContext &context, const Entity &actor,
-	                                         const EnemyAIProfile &profile, const std::vector<Entity> &knownActions);
+	                                         const EnemyAIProfile &profile,
+	                                         const std::vector<Entity> &knownActions) const;
 
   public:
 	EnemyAISystem(BattleState &battleState, const TargetResolver &targetResolver, CombatActionExecutor &executor);

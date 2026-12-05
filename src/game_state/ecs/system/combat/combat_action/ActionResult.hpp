@@ -6,6 +6,7 @@
 struct DamageOutcome {
 	Engine::ECS::Entity targetEntity;
 	int dealtDamage{};
+	int targetMaxHP{};
 	bool gotKilled{};
 };
 

@@ -1,6 +1,8 @@
 #include "EnemyAISystem.hpp"
 #include "../target_resolver/TargetResolver.hpp"
 #include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
+#include "utility/EffectUtility.hpp"
+
 #include <algorithm>
 
 namespace Engine::ECS {
@@ -49,42 +51,21 @@ std::vector<CombatAction> EnemyAISystem::possibleActions(const SystemContext &co
 	return posActions;
 }
 
-float EnemyAISystem::valuateEffectResult(const EffectResult &effectResult)
-{
-	return std::visit(
-	    [this](const auto &concreteEffectResult) { return valuateConcreteEffectResult(concreteEffectResult); },
-	    effectResult);
-}
-
-// TODO: implement valuation functions for each individual EffectResult
-float EnemyAISystem::valuateConcreteEffectResult(const DamageEffectResult &effectResult)
-{
-	return 0.f;
-}
-float EnemyAISystem::valuateConcreteEffectResult(const HealingEffectResult &effectResult)
-{
-	return 0.f;
-}
-float EnemyAISystem::valuateConcreteEffectResult(const CostMPEffectResult &effectResult)
-{
-	return 0.f;
-}
-
 ScoredAction EnemyAISystem::valuateAction(const SystemContext &context, const CombatAction &action,
-                                          const EnemyAIProfile &profile)
+                                          const EnemyAIProfile &profile) const
 {
 	float value = 0.0f;
-
 	const auto simulationResult = executor.execute(action, ExecutionMode::Simulate);
 
 	for (const auto &effectResult : simulationResult) {
-		value += valuateEffectResult(effectResult);
+		value += EffectUtility::valuateEffectResult(effectResult);
 	}
+
 	return {.action = action, .value = value};
 }
 
 std::vector<ScoredAction> EnemyAISystem::valuateActions(const SystemContext &context, const EnemyAIProfile &profile,
-                                                        const std::vector<CombatAction> &possibleActions)
+                                                        const std::vector<CombatAction> &possibleActions) const
 {
 	std::vector<ScoredAction> result;
 	result.reserve(possibleActions.size());
@@ -97,7 +78,7 @@ std::vector<ScoredAction> EnemyAISystem::valuateActions(const SystemContext &con
 
 CombatAction EnemyAISystem::chooseHighestValuatedAction(const SystemContext &context, const Entity &actor,
                                                         const EnemyAIProfile &profile,
-                                                        const std::vector<Entity> &knownActions)
+                                                        const std::vector<Entity> &knownActions) const
 {
 	const auto actions = possibleActions(context, actor, knownActions);
 
