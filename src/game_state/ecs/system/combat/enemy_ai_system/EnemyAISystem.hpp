@@ -22,15 +22,15 @@ class EnemyAISystem : public ISystem {
 	[[nodiscard]] std::vector<CombatAction> possibleActions(const SystemContext &context, Entity actor,
 	                                                        const std::vector<Entity> &knownActions) const;
 
-	ScoredAction valuateAction(const SystemContext &context, const CombatAction &action,
-	                           const EnemyAIProfile &profile) const;
+	[[nodiscard]] ScoredAction valuateAction(const SystemContext &context, const CombatAction &action,
+	                                         const EnemyAIProfile &profile) const;
 
-	std::vector<ScoredAction> valuateActions(const SystemContext &context, const EnemyAIProfile &profile,
-	                                         const std::vector<CombatAction> &possibleActions) const;
+	[[nodiscard]] std::vector<ScoredAction> valuateActions(const SystemContext &context, const EnemyAIProfile &profile,
+	                                                       const std::vector<CombatAction> &possibleActions) const;
 
-	CombatAction chooseHighestValuatedAction(const SystemContext &context, const Entity &actor,
-	                                         const EnemyAIProfile &profile,
-	                                         const std::vector<Entity> &knownActions) const;
+	[[nodiscard]] CombatAction chooseHighestValuatedAction(const SystemContext &context, const Entity &actor,
+	                                                       const EnemyAIProfile &profile,
+	                                                       const std::vector<Entity> &knownActions) const;
 
   public:
 	EnemyAISystem(BattleState &battleState, const TargetResolver &targetResolver, CombatActionExecutor &executor);

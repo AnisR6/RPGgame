@@ -70,13 +70,14 @@ CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS:
 {
 	auto [name] = world.GetComponent<NameComponent>(combatantEntity);
 	const auto &stats = world.GetComponent<StatsComponent>(combatantEntity);
-	return {.entity = combatantEntity,
-	        .name = name,
-	        .maxHP = stats.maxHP,
-	        .currHP = stats.currHP,
-	        .maxMP = stats.maxMP,
-	        .currMP = stats.currMP,
-	        .isDead = world.HasComponent<DeadComponent>(combatantEntity)};
+	return {
+	    .entity = combatantEntity,
+	    .name = name,
+	    .maxHP = stats.maxHP,
+	    .currHP = stats.currHP,
+	    .maxMP = stats.maxMP,
+	    .currMP = stats.currMP,
+	};
 }
 
 void BattleController::showPreActionDialog(const ShowPreActionDialogRequest &request) const

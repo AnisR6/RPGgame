@@ -13,6 +13,7 @@ struct DamageOutcome {
 struct HealingOutcome {
 	Engine::ECS::Entity targetEntity;
 	int healedHP{};
+	int previousHP{};
 };
 
 struct DamageEffectResult {

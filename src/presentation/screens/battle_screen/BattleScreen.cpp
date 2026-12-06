@@ -103,19 +103,6 @@ BattleScreen::createTargetMenu(const TargetScope targetScope, const std::vector<
                                const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected)
 {
 	std::vector<std::unique_ptr<Widget>> buttons;
-	std::vector<Engine::ECS::Entity> allyTargets;
-	std::vector<Engine::ECS::Entity> enemyTargets;
-
-	for (const auto &entry : playerParty) {
-		if (!entry.isDead) {
-			allyTargets.push_back(entry.entity);
-		}
-	}
-	for (const auto &entry : enemies) {
-		if (!entry.isDead) {
-			enemyTargets.push_back(entry.entity);
-		}
-	}
 
 	for (const auto &targets : targetGroups) {
 		const auto label = getTargetLabel(targetScope, targets);
@@ -165,11 +152,22 @@ std::optional<std::string> BattleScreen::getTargetLabel(const TargetScope scope,
 
 		return it->name;
 	}
-	// TODO: Add Target Label for dead
-	case TargetScope::SingleDeadAlly:
-		return {};
-	case TargetScope::AllDeadAllies:
-		return {};
+	case TargetScope::SingleDeadAlly: {
+		if (targets.size() != 1) {
+			return std::nullopt;
+		}
+
+		const auto it = std::ranges::find(playerParty, targets.front(), &CombatantMenuEntry::entity);
+
+		if (it == playerParty.end()) {
+			return std::nullopt;
+		}
+
+		return it->name;
+	}
+	case TargetScope::AllDeadAllies: {
+		return "All Allies";
+	}
 	}
 	return std::nullopt;
 }

@@ -30,7 +30,8 @@ namespace {
 		const auto previousHP = stats.currHP;
 		stats.currHP = std::min(stats.maxHP, stats.currHP + healingPower);
 
-		outcomes.push_back({.targetEntity = combatantEntity, .healedHP = stats.currHP - previousHP});
+		outcomes.push_back(
+		    {.targetEntity = combatantEntity, .healedHP = stats.currHP - previousHP, .previousHP = previousHP});
 	}
 	return HealingEffectResult{std::move(outcomes)};
 }
