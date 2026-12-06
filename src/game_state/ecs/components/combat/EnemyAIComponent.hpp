@@ -1,7 +1,12 @@
 #pragma once
 
-// TODO: implement behavior of different profiles
-enum class EnemyAIProfile { AGGRESSIVE_MELEE, SUPPORT, DEBUFFER };
+struct UtilityWeights {
+	float offense = 1.f;
+	float recovery = 1.f;
+	float resourceCost = 1.f;
+};
+
+enum class EnemyAIProfile { AggressiveMelee, Support, Debuffer, Buffer };
 
 struct EnemyAIComponent {
 	EnemyAIProfile profile;

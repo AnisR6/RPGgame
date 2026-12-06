@@ -22,10 +22,9 @@ class EnemyAISystem : public ISystem {
 	[[nodiscard]] std::vector<CombatAction> possibleActions(const SystemContext &context, Entity actor,
 	                                                        const std::vector<Entity> &knownActions) const;
 
-	[[nodiscard]] ScoredAction valuateAction(const SystemContext &context, const CombatAction &action,
-	                                         const EnemyAIProfile &profile) const;
+	[[nodiscard]] ScoredAction valuateAction(const CombatAction &action, const EnemyAIProfile &profile) const;
 
-	[[nodiscard]] std::vector<ScoredAction> valuateActions(const SystemContext &context, const EnemyAIProfile &profile,
+	[[nodiscard]] std::vector<ScoredAction> valuateActions(const EnemyAIProfile &profile,
 	                                                       const std::vector<CombatAction> &possibleActions) const;
 
 	[[nodiscard]] CombatAction chooseHighestValuatedAction(const SystemContext &context, const Entity &actor,

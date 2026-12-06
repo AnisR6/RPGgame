@@ -5,7 +5,6 @@
 #include "game_state/ecs/components/NameComponent.hpp"
 #include "game_state/ecs/components/combat/BaseAttackComponent.hpp"
 #include "game_state/ecs/components/combat/CombatSkillComponent.hpp"
-#include "game_state/ecs/components/combat/DeadComponent.hpp"
 #include "game_state/ecs/components/combat/FleeComponent.hpp"
 #include "game_state/ecs/components/combat/KnownActionsComponent.hpp"
 #include "game_state/ecs/components/combat/SpellComponent.hpp"

@@ -51,26 +51,25 @@ std::vector<CombatAction> EnemyAISystem::possibleActions(const SystemContext &co
 	return posActions;
 }
 
-ScoredAction EnemyAISystem::valuateAction(const SystemContext &context, const CombatAction &action,
-                                          const EnemyAIProfile &profile) const
+ScoredAction EnemyAISystem::valuateAction(const CombatAction &action, const EnemyAIProfile &profile) const
 {
 	float value = 0.0f;
 	const auto simulationResult = executor.execute(action, ExecutionMode::Simulate);
 
 	for (const auto &effectResult : simulationResult) {
-		value += EffectUtility::valuateEffectResult(effectResult);
+		value += EffectUtility::valuateEffectResult(effectResult, profile);
 	}
 
 	return {.action = action, .value = value};
 }
 
-std::vector<ScoredAction> EnemyAISystem::valuateActions(const SystemContext &context, const EnemyAIProfile &profile,
+std::vector<ScoredAction> EnemyAISystem::valuateActions(const EnemyAIProfile &profile,
                                                         const std::vector<CombatAction> &possibleActions) const
 {
 	std::vector<ScoredAction> result;
 	result.reserve(possibleActions.size());
 	for (const auto &possibleAction : possibleActions) {
-		result.push_back(valuateAction(context, possibleAction, profile));
+		result.push_back(valuateAction(possibleAction, profile));
 	}
 
 	return result;
@@ -86,7 +85,7 @@ CombatAction EnemyAISystem::chooseHighestValuatedAction(const SystemContext &con
 		throw std::runtime_error("EnemyAISystem: Enemy has no available actions");
 	}
 
-	auto valuatedActions = valuateActions(context, profile, actions);
+	auto valuatedActions = valuateActions(profile, actions);
 
 	std::sort(valuatedActions.begin(), valuatedActions.end());
 

@@ -66,12 +66,12 @@ void createParties(ECS::World &world, std::vector<ECS::Entity> &partyMembers, st
 	                Prefabs::createPartyMember(world, std::move(partyMember2)),
 	                Prefabs::createPartyMember(world, std::move(partyMember3))};
 	Prefabs::EnemyBlueprint enemy1{
-	    "Slime", {}, defaultStats, {{baseAttack, fireball}}, {EnemyAIProfile::AGGRESSIVE_MELEE}, {}};
+	    "Slime", {}, defaultStats, {{baseAttack, fireball}}, {EnemyAIProfile::AggressiveMelee}, {}};
 
 	Prefabs::EnemyBlueprint enemy2{
-	    "Spider", {}, defaultStats, {{baseAttack, iceSlash}}, {EnemyAIProfile::AGGRESSIVE_MELEE}, {}};
+	    "Spider", {}, defaultStats, {{baseAttack, iceSlash}}, {EnemyAIProfile::AggressiveMelee}, {}};
 
-	Prefabs::EnemyBlueprint enemy3{"Goblin", {}, defaultStats, {{baseAttack}}, {EnemyAIProfile::SUPPORT}, {}};
+	Prefabs::EnemyBlueprint enemy3{"Goblin", {}, defaultStats, {{baseAttack}}, {EnemyAIProfile::Support}, {}};
 
 	enemies = {Prefabs::createEnemy(world, std::move(enemy1)), Prefabs::createEnemy(world, std::move(enemy2)),
 	           Prefabs::createEnemy(world, std::move(enemy3))};
