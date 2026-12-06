@@ -9,5 +9,6 @@ struct UtilityWeights {
 enum class EnemyAIProfile { AggressiveMelee, Support, Debuffer, Buffer };
 
 struct EnemyAIComponent {
-	EnemyAIProfile profile;
+	EnemyAIProfile profile{};
+	float intelligence = 0.5f;
 };

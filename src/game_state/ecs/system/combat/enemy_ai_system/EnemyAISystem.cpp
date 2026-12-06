@@ -1,9 +1,8 @@
 #include "EnemyAISystem.hpp"
 #include "../target_resolver/TargetResolver.hpp"
-#include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
-#include "utility/EffectUtility.hpp"
-
-#include <algorithm>
+#include "action_selection/ActionSelection.hpp"
+#include "game_state/ecs/components/combat/EnemyAIComponent.hpp"
+#include "game_state/ecs/components/combat/KnownActionsComponent.hpp"
 
 namespace Engine::ECS {
 
@@ -13,82 +12,29 @@ EnemyAISystem::EnemyAISystem(BattleState &battleState, const TargetResolver &tar
 {
 }
 
-void EnemyAISystem::Update(SystemContext &context, float deltaTime)
+void EnemyAISystem::Update(SystemContext &context, float)
 {
 	if (battleState.battlePhaseState.currentPhase != BattlePhase::EnemyAITurn) {
 		return;
 	}
-	const auto query = context.CreateQuery<Including<EnemyAIComponent, KnownActionsComponent, StatsComponent>,
-	                                       Excluding<DeadComponent>>();
+	const auto query =
+	    context.CreateQuery<Including<EnemyAIComponent, KnownActionsComponent>, Excluding<DeadComponent>>();
 
-	query.ForEach([this, &context](const Entity actor, const EnemyAIComponent &ai,
-	                               const KnownActionsComponent &knownActions, const StatsComponent &stats) {
-		const auto bestAction =
-		    chooseHighestValuatedAction(context, actor, ai.profile, knownActions.knownActionEntities);
+	query.ForEach(
+	    [this, &context](const Entity actor, const EnemyAIComponent &ai, const KnownActionsComponent &knownActions) {
+		    const ActionSelectionContext actionSelectionContext{.battleState = battleState,
+		                                                        .targetResolver = targetResolver,
+		                                                        .knownActionsComponent = knownActions,
+		                                                        .enemyAiComponent = ai,
+		                                                        .actor = actor};
 
-		battleState.roundActionsState.roundActions.push_back(bestAction);
-	});
+		    const auto chosenAction =
+		        Engine::ECS::ActionSelection::chooseAction(context, actionSelectionContext, executor, rng);
+
+		    battleState.roundActionsState.roundActions.push_back(chosenAction);
+	    });
 
 	battleState.battlePhaseState.currentPhase = BattlePhase::ExecuteTurn;
 }
 
-std::vector<CombatAction> EnemyAISystem::possibleActions(const SystemContext &context, const Entity actor,
-                                                         const std::vector<Entity> &knownActions) const
-{
-	std::vector<CombatAction> posActions;
-	for (const auto action : knownActions) {
-		const auto targetScope = context.GetComponent<TargetScopeComponent>(action).targetScope;
-
-		// the allies and enemies are seen from the actor's perspective
-		const auto targetGroups = targetResolver.resolve(targetScope, actor, battleState.turnOrderState.enemyEntities,
-		                                                 battleState.turnOrderState.playerPartyEntities);
-
-		for (const auto &targets : targetGroups) {
-			posActions.push_back({.actorEntity = actor, .targetEntities = targets, .actionEntity = action});
-		}
-	}
-
-	return posActions;
-}
-
-ScoredAction EnemyAISystem::valuateAction(const CombatAction &action, const EnemyAIProfile &profile) const
-{
-	float value = 0.0f;
-	const auto simulationResult = executor.execute(action, ExecutionMode::Simulate);
-
-	for (const auto &effectResult : simulationResult) {
-		value += EffectUtility::valuateEffectResult(effectResult, profile);
-	}
-
-	return {.action = action, .value = value};
-}
-
-std::vector<ScoredAction> EnemyAISystem::valuateActions(const EnemyAIProfile &profile,
-                                                        const std::vector<CombatAction> &possibleActions) const
-{
-	std::vector<ScoredAction> result;
-	result.reserve(possibleActions.size());
-	for (const auto &possibleAction : possibleActions) {
-		result.push_back(valuateAction(possibleAction, profile));
-	}
-
-	return result;
-}
-
-CombatAction EnemyAISystem::chooseHighestValuatedAction(const SystemContext &context, const Entity &actor,
-                                                        const EnemyAIProfile &profile,
-                                                        const std::vector<Entity> &knownActions) const
-{
-	const auto actions = possibleActions(context, actor, knownActions);
-
-	if (actions.empty()) {
-		throw std::runtime_error("EnemyAISystem: Enemy has no available actions");
-	}
-
-	auto valuatedActions = valuateActions(profile, actions);
-
-	std::sort(valuatedActions.begin(), valuatedActions.end());
-
-	return valuatedActions.back().action;
-}
 } // namespace Engine::ECS
