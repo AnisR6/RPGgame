@@ -13,7 +13,8 @@ struct DamageOutcome {
 struct HealingOutcome {
 	Engine::ECS::Entity targetEntity;
 	int healedHP{};
-	int previousHP{};
+	int targetPrevHP{};
+	int targetMaxHP{};
 };
 
 struct DamageEffectResult {
@@ -26,6 +27,7 @@ struct HealingEffectResult {
 
 struct CostMPEffectResult {
 	int consumedMP;
+	int actorMaxMP;
 };
 
 using EffectResult = std::variant<DamageEffectResult, HealingEffectResult, CostMPEffectResult>;

@@ -30,8 +30,10 @@ namespace {
 		const auto previousHP = stats.currHP;
 		stats.currHP = std::min(stats.maxHP, stats.currHP + healingPower);
 
-		outcomes.push_back(
-		    {.targetEntity = combatantEntity, .healedHP = stats.currHP - previousHP, .previousHP = previousHP});
+		outcomes.push_back({.targetEntity = combatantEntity,
+		                    .healedHP = stats.currHP - previousHP,
+		                    .targetPrevHP = previousHP,
+		                    .targetMaxHP = stats.maxHP});
 	}
 	return HealingEffectResult{std::move(outcomes)};
 }
@@ -41,7 +43,7 @@ namespace {
 	auto &actorStats = statsContext.actor.stats;
 	const auto previousMP = actorStats.currMP;
 	actorStats.currMP = std::max(0, actorStats.currMP - effect.mpCost);
-	return CostMPEffectResult{.consumedMP = previousMP - actorStats.currMP};
+	return CostMPEffectResult{.consumedMP = previousMP - actorStats.currMP, .actorMaxMP = actorStats.maxHP};
 }
 } // namespace
 

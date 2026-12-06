@@ -31,7 +31,7 @@ std::vector<std::string> buildEffectDialog(const Engine::ECS::World &world, cons
 	for (const auto &outcome : effectResult.outcomes) {
 		std::string message;
 		const auto &targetName = world.GetComponent<NameComponent>(outcome.targetEntity).name;
-		if (outcome.previousHP == 0) {
+		if (outcome.targetPrevHP == 0) {
 			message += targetName + " was revived. ";
 		}
 		message += targetName + " recovers " + std::to_string(outcome.healedHP) + " HP.";

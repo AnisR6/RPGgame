@@ -43,22 +43,33 @@ float valuateConcreteEffectResult(const HealingEffectResult &effectResult, const
 {
 	float value = 0.f;
 	for (const auto &outcome : effectResult.outcomes) {
-		value += outcome.healedHP;
+		const float maxHP = static_cast<float>(outcome.targetMaxHP);
+		const float hpRatio = static_cast<float>(outcome.targetPrevHP) / maxHP;
+		const float healingUtility = static_cast<float>(outcome.healedHP) / maxHP;
+
+		// boost the healing value based on how much HP a target has relatively to maxHP
+		const float urgency = 2.f - hpRatio;
+		value += healingUtility * urgency;
 	}
 	return value * weights.recovery;
 }
 
 float valuateConcreteEffectResult(const CostMPEffectResult &effectResult, const UtilityWeights &weights)
 {
-	float value = 0.f;
-	value -= effectResult.consumedMP * weights.resourceCost;
-	return value;
+	// make mana cost generally less important than damage and healing
+	constexpr float baseCostFactor = 0.3f;
+	if (effectResult.consumedMP == 0) {
+		return 0.f;
+	}
+
+	const float value = static_cast<float>(effectResult.consumedMP) / static_cast<float>(effectResult.actorMaxMP);
+	return -value * baseCostFactor * weights.resourceCost;
 }
 } // namespace
 
-float valuateEffectResult(const EffectResult &effectResult, const EnemyAIProfile &enemyAiProfile)
+float valuateEffectResult(const EffectResult &effectResult, const EnemyAIProfile &profile)
 {
-	const auto weights = getUtilityWeights(enemyAiProfile);
+	const auto weights = getUtilityWeights(profile);
 	return std::visit(
 	    [&weights](const auto &concreteEffectResult) {
 		    return valuateConcreteEffectResult(concreteEffectResult, weights);
