@@ -17,7 +17,7 @@ struct CombatTestFixture {
 	CombatActionExecutor executor{world};
 	Engine::ECS::TargetResolver targetResolver{world};
 
-	BattleOutcomeEvaluator battleOutcomeEvaluator {};
+	BattleOutcomeEvaluator battleOutcomeEvaluator{};
 
 	StatsComponent defaultStats{.maxHP = 100,
 	                            .maxMP = 100,
@@ -37,6 +37,8 @@ struct CombatTestFixture {
 		getStats(entity).currHP = 0;
 		world.EmplaceComponent<DeadComponent>(entity);
 	}
+
+	Engine::ECS::Entity createEntity() { return world.CreateEntity(); }
 
 	Engine::ECS::Entity createEnemy(const StatsComponent &stats)
 	{

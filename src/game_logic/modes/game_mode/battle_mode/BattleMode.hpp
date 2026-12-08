@@ -21,9 +21,6 @@ class BattleMode {
 	void handleBattleInfoRequest() const;
 	void handleCombatActionRequest(const CombatActionRequest &combatActionRequest);
 
-	// To be removed; helper for hardcoding party members and enemies
-	void createParties(std::vector<Entity> &partyMembers, std::vector<Entity> &enemies) const;
-
   public:
 	BattleMode(BattleMessageBus &messageBus, World &world, BattleState battleState, CombatActionExecutor &executor,
 	           const TargetResolver &targetResolver);

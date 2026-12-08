@@ -10,5 +10,4 @@ struct CombatantMenuEntry {
 	int currHP;
 	int maxMP;
 	int currMP;
-	bool isDead = false;
 };
