@@ -14,6 +14,16 @@ BattleScreen &BattleScreen::getInstance()
 	return instance;
 }
 
+void BattleScreen::drawScene(sf::RenderTarget &target) const
+{
+	battleScene.draw(target);
+}
+
+void BattleScreen::setBattleBackground(const std::filesystem::path &path)
+{
+	battleScene.loadBackground(path);
+}
+
 void BattleScreen::setCallbacks(BattleMenuCallbacks newCallbacks)
 {
 	callbacks = std::move(newCallbacks);

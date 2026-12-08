@@ -33,6 +33,8 @@ class Screen {
 		return handled;
 	}
 
+	virtual void drawScene(sf::RenderTarget &target) const {}
+
 	void setRootWidget(std::unique_ptr<Widget> newRoot)
 	{
 		if (!newRoot) {

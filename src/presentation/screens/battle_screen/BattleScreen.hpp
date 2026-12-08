@@ -3,12 +3,14 @@
 #include "application/menu_entries/BattleActionMenuEntry.hpp"
 #include "application/menu_entries/BattleActorMenuData.hpp"
 #include "application/menu_entries/CombatantMenuEntry.hpp"
+#include "battle_scene/BattleScene.hpp"
 #include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
 #include "presentation/screens/core/Screen.hpp"
 
 class BattleScreen : public Screen {
   private:
 	BattleScreen();
+	BattleScene battleScene;
 	std::vector<CombatantMenuEntry> playerParty;
 	std::vector<CombatantMenuEntry> enemies;
 	std::size_t currentPartyMemberIndex = 0;
@@ -50,6 +52,9 @@ class BattleScreen : public Screen {
 	void renderBattleDialog();
 	void advanceBattleDialog();
 	void playBattleAnimation();
+
+	void setBattleBackground(const std::filesystem::path &path);
+	void drawScene(sf::RenderTarget &target) const override;
 
 	BattleScreen(const BattleScreen &) = delete;
 	BattleScreen &operator=(const BattleScreen &) = delete;

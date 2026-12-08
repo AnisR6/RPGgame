@@ -18,8 +18,8 @@ namespace {
 constexpr unsigned window_width = 1280;
 constexpr unsigned window_height = 720;
 constexpr unsigned framerate_limit = 60;
-const char *window_title = "Contract";
-const char *geneva_font_path = "assets/fonts/Geneva.ttf";
+auto window_title = "Contract";
+auto geneva_font_path = "assets/fonts/Geneva.ttf";
 constexpr bool debugStartInOverworld = false;
 constexpr bool debugStartInBattle = true;
 } // namespace
@@ -51,6 +51,7 @@ int main()
 
 	if (debugStartInBattle) {
 		activeScreen = &BattleScreen::getInstance();
+		BattleScreen::getInstance().setBattleBackground("assets/backgrounds/combat/demo_combat_background.png");
 	}
 
 	while (window.isOpen()) {
@@ -69,7 +70,8 @@ int main()
 			window.clear();
 			overworldMode.render(window);
 			window.display();
-		} else if (debugStartInBattle) {
+		}
+		if (debugStartInBattle) {
 			battleMode.Update(deltaTime);
 			renderer.render(window, *activeScreen);
 		} else {

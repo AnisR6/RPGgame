@@ -24,6 +24,7 @@ void Renderer::draw(sf::RenderTarget &target, Widget &rootWidget, sf::Vector2f p
 void Renderer::render(sf::RenderWindow &window, Screen &screen, sf::Vector2f position)
 {
 	window.clear(clearColor);
+	screen.drawScene(window);
 	draw(window, screen.getRootWidget(), position);
 	window.display();
 }
