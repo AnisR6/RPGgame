@@ -57,7 +57,7 @@ void createParties(ECS::World &world, std::vector<ECS::Entity> &partyMembers, st
 	    "John Doe", {}, {}, {}, {}, {}, defaultStats, {{baseAttack, fireball, iceSlash, heal, flee}}};
 
 	// creating party members
-	Prefabs::PartyMemberBlueprint partyMember1{"Foo", {}, {}, {{baseAttack, iceSlash, heal, flee}}};
+	Prefabs::PartyMemberBlueprint partyMember1{"Foo", {}, defaultStats, {{baseAttack, iceSlash, heal, flee}}};
 	Prefabs::PartyMemberBlueprint partyMember2{"Bar", {}, defaultStats, {{baseAttack, heal, revive, flee}}};
 	Prefabs::PartyMemberBlueprint partyMember3{"Baz", {}, defaultStats, {{baseAttack, fireball, revive, flee}}};
 
@@ -65,13 +65,23 @@ void createParties(ECS::World &world, std::vector<ECS::Entity> &partyMembers, st
 	                Prefabs::createPartyMember(world, std::move(partyMember1)),
 	                Prefabs::createPartyMember(world, std::move(partyMember2)),
 	                Prefabs::createPartyMember(world, std::move(partyMember3))};
-	Prefabs::EnemyBlueprint enemy1{
-	    "Slime", {}, defaultStats, {{baseAttack, fireball}}, {EnemyAIProfile::AggressiveMelee}, {}};
+	Prefabs::EnemyBlueprint enemy1{"Slime",
+	                               {},
+	                               defaultStats,
+	                               {{baseAttack, fireball}},
+	                               {.profile = EnemyAIProfile::AggressiveMelee, .intelligence = 0.f},
+	                               {}};
 
-	Prefabs::EnemyBlueprint enemy2{
-	    "Spider", {}, defaultStats, {{baseAttack, iceSlash}}, {EnemyAIProfile::AggressiveMelee}, {}};
+	Prefabs::EnemyBlueprint enemy2{"Spider",
+	                               {},
+	                               defaultStats,
+	                               {{baseAttack, iceSlash}},
+	                               {.profile = EnemyAIProfile::AggressiveMelee, .intelligence = 0.8f},
+	                               {}};
 
-	Prefabs::EnemyBlueprint enemy3{"Goblin", {}, defaultStats, {{baseAttack}}, {EnemyAIProfile::Support}, {}};
+	Prefabs::EnemyBlueprint enemy3{
+	    "Goblin", {}, defaultStats, {{baseAttack, heal}}, {.profile = EnemyAIProfile::Support, .intelligence = 0.5},
+	    {}};
 
 	enemies = {Prefabs::createEnemy(world, std::move(enemy1)), Prefabs::createEnemy(world, std::move(enemy2)),
 	           Prefabs::createEnemy(world, std::move(enemy3))};
