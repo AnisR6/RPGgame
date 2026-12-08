@@ -6,7 +6,7 @@ struct UtilityWeights {
 	float resourceCost = 1.f;
 };
 
-enum class EnemyAIProfile { AggressiveMelee, Support, Debuffer, Buffer };
+enum class EnemyAIProfile { AggressiveMelee, Support, Debuffer, Buffer, Neutral };
 
 struct EnemyAIComponent {
 	EnemyAIProfile profile{};

@@ -20,6 +20,9 @@ UtilityWeights getUtilityWeights(const EnemyAIProfile &profile)
 	case EnemyAIProfile::Buffer: {
 		return {};
 	}
+	case EnemyAIProfile::Neutral: {
+		return {};
+	}
 	default: {
 		throw std::invalid_argument("Unknown EnemyAIProfile supplied in EffectUtility");
 	}
