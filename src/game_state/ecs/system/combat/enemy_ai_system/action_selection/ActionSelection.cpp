@@ -58,6 +58,33 @@ std::vector<ScoredAction> valuateActions(const EnemyAIProfile &profile,
 }
 } // namespace
 
+CombatAction selectScoredActionByIntelligence(const std::vector<ScoredAction> &sortedActions, const float intelligence,
+                                              std::mt19937 &rng)
+{
+	if (sortedActions.empty()) {
+		throw std::invalid_argument("No available actions");
+	}
+
+	if (!(intelligence >= 0.f && intelligence <= 1.0f)) {
+		throw std::invalid_argument("Intelligence must be between 0 and 1");
+	}
+
+	std::bernoulli_distribution actGreedy(intelligence);
+
+	if (actGreedy(rng)) {
+		return sortedActions.back().action;
+	}
+
+	constexpr std::size_t maxCandidates = 5;
+
+	const std::size_t candidateCount = std::min(maxCandidates, sortedActions.size());
+
+	std::uniform_int_distribution<std::size_t> selectCandidate(sortedActions.size() - candidateCount,
+	                                                           sortedActions.size() - 1);
+
+	return sortedActions.at(selectCandidate(rng)).action;
+}
+
 CombatAction chooseAction(const SystemContext &context, const ActionSelectionContext &actionSelectionContext,
                           CombatActionExecutor &executor, std::mt19937 &rng)
 {
@@ -71,21 +98,6 @@ CombatAction chooseAction(const SystemContext &context, const ActionSelectionCon
 
 	std::sort(valuatedActions.begin(), valuatedActions.end());
 
-	const float intelligence = actionSelectionContext.enemyAiComponent.intelligence;
-
-	// the higher the intelligence of an enemy is the more likely it is to choose the highest valuated action
-	std::bernoulli_distribution actGreedy(intelligence);
-	if (actGreedy(rng)) {
-		return valuatedActions.back().action;
-	}
-
-	// otherwise it chooses randomly from the 10 highest valuated actions
-	constexpr std::size_t maxCandidates = 10;
-
-	const std::size_t candidateCount = std::min(maxCandidates, valuatedActions.size());
-
-	std::uniform_int_distribution selectCandidate(valuatedActions.size() - candidateCount, valuatedActions.size() - 1);
-
-	return valuatedActions.at(selectCandidate(rng)).action;
+	return selectScoredActionByIntelligence(valuatedActions, actionSelectionContext.enemyAiComponent.intelligence, rng);
 }
 } // namespace Engine::ECS::ActionSelection

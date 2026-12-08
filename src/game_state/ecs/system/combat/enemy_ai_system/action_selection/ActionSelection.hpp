@@ -26,4 +26,7 @@ struct ActionSelectionContext {
 namespace Engine::ECS::ActionSelection {
 CombatAction chooseAction(const SystemContext &context, const ActionSelectionContext &actionSelectionContext,
                           CombatActionExecutor &executor, std::mt19937 &rng);
-};
+
+CombatAction selectScoredActionByIntelligence(const std::vector<ScoredAction> &sortedActions, const float intelligence,
+                                              std::mt19937 &rng);
+}; // namespace Engine::ECS::ActionSelection
