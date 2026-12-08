@@ -72,8 +72,7 @@ CombatantMenuEntry BattleController::CreateCombatantMenuEntry(const Engine::ECS:
 	        .maxHP = stats.maxHP,
 	        .currHP = stats.currHP,
 	        .maxMP = stats.maxMP,
-	        .currMP = stats.currMP,
-	        .isDead = world.HasComponent<DeadComponent>(combatantEntity)};
+	        .currMP = stats.currMP};
 }
 
 void BattleController::ShowPreActionDialog(const ShowPreActionDialogRequest &request) const

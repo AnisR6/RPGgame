@@ -35,6 +35,8 @@ struct CombatTestFixture {
 		world.EmplaceComponent<DeadComponent>(entity);
 	}
 
+	Engine::ECS::Entity createEntity() { return world.CreateEntity(); }
+
 	Engine::ECS::Entity createEnemy(const StatsComponent &stats)
 	{
 		return Prefabs::CreateEnemy(world, {"Enemy", {}, stats, {}, {}, {}});

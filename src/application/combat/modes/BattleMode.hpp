@@ -32,8 +32,6 @@ class BattleMode : public IMode {
 	void HandleBattleInfoRequest() const;
 	void HandleCombatActionRequest(const CombatActionRequest &combatActionRequest);
 
-	void CreateParties(std::vector<Engine::ECS::Entity> &partyMembers, std::vector<Engine::ECS::Entity> &enemies) const;
-
 	BattleMessageBus messageBus;
 	Engine::ECS::World &world;
 	Renderer &renderer;
