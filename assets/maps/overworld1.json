@@ -65506,6 +65506,19 @@
                  "width":192,
                  "x":2544,
                  "y":8476
+                }, 
+                {
+                 "gid":359,
+                 "height":256,
+                 "id":4982,
+                 "name":"West tower",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":128,
+                 "x":423.878787878788,
+                 "y":1272
                 }],
          "opacity":1,
          "properties":[
@@ -65534,8 +65547,8 @@
                  "type":"Spawn",
                  "visible":true,
                  "width":0,
-                 "x":640,
-                 "y":576
+                 "x":800,
+                 "y":756
                 }, 
                 {
                  "height":0,
@@ -65570,7 +65583,7 @@
                  "opacity":1,
                  "point":true,
                  "rotation":0,
-                 "type":"NPC",
+                 "type":"Villager",
                  "visible":true,
                  "width":0,
                  "x":866,
@@ -65583,7 +65596,7 @@
                  "opacity":1,
                  "point":true,
                  "rotation":0,
-                 "type":"NPC",
+                 "type":"NPC_Guard",
                  "visible":true,
                  "width":0,
                  "x":2068,
@@ -65592,11 +65605,11 @@
                 {
                  "height":0,
                  "id":4937,
-                 "name":"NPC_King",
+                 "name":"Boss_Village1",
                  "opacity":1,
                  "point":true,
                  "rotation":0,
-                 "type":"NPC",
+                 "type":"Boss",
                  "visible":true,
                  "width":0,
                  "x":1956,
@@ -65618,15 +65631,28 @@
                 {
                  "height":0,
                  "id":4942,
-                 "name":"NPC_Priest",
+                 "name":"Priest_Village1",
                  "opacity":1,
                  "point":true,
                  "rotation":0,
-                 "type":"NPC",
+                 "type":"Priest",
                  "visible":true,
                  "width":0,
                  "x":1324,
                  "y":2076
+                }, 
+                {
+                 "height":0,
+                 "id":4983,
+                 "name":"Enemy_Pawn",
+                 "opacity":1,
+                 "point":true,
+                 "rotation":0,
+                 "type":"Enemy",
+                 "visible":true,
+                 "width":0,
+                 "x":490.666666666667,
+                 "y":1262.66666666667
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -65917,8 +65943,8 @@
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 350, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 350, 350, 350, 350, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 350, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -66163,7 +66189,7 @@
          "y":0
         }],
  "nextlayerid":14,
- "nextobjectid":4981,
+ "nextobjectid":4984,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -66172,7 +66198,7 @@
         {
          "columns":2,
          "firstgid":1,
-         "image":"world1_v6\/assets\/tilesets\/terrain_water.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/terrain_water.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -66222,7 +66248,7 @@
         {
          "columns":20,
          "firstgid":5,
-         "image":"world1_v6\/assets\/tilesets\/terrain_ground.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/terrain_ground.png",
          "imageheight":256,
          "imagewidth":640,
          "margin":0,
@@ -66235,7 +66261,7 @@
         {
          "columns":8,
          "firstgid":165,
-         "image":"world1_v6\/assets\/tilesets\/terrain_cliffs.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/terrain_cliffs.png",
          "imageheight":512,
          "imagewidth":256,
          "margin":0,
@@ -66537,7 +66563,7 @@
         {
          "columns":6,
          "firstgid":293,
-         "image":"world1_v6\/assets\/tilesets\/terrain_bridges.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/terrain_bridges.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66550,7 +66576,7 @@
         {
          "columns":8,
          "firstgid":341,
-         "image":"world1_v6\/assets\/tilesets\/terrain_foam.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/terrain_foam.png",
          "imageheight":192,
          "imagewidth":1536,
          "margin":0,
@@ -66563,7 +66589,7 @@
         {
          "columns":1,
          "firstgid":349,
-         "image":"world1_v6\/assets\/tilesets\/terrain_shadow.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/terrain_shadow.png",
          "imageheight":192,
          "imagewidth":192,
          "margin":0,
@@ -66576,7 +66602,7 @@
         {
          "columns":1,
          "firstgid":350,
-         "image":"world1_v6\/assets\/tilesets\/collision.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/collision.png",
          "imageheight":32,
          "imagewidth":32,
          "margin":0,
@@ -66599,7 +66625,7 @@
         {
          "columns":1,
          "firstgid":351,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_archery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_archery.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66612,7 +66638,7 @@
         {
          "columns":1,
          "firstgid":352,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_barracks.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_barracks.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66625,7 +66651,7 @@
         {
          "columns":1,
          "firstgid":353,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_castle.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_castle.png",
          "imageheight":256,
          "imagewidth":320,
          "margin":0,
@@ -66638,7 +66664,7 @@
         {
          "columns":1,
          "firstgid":354,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_cottage.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_cottage.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66651,7 +66677,7 @@
         {
          "columns":1,
          "firstgid":355,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_house1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_house1.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66664,7 +66690,7 @@
         {
          "columns":1,
          "firstgid":356,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_house2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_house2.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66677,7 +66703,7 @@
         {
          "columns":1,
          "firstgid":357,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_house3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_house3.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66690,7 +66716,7 @@
         {
          "columns":1,
          "firstgid":358,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_monastery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_monastery.png",
          "imageheight":320,
          "imagewidth":192,
          "margin":0,
@@ -66703,7 +66729,7 @@
         {
          "columns":1,
          "firstgid":359,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_stone_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_stone_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -66716,7 +66742,7 @@
         {
          "columns":1,
          "firstgid":360,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -66729,7 +66755,7 @@
         {
          "columns":4,
          "firstgid":361,
-         "image":"world1_v6\/assets\/tilesets\/building_blue_watchtower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_blue_watchtower.png",
          "imageheight":192,
          "imagewidth":1024,
          "margin":0,
@@ -66742,7 +66768,7 @@
         {
          "columns":1,
          "firstgid":365,
-         "image":"world1_v6\/assets\/tilesets\/building_red_archery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_archery.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66755,7 +66781,7 @@
         {
          "columns":1,
          "firstgid":366,
-         "image":"world1_v6\/assets\/tilesets\/building_red_barracks.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_barracks.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66768,7 +66794,7 @@
         {
          "columns":1,
          "firstgid":367,
-         "image":"world1_v6\/assets\/tilesets\/building_red_cottage.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_cottage.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66781,7 +66807,7 @@
         {
          "columns":1,
          "firstgid":368,
-         "image":"world1_v6\/assets\/tilesets\/building_red_fortress.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_fortress.png",
          "imageheight":256,
          "imagewidth":320,
          "margin":0,
@@ -66794,7 +66820,7 @@
         {
          "columns":1,
          "firstgid":369,
-         "image":"world1_v6\/assets\/tilesets\/building_red_house1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_house1.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66807,7 +66833,7 @@
         {
          "columns":1,
          "firstgid":370,
-         "image":"world1_v6\/assets\/tilesets\/building_red_house2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_house2.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66820,7 +66846,7 @@
         {
          "columns":1,
          "firstgid":371,
-         "image":"world1_v6\/assets\/tilesets\/building_red_house3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_house3.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66833,7 +66859,7 @@
         {
          "columns":1,
          "firstgid":372,
-         "image":"world1_v6\/assets\/tilesets\/building_red_monastery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_monastery.png",
          "imageheight":320,
          "imagewidth":192,
          "margin":0,
@@ -66846,7 +66872,7 @@
         {
          "columns":1,
          "firstgid":373,
-         "image":"world1_v6\/assets\/tilesets\/building_red_stone_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_stone_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -66859,7 +66885,7 @@
         {
          "columns":1,
          "firstgid":374,
-         "image":"world1_v6\/assets\/tilesets\/building_red_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -66872,7 +66898,7 @@
         {
          "columns":4,
          "firstgid":375,
-         "image":"world1_v6\/assets\/tilesets\/building_red_watchtower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_red_watchtower.png",
          "imageheight":192,
          "imagewidth":1024,
          "margin":0,
@@ -66885,7 +66911,7 @@
         {
          "columns":1,
          "firstgid":379,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_archery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_archery.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66898,7 +66924,7 @@
         {
          "columns":1,
          "firstgid":380,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_barracks.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_barracks.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -66911,7 +66937,7 @@
         {
          "columns":1,
          "firstgid":381,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_castle.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_castle.png",
          "imageheight":256,
          "imagewidth":320,
          "margin":0,
@@ -66924,7 +66950,7 @@
         {
          "columns":1,
          "firstgid":382,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_house1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_house1.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66937,7 +66963,7 @@
         {
          "columns":1,
          "firstgid":383,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_house2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_house2.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66950,7 +66976,7 @@
         {
          "columns":1,
          "firstgid":384,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_house3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_house3.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -66963,7 +66989,7 @@
         {
          "columns":1,
          "firstgid":385,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_monastery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_monastery.png",
          "imageheight":320,
          "imagewidth":192,
          "margin":0,
@@ -66976,7 +67002,7 @@
         {
          "columns":1,
          "firstgid":386,
-         "image":"world1_v6\/assets\/tilesets\/building_yellow_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_yellow_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -66989,7 +67015,7 @@
         {
          "columns":1,
          "firstgid":387,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_archery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_archery.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67002,7 +67028,7 @@
         {
          "columns":1,
          "firstgid":388,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_barracks.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_barracks.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67015,7 +67041,7 @@
         {
          "columns":1,
          "firstgid":389,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_house1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_house1.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67028,7 +67054,7 @@
         {
          "columns":1,
          "firstgid":390,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_house2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_house2.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67041,7 +67067,7 @@
         {
          "columns":1,
          "firstgid":391,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_house3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_house3.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67054,7 +67080,7 @@
         {
          "columns":1,
          "firstgid":392,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_monastery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_monastery.png",
          "imageheight":320,
          "imagewidth":192,
          "margin":0,
@@ -67067,7 +67093,7 @@
         {
          "columns":1,
          "firstgid":393,
-         "image":"world1_v6\/assets\/tilesets\/building_purple_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_purple_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -67080,7 +67106,7 @@
         {
          "columns":1,
          "firstgid":394,
-         "image":"world1_v6\/assets\/tilesets\/building_black_archery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_black_archery.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67093,7 +67119,7 @@
         {
          "columns":1,
          "firstgid":395,
-         "image":"world1_v6\/assets\/tilesets\/building_black_barracks.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_black_barracks.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67106,7 +67132,7 @@
         {
          "columns":1,
          "firstgid":396,
-         "image":"world1_v6\/assets\/tilesets\/building_black_castle.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_black_castle.png",
          "imageheight":256,
          "imagewidth":320,
          "margin":0,
@@ -67119,7 +67145,7 @@
         {
          "columns":1,
          "firstgid":397,
-         "image":"world1_v6\/assets\/tilesets\/building_black_monastery.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_black_monastery.png",
          "imageheight":320,
          "imagewidth":192,
          "margin":0,
@@ -67132,7 +67158,7 @@
         {
          "columns":1,
          "firstgid":398,
-         "image":"world1_v6\/assets\/tilesets\/building_black_tower.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_black_tower.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -67145,7 +67171,7 @@
         {
          "columns":1,
          "firstgid":399,
-         "image":"world1_v6\/assets\/tilesets\/building_cottage_construction.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_cottage_construction.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67158,7 +67184,7 @@
         {
          "columns":1,
          "firstgid":400,
-         "image":"world1_v6\/assets\/tilesets\/building_cottage_ruin.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_cottage_ruin.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67171,7 +67197,7 @@
         {
          "columns":1,
          "firstgid":401,
-         "image":"world1_v6\/assets\/tilesets\/building_fortress_construction.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_fortress_construction.png",
          "imageheight":256,
          "imagewidth":320,
          "margin":0,
@@ -67184,7 +67210,7 @@
         {
          "columns":1,
          "firstgid":402,
-         "image":"world1_v6\/assets\/tilesets\/building_fortress_ruin.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_fortress_ruin.png",
          "imageheight":256,
          "imagewidth":320,
          "margin":0,
@@ -67197,7 +67223,7 @@
         {
          "columns":1,
          "firstgid":403,
-         "image":"world1_v6\/assets\/tilesets\/building_stone_tower_construction.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_stone_tower_construction.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -67210,7 +67236,7 @@
         {
          "columns":1,
          "firstgid":404,
-         "image":"world1_v6\/assets\/tilesets\/building_stone_tower_ruin.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_stone_tower_ruin.png",
          "imageheight":256,
          "imagewidth":128,
          "margin":0,
@@ -67223,7 +67249,7 @@
         {
          "columns":1,
          "firstgid":405,
-         "image":"world1_v6\/assets\/tilesets\/building_watchtower_construction.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_watchtower_construction.png",
          "imageheight":192,
          "imagewidth":256,
          "margin":0,
@@ -67236,7 +67262,7 @@
         {
          "columns":1,
          "firstgid":406,
-         "image":"world1_v6\/assets\/tilesets\/building_watchtower_ruin.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_watchtower_ruin.png",
          "imageheight":192,
          "imagewidth":256,
          "margin":0,
@@ -67249,7 +67275,7 @@
         {
          "columns":1,
          "firstgid":407,
-         "image":"world1_v6\/assets\/tilesets\/building_goblin_hut.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_goblin_hut.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67262,7 +67288,7 @@
         {
          "columns":1,
          "firstgid":408,
-         "image":"world1_v6\/assets\/tilesets\/building_goblin_hut_ruin.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_goblin_hut_ruin.png",
          "imageheight":192,
          "imagewidth":128,
          "margin":0,
@@ -67275,7 +67301,7 @@
         {
          "columns":1,
          "firstgid":409,
-         "image":"world1_v6\/assets\/tilesets\/building_gold_mine.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_gold_mine.png",
          "imageheight":128,
          "imagewidth":192,
          "margin":0,
@@ -67288,7 +67314,7 @@
         {
          "columns":1,
          "firstgid":410,
-         "image":"world1_v6\/assets\/tilesets\/building_gold_mine_closed.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_gold_mine_closed.png",
          "imageheight":128,
          "imagewidth":192,
          "margin":0,
@@ -67301,7 +67327,7 @@
         {
          "columns":1,
          "firstgid":411,
-         "image":"world1_v6\/assets\/tilesets\/building_gold_mine_ruin.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/building_gold_mine_ruin.png",
          "imageheight":128,
          "imagewidth":192,
          "margin":0,
@@ -67314,7 +67340,7 @@
         {
          "columns":1,
          "firstgid":412,
-         "image":"world1_v6\/assets\/tilesets\/nature_stump1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_stump1.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67327,7 +67353,7 @@
         {
          "columns":1,
          "firstgid":413,
-         "image":"world1_v6\/assets\/tilesets\/nature_stump2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_stump2.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67340,7 +67366,7 @@
         {
          "columns":1,
          "firstgid":414,
-         "image":"world1_v6\/assets\/tilesets\/nature_stump3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_stump3.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67353,7 +67379,7 @@
         {
          "columns":1,
          "firstgid":415,
-         "image":"world1_v6\/assets\/tilesets\/nature_stump4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_stump4.png",
          "imageheight":256,
          "imagewidth":192,
          "margin":0,
@@ -67366,7 +67392,7 @@
         {
          "columns":8,
          "firstgid":416,
-         "image":"world1_v6\/assets\/tilesets\/nature_tree1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_tree1.png",
          "imageheight":256,
          "imagewidth":1536,
          "margin":0,
@@ -67379,7 +67405,7 @@
         {
          "columns":8,
          "firstgid":424,
-         "image":"world1_v6\/assets\/tilesets\/nature_tree2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_tree2.png",
          "imageheight":256,
          "imagewidth":1536,
          "margin":0,
@@ -67392,7 +67418,7 @@
         {
          "columns":8,
          "firstgid":432,
-         "image":"world1_v6\/assets\/tilesets\/nature_tree3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_tree3.png",
          "imageheight":192,
          "imagewidth":1536,
          "margin":0,
@@ -67405,7 +67431,7 @@
         {
          "columns":8,
          "firstgid":440,
-         "image":"world1_v6\/assets\/tilesets\/nature_tree4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_tree4.png",
          "imageheight":192,
          "imagewidth":1536,
          "margin":0,
@@ -67418,7 +67444,7 @@
         {
          "columns":8,
          "firstgid":448,
-         "image":"world1_v6\/assets\/tilesets\/nature_bush1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_bush1.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67431,7 +67457,7 @@
         {
          "columns":8,
          "firstgid":456,
-         "image":"world1_v6\/assets\/tilesets\/nature_bush2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_bush2.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67444,7 +67470,7 @@
         {
          "columns":8,
          "firstgid":464,
-         "image":"world1_v6\/assets\/tilesets\/nature_bush3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_bush3.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67457,7 +67483,7 @@
         {
          "columns":8,
          "firstgid":472,
-         "image":"world1_v6\/assets\/tilesets\/nature_bush4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_bush4.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67470,7 +67496,7 @@
         {
          "columns":1,
          "firstgid":480,
-         "image":"world1_v6\/assets\/tilesets\/nature_mushroom_large.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_mushroom_large.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67483,7 +67509,7 @@
         {
          "columns":1,
          "firstgid":481,
-         "image":"world1_v6\/assets\/tilesets\/nature_mushroom_medium.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_mushroom_medium.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67496,7 +67522,7 @@
         {
          "columns":1,
          "firstgid":482,
-         "image":"world1_v6\/assets\/tilesets\/nature_mushroom_small.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_mushroom_small.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67509,7 +67535,7 @@
         {
          "columns":1,
          "firstgid":483,
-         "image":"world1_v6\/assets\/tilesets\/nature_plant_medium.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_plant_medium.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67522,7 +67548,7 @@
         {
          "columns":1,
          "firstgid":484,
-         "image":"world1_v6\/assets\/tilesets\/nature_plant_small.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_plant_small.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67535,7 +67561,7 @@
         {
          "columns":1,
          "firstgid":485,
-         "image":"world1_v6\/assets\/tilesets\/nature_pumpkin_large.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_pumpkin_large.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67548,7 +67574,7 @@
         {
          "columns":1,
          "firstgid":486,
-         "image":"world1_v6\/assets\/tilesets\/nature_pumpkin_small.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_pumpkin_small.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67561,7 +67587,7 @@
         {
          "columns":1,
          "firstgid":487,
-         "image":"world1_v6\/assets\/tilesets\/nature_rock1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_rock1.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67574,7 +67600,7 @@
         {
          "columns":1,
          "firstgid":488,
-         "image":"world1_v6\/assets\/tilesets\/nature_rock2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_rock2.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67587,7 +67613,7 @@
         {
          "columns":1,
          "firstgid":489,
-         "image":"world1_v6\/assets\/tilesets\/nature_rock3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_rock3.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67600,7 +67626,7 @@
         {
          "columns":1,
          "firstgid":490,
-         "image":"world1_v6\/assets\/tilesets\/nature_rock4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_rock4.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67613,7 +67639,7 @@
         {
          "columns":8,
          "firstgid":491,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_large1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_large1.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67626,7 +67652,7 @@
         {
          "columns":8,
          "firstgid":499,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_large2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_large2.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67639,7 +67665,7 @@
         {
          "columns":8,
          "firstgid":507,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_large3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_large3.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67652,7 +67678,7 @@
         {
          "columns":8,
          "firstgid":515,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_large4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_large4.png",
          "imageheight":128,
          "imagewidth":1024,
          "margin":0,
@@ -67665,7 +67691,7 @@
         {
          "columns":16,
          "firstgid":523,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_small1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_small1.png",
          "imageheight":64,
          "imagewidth":1024,
          "margin":0,
@@ -67678,7 +67704,7 @@
         {
          "columns":16,
          "firstgid":539,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_small2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_small2.png",
          "imageheight":64,
          "imagewidth":1024,
          "margin":0,
@@ -67691,7 +67717,7 @@
         {
          "columns":16,
          "firstgid":555,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_small3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_small3.png",
          "imageheight":64,
          "imagewidth":1024,
          "margin":0,
@@ -67704,7 +67730,7 @@
         {
          "columns":16,
          "firstgid":571,
-         "image":"world1_v6\/assets\/tilesets\/nature_water_rock_small4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/nature_water_rock_small4.png",
          "imageheight":64,
          "imagewidth":1024,
          "margin":0,
@@ -67717,7 +67743,7 @@
         {
          "columns":1,
          "firstgid":587,
-         "image":"world1_v6\/assets\/tilesets\/prop_bones_large.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_bones_large.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67730,7 +67756,7 @@
         {
          "columns":1,
          "firstgid":588,
-         "image":"world1_v6\/assets\/tilesets\/prop_bones_small.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_bones_small.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67743,7 +67769,7 @@
         {
          "columns":3,
          "firstgid":589,
-         "image":"world1_v6\/assets\/tilesets\/prop_rubber_duck.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_rubber_duck.png",
          "imageheight":32,
          "imagewidth":96,
          "margin":0,
@@ -67756,7 +67782,7 @@
         {
          "columns":1,
          "firstgid":592,
-         "image":"world1_v6\/assets\/tilesets\/prop_scarecrow.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_scarecrow.png",
          "imageheight":192,
          "imagewidth":192,
          "margin":0,
@@ -67769,7 +67795,7 @@
         {
          "columns":1,
          "firstgid":593,
-         "image":"world1_v6\/assets\/tilesets\/prop_sign_arrow.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_sign_arrow.png",
          "imageheight":128,
          "imagewidth":64,
          "margin":0,
@@ -67782,7 +67808,7 @@
         {
          "columns":1,
          "firstgid":594,
-         "image":"world1_v6\/assets\/tilesets\/prop_sign_skull.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_sign_skull.png",
          "imageheight":128,
          "imagewidth":64,
          "margin":0,
@@ -67795,7 +67821,7 @@
         {
          "columns":1,
          "firstgid":595,
-         "image":"world1_v6\/assets\/tilesets\/prop_wood_pile.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/prop_wood_pile.png",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -67808,7 +67834,7 @@
         {
          "columns":6,
          "firstgid":596,
-         "image":"world1_v6\/assets\/tilesets\/animal_sheep.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/animal_sheep.png",
          "imageheight":128,
          "imagewidth":768,
          "margin":0,
@@ -67821,7 +67847,7 @@
         {
          "columns":1,
          "firstgid":602,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud1.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud1.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
@@ -67834,7 +67860,7 @@
         {
          "columns":1,
          "firstgid":603,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud2.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud2.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
@@ -67847,7 +67873,7 @@
         {
          "columns":1,
          "firstgid":604,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud3.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud3.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
@@ -67860,7 +67886,7 @@
         {
          "columns":1,
          "firstgid":605,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud4.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud4.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
@@ -67873,7 +67899,7 @@
         {
          "columns":1,
          "firstgid":606,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud5.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud5.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
@@ -67886,7 +67912,7 @@
         {
          "columns":1,
          "firstgid":607,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud6.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud6.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
@@ -67899,13 +67925,13 @@
         {
          "columns":1,
          "firstgid":608,
-         "image":"world1_v6\/assets\/tilesets\/sky_cloud7.png",
+         "image":"..\/Downloads\/world1_v6\/assets\/tilesets\/sky_cloud7.png",
          "imageheight":256,
          "imagewidth":576,
          "margin":0,
          "name":"Cloud 7",
          "spacing":0,
-         "tilecount":1,
+         "tilecount":0,
          "tileheight":256,
          "tilewidth":576
         }],

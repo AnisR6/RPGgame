@@ -5,5 +5,5 @@
 #include <optional>
 
 struct OverworldState {
-        std::optional<Engine::ECS::Entity> encounteredEnemy;
+        std::optional<Engine::ECS::Entity> interactedNpc;
 };

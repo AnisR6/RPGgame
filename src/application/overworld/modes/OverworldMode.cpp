@@ -3,8 +3,10 @@
 #include "application/overworld/mappers/OverworldMapper.hpp"
 #include "ecs/overworld/components/CollisionComponent.hpp"
 #include "ecs/overworld/components/MapPointComponent.hpp"
+#include "ecs/overworld/components/NpcComponent.hpp"
+#include "ecs/overworld/prefabs/OverworldNpc.hpp"
+#include <map>
 #include "ecs/overworld/components/PositionComponent.hpp"
-#include "ecs/overworld/prefabs/OverworldEnemy.hpp"
 #include "ecs/shared/prefabs/Player.hpp"
 #include "presentation/shared/assets/AssetManager.hpp"
 #include "presentation/shared/rendering/Renderer.hpp"
@@ -21,17 +23,14 @@ namespace {
     constexpr const char* PlayerSpawnPointName = "PlayerSpawn";
     constexpr sf::Vector2f DefaultPlayerSpawnPoint(652.0f, 588.0f);
 
-    struct EnemyPlacement {
-            const char* name;
-            sf::Vector2f offsetFromPlayerSpawn;
-            sf::Color tint;
+    const std::map<std::string, NpcRole> NpcRoles = {
+        {"Enemy", NpcRole::Enemy},
+        {"Boss", NpcRole::Boss},
+        {"Villager", NpcRole::Villager},
+        {"Priest", NpcRole::Priest},
+        {"Seller", NpcRole::Seller},
     };
 
-    constexpr std::array EnemyPlacements = {
-        EnemyPlacement{"Slime", {96.0f, 0.0f}, sf::Color(90, 220, 90)},
-        EnemyPlacement{"Goblin", {128.0f, 0.0f}, sf::Color(170, 140, 60)},
-        EnemyPlacement{"Spider", {160.0f, 0.0f}, sf::Color(110, 60, 140)},
-    };
 }
 
 OverworldMode::OverworldMode(Engine::ECS::World& world, AssetManager& assets, Renderer& renderer,
@@ -44,7 +43,7 @@ OverworldMode::OverworldMode(Engine::ECS::World& world, AssetManager& assets, Re
       playerEntity(Prefabs::CreateOverworldPlayer(world, FindPlayerStartPosition(),
                                                   assets.LoadTexture(PlayerSpriteSheetPath))),
       controller(messageBus, screen, world) {
-    SpawnEnemies(assets);
+    SpawnNpcs(assets);
     SubscribeToEvents();
 }
 
@@ -53,19 +52,35 @@ void OverworldMode::SubscribeToEvents() {
         [this](const OverworldInfoRequest&) { HandleOverworldInfoRequest(); });
 }
 
-void OverworldMode::SpawnEnemies(AssetManager& assets) {
-    const sf::Vector2f playerSpawnPoint = FindPlayerSpawnPoint();
-    const sf::Texture* spriteSheet = assets.LoadTexture(PlayerSpriteSheetPath);
+void OverworldMode::SpawnNpcs(AssetManager& assets) {
+    std::vector<Engine::ECS::Entity> mapPoints;
 
-    for (const EnemyPlacement& placement : EnemyPlacements) {
-        Prefabs::CreateOverworldEnemy(world, placement.name,
-                                      playerSpawnPoint + placement.offsetFromPlayerSpawn,
-                                      spriteSheet, placement.tint);
+    world.CreateQuery<Engine::ECS::Including<MapPointComponent>>().ForEach(
+        [&](Engine::ECS::Entity entity, MapPointComponent&) { mapPoints.push_back(entity); });
+
+    MapComponent& map = world.GetComponent<MapComponent>(mapEntity);
+
+    for (const Engine::ECS::Entity pointEntity : mapPoints) {
+        const std::string name = world.GetComponent<MapPointComponent>(pointEntity).name;
+        const std::string type = world.GetComponent<MapPointComponent>(pointEntity).type;
+        const sf::Vector2f point = world.GetComponent<PositionComponent>(pointEntity).position;
+
+        if (!NpcRoles.contains(type)) {
+            continue;
+        }
+
+        const sf::Texture* picture = assets.LoadTexture("assets/npc/" + name + ".png");
+
+        Prefabs::CreateOverworldNpc(world, name, NpcRoles.at(type), point, picture);
+
+        const int cellX = static_cast<int>(point.x) / map.tileSizeInPixels;
+        const int cellY = static_cast<int>(point.y) / map.tileSizeInPixels;
+        map.solidCells[cellY * map.widthInTiles + cellX] = 1;
     }
 }
 
 void OverworldMode::OnEnter() {
-    state.encounteredEnemy.reset();
+    state.interactedNpc.reset();
     controller.RequestOverworldInfo();
 }
 
@@ -76,9 +91,24 @@ bool OverworldMode::HandleEvent(const sf::Event& event) {
 void OverworldMode::Update(const float deltaTime) {
     world.UpdateSystems(systemManager, deltaTime);
 
-    if (state.encounteredEnemy && callbacks.onStartBattle) {
-        state.encounteredEnemy.reset();
-        callbacks.onStartBattle();
+    if (!state.interactedNpc) {
+        return;
+    }
+
+    const NpcComponent npc = world.GetComponent<NpcComponent>(*state.interactedNpc);
+    state.interactedNpc.reset();
+
+    switch (npc.role) {
+    case NpcRole::Enemy:
+    case NpcRole::Boss:
+        if (callbacks.onStartBattle) {
+            callbacks.onStartBattle();
+        }
+        break;
+    case NpcRole::Villager:
+    case NpcRole::Priest:
+    case NpcRole::Seller:
+        break;
     }
 }
 
@@ -92,20 +122,25 @@ void OverworldMode::HandleOverworldInfoRequest() const {
     messageBus.Publish(OverworldMapper::MapToOverworldInfoResponse(mapEntity, playerEntity));
 }
 
-sf::Vector2f OverworldMode::FindPlayerSpawnPoint() const {
-    sf::Vector2f spawnPoint = DefaultPlayerSpawnPoint;
+
+sf::Vector2f OverworldMode::FindMapPoint(const std::string& pointName) const {
+    sf::Vector2f point = DefaultPlayerSpawnPoint;
 
     auto mapPoints =
         world.CreateQuery<Engine::ECS::Including<MapPointComponent, PositionComponent>>();
 
     mapPoints.ForEach(
         [&](Engine::ECS::Entity, MapPointComponent& mapPoint, PositionComponent& position) {
-            if (mapPoint.name == PlayerSpawnPointName) {
-                spawnPoint = position.position;
+            if (mapPoint.name == pointName) {
+                point = position.position;
             }
         });
 
-    return spawnPoint;
+    return point;
+}
+
+sf::Vector2f OverworldMode::FindPlayerSpawnPoint() const {
+    return FindMapPoint(PlayerSpawnPointName);
 }
 
 sf::Vector2f OverworldMode::FindPlayerStartPosition() const {

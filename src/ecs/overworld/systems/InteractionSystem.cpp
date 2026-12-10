@@ -2,7 +2,7 @@
 
 #include "ecs/core/query/Query.hpp"
 #include "ecs/overworld/components/CollisionComponent.hpp"
-#include "ecs/overworld/components/EncounterComponent.hpp"
+#include "ecs/overworld/components/NpcComponent.hpp"
 #include "ecs/overworld/components/InputComponent.hpp"
 #include "ecs/overworld/components/PositionComponent.hpp"
 
@@ -40,16 +40,16 @@ void InteractionSystem::Update(Engine::ECS::SystemContext& context, float) {
 
     float closestDistance = InteractionRangeInPixels;
 
-    auto encounters = context.CreateQuery<
-        Engine::ECS::Including<EncounterComponent, PositionComponent, CollisionComponent>>();
+    auto npcs = context.CreateQuery<
+        Engine::ECS::Including<NpcComponent, PositionComponent, CollisionComponent>>();
 
-    encounters.ForEach([&](Engine::ECS::Entity entity, EncounterComponent&,
+    npcs.ForEach([&](Engine::ECS::Entity entity, NpcComponent&,
                            PositionComponent& position, CollisionComponent& collision) {
         const float distance = (GetBoxCenter(position, collision) - *interactingCenter).length();
 
         if (distance <= closestDistance) {
             closestDistance = distance;
-            overworldState.encounteredEnemy = entity;
+            overworldState.interactedNpc = entity;
         }
     });
 }

@@ -8,6 +8,7 @@
 #include "ecs/overworld/systems/OverworldState.hpp"
 #include "ecs/overworld/systems/OverworldSystemManager.hpp"
 #include "presentation/overworld/screens/OverworldScreen.hpp"
+#include <string>
 
 #include <SFML/System/Vector2.hpp>
 
@@ -26,10 +27,10 @@ class OverworldMode : public IMode {
 
     private:
         void SubscribeToEvents();
-        void SpawnEnemies(AssetManager& assets);
-
+        void SpawnNpcs(AssetManager& assets);
         void HandleOverworldInfoRequest() const;
 
+        sf::Vector2f FindMapPoint(const std::string& pointName) const;
         sf::Vector2f FindPlayerSpawnPoint() const;
         sf::Vector2f FindPlayerStartPosition() const;
 
