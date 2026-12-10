@@ -2,22 +2,13 @@
 #include "application/callbacks/BattleMenuCallbacks.hpp"
 #include "application/menu_entries/BattleActionMenuEntry.hpp"
 #include "application/menu_entries/BattleActorMenuData.hpp"
-#include "application/menu_entries/CombatantMenuEntry.hpp"
 #include "battle_scene/BattleScene.hpp"
+#include "data/BattleInfo.hpp"
+#include "data/DialogState.hpp"
+#include "data/TargetMenuState.hpp"
 #include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
+#include "menu_stack/MenuStack.hpp"
 #include "presentation/screens/core/Screen.hpp"
-
-struct BattleInfo {
-	std::vector<CombatantMenuEntry> playerParty;
-	std::vector<CombatantMenuEntry> enemies;
-	std::size_t currentPartyMemberIndex = 0;
-};
-
-struct DialogState {
-	std::vector<std::string> battleDialogMessages;
-	std::function<void()> onDialogFinished;
-	std::size_t currentMessageIndex = 0;
-};
 
 class BattleScreen : public Screen {
   private:
@@ -26,30 +17,21 @@ class BattleScreen : public Screen {
 	BattleInfo battleInfo;
 	DialogState dialogState;
 
-	BattleActorMenuData battleActorMenuData;
+	MenuStack menuStack;
 
+	TargetMenuState targetMenuState;
+
+	BattleActorMenuData battleActorMenuData;
 	BattleMenuCallbacks callbacks;
 
-	std::vector<std::unique_ptr<Widget>> menuStack;
-
-	void pushMenu(std::unique_ptr<Widget> widget);
-	void popMenu();
-	void clearMenuStack();
-
+	std::unique_ptr<Widget> createMenu(MenuType menuType);
 	std::unique_ptr<Widget> createMainBattleMenu();
-
 	std::unique_ptr<Widget> createSubMenu(const std::vector<BattleActionMenuEntry> &entries);
+	std::unique_ptr<Widget> createTargetMenu();
 
-	std::unique_ptr<Widget>
-	createTargetMenu(TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
-	                 const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected);
+	void setCurrentMenuToTop();
 
 	void selectAction(const BattleActionMenuEntry &action);
-	void showMain();
-	void showSpellMenu();
-	void showSkillMenu();
-	void showTargetMenu(TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
-	                    const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected);
 
 	[[nodiscard]] std::optional<std::string> getTargetLabel(TargetScope scope,
 	                                                        const std::vector<Engine::ECS::Entity> &targets) const;

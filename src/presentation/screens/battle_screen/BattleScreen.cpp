@@ -1,12 +1,17 @@
 #include "BattleScreen.hpp"
 
-#include "../../../game_state/ecs/system/combat/target_resolver/TargetResolver.hpp"
 #include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
 #include "presentation/widgets/menu/Menu.hpp"
 #include "presentation/widgets/menu/MenuButton.hpp"
 #include "presentation/widgets/menu/MenuColumn.hpp"
 #include "presentation/widgets/menu/MenuContainer.hpp"
 #include "presentation/widgets/menu/MenuText.hpp"
+
+BattleScreen::BattleScreen()
+    : Screen(padding(24.f, menu(), {.background = sf::Color::Black, .fillParent = true})),
+      menuStack([this](const MenuType menuType) { setRootWidget(createMenu(menuType)); })
+{
+}
 
 BattleScreen &BattleScreen::getInstance()
 {
@@ -24,23 +29,6 @@ void BattleScreen::setBattleBackground(const std::filesystem::path &path)
 	battleScene.loadBackground(path);
 }
 
-// Menu Stack
-
-void BattleScreen::pushMenu(std::unique_ptr<Widget> widget)
-{
-	menuStack.push_back(std::move(widget));
-}
-
-void BattleScreen::popMenu()
-{
-	menuStack.pop_back();
-}
-
-void BattleScreen::clearMenuStack()
-{
-	menuStack.clear();
-}
-
 void BattleScreen::setCallbacks(BattleMenuCallbacks newCallbacks)
 {
 	callbacks = std::move(newCallbacks);
@@ -56,23 +44,52 @@ void BattleScreen::setBattleInfo(BattleInfo newBattleInfo)
 void BattleScreen::setBattleActorMenuData(BattleActorMenuData data)
 {
 	battleActorMenuData = std::move(data);
-	showMain();
+	menuStack.pushMenu(MenuType::MainMenu);
 }
 
-BattleScreen::BattleScreen() : Screen(padding(24.f, menu(), {.background = sf::Color::Black, .fillParent = true})) {}
+void BattleScreen::setCurrentMenuToTop()
+{
+	if (menuStack.isEmpty()) {
+		throw std::runtime_error("menuStack is empty current menu cannot be set");
+	}
+	setRootWidget(createMenu(menuStack.topMenu()));
+}
+
+std::unique_ptr<Widget> BattleScreen::createMenu(const MenuType menuType)
+{
+	switch (menuType) {
+	case MenuType::MainMenu: {
+		return createMainBattleMenu();
+	}
+	case MenuType::SpellMenu: {
+		return createSubMenu(battleActorMenuData.spells);
+	}
+	case MenuType::SkillMenu: {
+		return createSubMenu(battleActorMenuData.skills);
+	}
+	// case MenuType::ItemMenu:
+	// TODO: implement Item Menu as soon as items are implemented
+	case MenuType::TargetMenu: {
+		return createTargetMenu();
+	}
+	default:
+		throw std::runtime_error("Unknown Menu Type");
+	}
+}
 
 void BattleScreen::selectAction(const BattleActionMenuEntry &action)
 {
 	auto actionCallback = callbacks.onActionSelected;
 	const auto actionEntity = action.entity;
-
-	showTargetMenu(
-	    action.targetScope, action.targetGroups,
-	    [actionCallback = std::move(actionCallback), actionEntity](std::vector<Engine::ECS::Entity> targetEntities) {
-		    if (actionCallback) {
-			    actionCallback(std::move(targetEntities), actionEntity);
-		    }
-	    });
+	targetMenuState.targetScope = action.targetScope;
+	targetMenuState.targetGroups = action.targetGroups;
+	targetMenuState.onTargetSelected = [actionCallback = std::move(actionCallback),
+	                                    actionEntity](std::vector<Engine::ECS::Entity> targetEntities) {
+		if (actionCallback) {
+			actionCallback(std::move(targetEntities), actionEntity);
+		}
+	};
+	menuStack.pushMenu(MenuType::TargetMenu);
 }
 
 std::unique_ptr<Widget> BattleScreen::createMainBattleMenu()
@@ -95,13 +112,13 @@ std::unique_ptr<Widget> BattleScreen::createMainBattleMenu()
 	}
 
 	if (!battleActorMenuData.spells.empty()) {
-		widgets.push_back(
-		    button(onPressed([this] { showSpellMenu(); }), padding(8.f, text("Spell", 28, sf::Color::White))));
+		widgets.push_back(button(onPressed([this] { menuStack.pushMenu(MenuType::SpellMenu); }),
+		                         padding(8.f, text("Spell", 28, sf::Color::White))));
 	}
 
 	if (!battleActorMenuData.skills.empty()) {
-		widgets.push_back(
-		    button(onPressed([this] { showSkillMenu(); }), padding(8.f, text("Skill", 28, sf::Color::White))));
+		widgets.push_back(button(onPressed([this] { menuStack.pushMenu(MenuType::SkillMenu); }),
+		                         padding(8.f, text("Skill", 28, sf::Color::White))));
 	}
 
 	widgets.push_back(button(onPressed([] {}), padding(8.f, text("Inventory", 28, sf::Color::White))));
@@ -122,22 +139,21 @@ std::unique_ptr<Widget> BattleScreen::createSubMenu(const std::vector<BattleActi
 		                         padding(8.f, text(entry.name, 28, sf::Color::White))));
 	}
 
-	buttons.push_back(button(onPressed([this] { showMain(); }), padding(8.f, text("Back", 28, sf::Color::White))));
+	buttons.push_back(
+	    button(onPressed([this] { menuStack.popMenu(); }), padding(8.f, text("Back", 28, sf::Color::White))));
 	return menu(padding(8.f, column(std::move(buttons))));
 }
 
-std::unique_ptr<Widget>
-BattleScreen::createTargetMenu(const TargetScope targetScope, const std::vector<Engine::ECS::TargetGroup> &targetGroups,
-                               const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected)
+std::unique_ptr<Widget> BattleScreen::createTargetMenu()
 {
 	std::vector<std::unique_ptr<Widget>> buttons;
 
-	for (const auto &targets : targetGroups) {
-		const auto label = getTargetLabel(targetScope, targets);
+	for (const auto &targets : targetMenuState.targetGroups) {
+		const auto label = getTargetLabel(targetMenuState.targetScope, targets);
 		if (!label) {
 			continue;
 		}
-		buttons.push_back(button(onPressed([onTargetSelected, targets] {
+		buttons.push_back(button(onPressed([onTargetSelected = targetMenuState.onTargetSelected, targets] {
 			                         const auto callback = onTargetSelected;
 			                         auto safeTargets = targets;
 			                         if (callback) {
@@ -147,7 +163,8 @@ BattleScreen::createTargetMenu(const TargetScope targetScope, const std::vector<
 		                         padding(8.f, text(label.value(), 28, sf::Color::White))));
 	}
 
-	buttons.push_back(button(onPressed([this] { showMain(); }), padding(8.f, text("Back", 28, sf::Color::White))));
+	buttons.push_back(
+	    button(onPressed([this] { menuStack.popMenu(); }), padding(8.f, text("Back", 28, sf::Color::White))));
 	return menu(padding(8.f, column(std::move(buttons))));
 }
 
@@ -200,30 +217,6 @@ std::optional<std::string> BattleScreen::getTargetLabel(const TargetScope scope,
 	return std::nullopt;
 }
 
-// show functions sets the respective menu as content of the screen
-
-void BattleScreen::showMain()
-{
-	setRootWidget(createMainBattleMenu());
-}
-
-void BattleScreen::showSpellMenu()
-{
-	setRootWidget(createSubMenu(battleActorMenuData.spells));
-}
-
-void BattleScreen::showSkillMenu()
-{
-	setRootWidget(createSubMenu(battleActorMenuData.skills));
-}
-
-void BattleScreen::showTargetMenu(const TargetScope targetScope,
-                                  const std::vector<Engine::ECS::TargetGroup> &targetGroups,
-                                  const std::function<void(std::vector<Engine::ECS::Entity>)> &onTargetSelected)
-{
-	setRootWidget(createTargetMenu(targetScope, targetGroups, onTargetSelected));
-}
-
 void BattleScreen::showBattleDialog(DialogState newDialogState)
 {
 	dialogState.battleDialogMessages = std::move(newDialogState.battleDialogMessages);
@@ -262,6 +255,6 @@ void BattleScreen::advanceBattleDialog()
 	if (const auto callback = std::move(dialogState.onDialogFinished)) {
 		callback();
 	} else {
-		showMain();
+		menuStack.pushMenu(MenuType::MainMenu);
 	}
 }
