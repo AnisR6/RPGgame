@@ -46,12 +46,11 @@ void BattleScreen::setCallbacks(BattleMenuCallbacks newCallbacks)
 	callbacks = std::move(newCallbacks);
 }
 
-void BattleScreen::setBattleInfo(std::vector<CombatantMenuEntry> newPlayerParty,
-                                 std::vector<CombatantMenuEntry> newEnemies, std::size_t partyMemberIndex)
+void BattleScreen::setBattleInfo(BattleInfo newBattleInfo)
 {
-	playerParty = std::move(newPlayerParty);
-	enemies = std::move(newEnemies);
-	currentPartyMemberIndex = partyMemberIndex;
+	battleInfo.playerParty = std::move(newBattleInfo.playerParty);
+	battleInfo.enemies = std::move(newBattleInfo.enemies);
+	battleInfo.currentPartyMemberIndex = newBattleInfo.currentPartyMemberIndex;
 }
 
 void BattleScreen::setBattleActorMenuData(BattleActorMenuData data)
@@ -78,6 +77,8 @@ void BattleScreen::selectAction(const BattleActionMenuEntry &action)
 
 std::unique_ptr<Widget> BattleScreen::createMainBattleMenu()
 {
+	const auto &playerParty = battleInfo.playerParty;
+	const auto currentPartyMemberIndex = battleInfo.currentPartyMemberIndex;
 	std::vector<std::unique_ptr<Widget>> widgets;
 	const auto &currPartyMember = playerParty.at(currentPartyMemberIndex);
 
@@ -169,7 +170,7 @@ std::optional<std::string> BattleScreen::getTargetLabel(const TargetScope scope,
 			return std::nullopt;
 		}
 
-		const auto &entries = scope == TargetScope::SingleEnemy ? enemies : playerParty;
+		const auto &entries = scope == TargetScope::SingleEnemy ? battleInfo.enemies : battleInfo.playerParty;
 
 		const auto it = std::ranges::find(entries, targets.front(), &CombatantMenuEntry::entity);
 
@@ -184,9 +185,9 @@ std::optional<std::string> BattleScreen::getTargetLabel(const TargetScope scope,
 			return std::nullopt;
 		}
 
-		const auto it = std::ranges::find(playerParty, targets.front(), &CombatantMenuEntry::entity);
+		const auto it = std::ranges::find(battleInfo.playerParty, targets.front(), &CombatantMenuEntry::entity);
 
-		if (it == playerParty.end()) {
+		if (it == battleInfo.playerParty.end()) {
 			return std::nullopt;
 		}
 
@@ -223,41 +224,42 @@ void BattleScreen::showTargetMenu(const TargetScope targetScope,
 	setRootWidget(createTargetMenu(targetScope, targetGroups, onTargetSelected));
 }
 
-void BattleScreen::showBattleDialog(std::vector<std::string> messages, std::function<void()> onFinished)
+void BattleScreen::showBattleDialog(DialogState newDialogState)
 {
-	battleDialogMessages = std::move(messages);
-	onDialogFinished = std::move(onFinished);
-	currentMessageIndex = 0;
+	dialogState.battleDialogMessages = std::move(newDialogState.battleDialogMessages);
+	dialogState.onDialogFinished = std::move(newDialogState.onDialogFinished);
+	dialogState.currentMessageIndex = 0;
 	renderBattleDialog();
 }
 
 void BattleScreen::renderBattleDialog()
 {
 
-	setRootWidget(
-	    menu(padding(8.f, column(children(text(battleDialogMessages.at(currentMessageIndex), 28, sf::Color::White),
-	                                      button(onPressed([this]() { advanceBattleDialog(); }),
-	                                             padding(8.f, text("Continue", 20, sf::Color::White)))
+	setRootWidget(menu(padding(
+	    8.f,
+	    column(children(
+	        text(dialogState.battleDialogMessages.at(dialogState.currentMessageIndex), 28, sf::Color::White),
+	        button(onPressed([this]() { advanceBattleDialog(); }), padding(8.f, text("Continue", 20, sf::Color::White)))
 
-	                                          )))));
+	            )))));
 }
 
 void BattleScreen::advanceBattleDialog()
 {
-	if (battleDialogMessages.empty()) {
+	if (dialogState.battleDialogMessages.empty()) {
 		return;
 	}
 
-	++currentMessageIndex;
-	if (currentMessageIndex < battleDialogMessages.size()) {
+	++dialogState.currentMessageIndex;
+	if (dialogState.currentMessageIndex < dialogState.battleDialogMessages.size()) {
 		renderBattleDialog();
 		return;
 	}
 
-	battleDialogMessages.clear();
-	currentMessageIndex = 0;
+	dialogState.battleDialogMessages.clear();
+	dialogState.currentMessageIndex = 0;
 
-	if (const auto callback = std::move(onDialogFinished)) {
+	if (const auto callback = std::move(dialogState.onDialogFinished)) {
 		callback();
 	} else {
 		showMain();

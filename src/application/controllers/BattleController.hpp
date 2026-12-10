@@ -4,8 +4,8 @@
 #include "application/callbacks/BattleMenuCallbacks.hpp"
 #include "application/menu_entries/BattleActionMenuEntry.hpp"
 #include "application/menu_entries/CombatantMenuEntry.hpp"
-#include "game_state/ecs/system/combat/combat_action/ActionResult.hpp"
 #include "game_state/ecs/world/World.hpp"
+#include "presentation/screens/battle_screen/BattleScreen.hpp"
 
 class BattleController {
   private:
@@ -29,8 +29,7 @@ class BattleController {
 	void showPreActionDialog(const ShowPreActionDialogRequest &request) const;
 	void showPostActionDialog(const ShowPostActionDialogRequest &request) const;
 	void showBattleOutcomeDialog(const ShowBattleOutcomeDialogRequest &request) const;
-	static void displayMessageInBattleScreen(const std::vector<std::string> &messages,
-	                                         const std::function<void()> &onFinished);
+	static void displayMessageInBattleScreen(DialogState dialogState);
 
 	void playBattleAnimation(const PlayBattleAnimationRequest &request) const;
 

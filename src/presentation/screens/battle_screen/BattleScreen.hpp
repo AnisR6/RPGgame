@@ -7,17 +7,24 @@
 #include "game_state/ecs/components/combat/TargetScopeComponent.hpp"
 #include "presentation/screens/core/Screen.hpp"
 
+struct BattleInfo {
+	std::vector<CombatantMenuEntry> playerParty;
+	std::vector<CombatantMenuEntry> enemies;
+	std::size_t currentPartyMemberIndex = 0;
+};
+
+struct DialogState {
+	std::vector<std::string> battleDialogMessages;
+	std::function<void()> onDialogFinished;
+	std::size_t currentMessageIndex = 0;
+};
+
 class BattleScreen : public Screen {
   private:
 	BattleScreen();
 	BattleScene battleScene;
-	std::vector<CombatantMenuEntry> playerParty;
-	std::vector<CombatantMenuEntry> enemies;
-	std::size_t currentPartyMemberIndex = 0;
-
-	std::vector<std::string> battleDialogMessages;
-	std::size_t currentMessageIndex = 0;
-	std::function<void()> onDialogFinished;
+	BattleInfo battleInfo;
+	DialogState dialogState;
 
 	BattleActorMenuData battleActorMenuData;
 
@@ -50,11 +57,10 @@ class BattleScreen : public Screen {
   public:
 	static BattleScreen &getInstance();
 	void setCallbacks(BattleMenuCallbacks newCallbacks);
-	void setBattleInfo(std::vector<CombatantMenuEntry> newPlayerParty, std::vector<CombatantMenuEntry> newEnemies,
-	                   std::size_t partyMemberIndex);
+	void setBattleInfo(BattleInfo newBattleInfo);
 	void setBattleActorMenuData(BattleActorMenuData data);
 
-	void showBattleDialog(std::vector<std::string> messages, std::function<void()> onFinished);
+	void showBattleDialog(DialogState newDialogState);
 	void renderBattleDialog();
 	void advanceBattleDialog();
 	void playBattleAnimation();

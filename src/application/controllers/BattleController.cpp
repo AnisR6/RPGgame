@@ -82,25 +82,30 @@ CombatantMenuEntry BattleController::createCombatantMenuEntry(const Engine::ECS:
 void BattleController::showPreActionDialog(const ShowPreActionDialogRequest &request) const
 {
 	const auto &message = BattleDialogBuilder::buildPreActionDialog(world, request.combatAction);
-	displayMessageInBattleScreen({message}, [this]() { battleMessageBus.publish(ShowPreActionDialogFinished{}); });
+	displayMessageInBattleScreen({.battleDialogMessages = {message}, .onDialogFinished = [this]() {
+		                              battleMessageBus.publish(ShowPreActionDialogFinished{});
+	                              }});
 }
 
 void BattleController::showPostActionDialog(const ShowPostActionDialogRequest &request) const
 {
 	const std::vector<std::string> &messages = BattleDialogBuilder::buildPostActionDialog(world, request.actionResult);
-	displayMessageInBattleScreen(messages, [this]() { battleMessageBus.publish(ShowPostActionDialogFinished{}); });
+	displayMessageInBattleScreen({.battleDialogMessages = messages, .onDialogFinished = [this]() {
+		                              battleMessageBus.publish(ShowPostActionDialogFinished{});
+	                              }});
 }
 
 void BattleController::showBattleOutcomeDialog(const ShowBattleOutcomeDialogRequest &request) const
 {
 	const std::string &message = BattleDialogBuilder::buildBattleOutcomeDialog(request.battleOutcome);
-	displayMessageInBattleScreen({message}, [this]() { battleMessageBus.publish(ShowBattleOutcomeDialogFinished{}); });
+	displayMessageInBattleScreen({.battleDialogMessages = {message}, .onDialogFinished = [this]() {
+		                              battleMessageBus.publish(ShowBattleOutcomeDialogFinished{});
+	                              }});
 }
 
-void BattleController::displayMessageInBattleScreen(const std::vector<std::string> &messages,
-                                                    const std::function<void()> &onFinished)
+void BattleController::displayMessageInBattleScreen(DialogState dialogState)
 {
-	BattleScreen::getInstance().showBattleDialog(messages, [onFinished]() { onFinished(); });
+	BattleScreen::getInstance().showBattleDialog(std::move(dialogState));
 }
 
 void BattleController::playBattleAnimation(const PlayBattleAnimationRequest &request) const
@@ -122,7 +127,9 @@ void BattleController::setBattleInfoForBattleScreen() const
 		enemyEntries.push_back(createCombatantMenuEntry(enemy));
 	}
 
-	BattleScreen::getInstance().setBattleInfo(playerPartyEntries, enemyEntries, currentActorIndex);
+	BattleScreen::getInstance().setBattleInfo({.playerParty = std::move(playerPartyEntries),
+	                                           .enemies = std::move(enemyEntries),
+	                                           .currentPartyMemberIndex = currentActorIndex});
 }
 
 void BattleController::setCallbacksForBattleScreen()
