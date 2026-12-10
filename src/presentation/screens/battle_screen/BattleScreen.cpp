@@ -24,6 +24,23 @@ void BattleScreen::setBattleBackground(const std::filesystem::path &path)
 	battleScene.loadBackground(path);
 }
 
+// Menu Stack
+
+void BattleScreen::pushMenu(std::unique_ptr<Widget> widget)
+{
+	menuStack.push_back(std::move(widget));
+}
+
+void BattleScreen::popMenu()
+{
+	menuStack.pop_back();
+}
+
+void BattleScreen::clearMenuStack()
+{
+	menuStack.clear();
+}
+
 void BattleScreen::setCallbacks(BattleMenuCallbacks newCallbacks)
 {
 	callbacks = std::move(newCallbacks);

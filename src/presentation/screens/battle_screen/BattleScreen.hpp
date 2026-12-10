@@ -23,6 +23,12 @@ class BattleScreen : public Screen {
 
 	BattleMenuCallbacks callbacks;
 
+	std::vector<std::unique_ptr<Widget>> menuStack;
+
+	void pushMenu(std::unique_ptr<Widget> widget);
+	void popMenu();
+	void clearMenuStack();
+
 	std::unique_ptr<Widget> createMainBattleMenu();
 
 	std::unique_ptr<Widget> createSubMenu(const std::vector<BattleActionMenuEntry> &entries);

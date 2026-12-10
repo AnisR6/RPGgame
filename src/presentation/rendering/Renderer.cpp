@@ -2,7 +2,7 @@
 
 #include "presentation/widgets/menu/MenuText.hpp"
 
-Renderer::Renderer(FontManager &fonts, sf::Color clearColor) : fonts(fonts), clearColor(clearColor) {}
+Renderer::Renderer(FontManager &fonts, const sf::Color clearColor) : fonts(fonts), clearColor(clearColor) {}
 
 void Renderer::bindFonts(Widget &widget)
 {
@@ -15,13 +15,13 @@ void Renderer::bindFonts(Widget &widget)
 	}
 }
 
-void Renderer::draw(sf::RenderTarget &target, Widget &rootWidget, sf::Vector2f position)
+void Renderer::draw(sf::RenderTarget &target, Widget &rootWidget, const sf::Vector2f position)
 {
 	bindFonts(rootWidget);
 	rootWidget.draw(target, position);
 }
 
-void Renderer::render(sf::RenderWindow &window, Screen &screen, sf::Vector2f position)
+void Renderer::render(sf::RenderWindow &window, Screen &screen, const sf::Vector2f position)
 {
 	window.clear(clearColor);
 	screen.drawScene(window);
