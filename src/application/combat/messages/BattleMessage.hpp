@@ -1,36 +1,44 @@
 #pragma once
-#include "ecs/core/entity/Entity.hpp"
 
-#include <string>
+#include "ecs/combat/systems/combat_action/ActionResult.hpp"
+#include "ecs/combat/systems/combat_action/CombatAction.hpp"
+#include "ecs/combat/systems/turn_execution_system/BattleOutcomeEvaluator.hpp"
+#include "ecs/core/entity/Entity.hpp"
 #include <variant>
 #include <vector>
 
 struct BattleInfoRequest {};
 
 struct BattleInfoResponse {
-        std::vector<Engine::ECS::Entity> playerPartyEntities;
-        std::vector<Engine::ECS::Entity> enemyPartyEntities;
-        std::size_t currentActorIndex;
+	std::vector<Engine::ECS::Entity> playerPartyEntities;
+	std::vector<Engine::ECS::Entity> enemyPartyEntities;
+	std::size_t currentActorIndex;
 };
 
 struct CombatActionRequest {
-        Engine::ECS::Entity actorEntity;
-        std::vector<Engine::ECS::Entity> targetEntities;
-        Engine::ECS::Entity actionEntity;
+	CombatAction combatAction;
 };
 
-struct ShowBattleDialogRequest {
-        Engine::ECS::Entity actorEntity;
-        Engine::ECS::Entity actionEntity;
-        std::vector<Engine::ECS::Entity> targetEntities;
+struct ShowPreActionDialogRequest {
+	CombatAction combatAction;
 };
 
-struct ShowBattleDialogFinished {};
+struct ShowPostActionDialogRequest {
+	ActionResult actionResult;
+};
+
+struct ShowBattleOutcomeDialogRequest {
+	BattleOutcome battleOutcome;
+};
+
+struct ShowPreActionDialogFinished {};
+
+struct ShowPostActionDialogFinished {};
+
+struct ShowBattleOutcomeDialogFinished {};
 
 struct PlayBattleAnimationRequest {
-        Engine::ECS::Entity actorEntity;
-        Engine::ECS::Entity actionEntity;
-        std::vector<Engine::ECS::Entity> targetEntities;
+	CombatAction combatAction;
 };
 
 struct PlayBattleAnimationFinished {};
@@ -38,6 +46,7 @@ struct PlayBattleAnimationFinished {};
 struct PlayerTurnStarted {};
 
 using BattleMessage =
-    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest,
-                 ShowBattleDialogRequest, ShowBattleDialogFinished, PlayBattleAnimationRequest,
+    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowPreActionDialogRequest,
+                 ShowPostActionDialogRequest, ShowPreActionDialogFinished, ShowPostActionDialogFinished,
+                 ShowBattleOutcomeDialogRequest, ShowBattleOutcomeDialogFinished, PlayBattleAnimationRequest,
                  PlayBattleAnimationFinished, PlayerTurnStarted>;

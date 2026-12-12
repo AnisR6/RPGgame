@@ -3,23 +3,23 @@
 #include <vector>
 
 struct HealingEffect {
-        int power;
+	int power;
 };
 
 enum class ElementType { Neutral, Fire, Water, Electro, Earth, Wind };
 
 struct DamageEffect {
-        int power;
-        ElementType element;
-        bool magical;
+	int power;
+	ElementType element;
+	bool magical;
 };
 
 struct CostMPEffect {
-        int mpCost;
+	int mpCost;
 };
 
 using ActionEffect = std::variant<DamageEffect, HealingEffect, CostMPEffect>;
 
 struct ActionEffectsComponent {
-        std::vector<ActionEffect> actionEffects;
+	std::vector<ActionEffect> actionEffects;
 };

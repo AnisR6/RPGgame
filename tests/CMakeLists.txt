@@ -1,8 +1,8 @@
 find_package(Catch2 CONFIG REQUIRED)
 
-add_executable(tests
-        unit/BattleSystemTest.cpp
-)
+file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS unit/*.cpp)
+
+add_executable(tests ${TEST_SOURCES})
 
 target_link_libraries(tests PRIVATE
         game_logic
@@ -14,4 +14,3 @@ include(Catch)
 catch_discover_tests(tests
         WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
 )
-

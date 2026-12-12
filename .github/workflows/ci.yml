@@ -80,7 +80,9 @@ jobs:
             libxcursor-dev \
             libudev-dev \
             libgl1-mesa-dev \
-            libopenal-dev
+            libopenal-dev \
+            xvfb \
+            xauth
 
       - name: Create vcpkg binary cache directory
         shell: bash
@@ -93,5 +95,10 @@ jobs:
       - name: Build
         run: cmake --build "${{ matrix.build_dir }}" --parallel
 
-      - name: Test
+      - name: Test (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a ctest --test-dir "${{ matrix.build_dir }}" --output-on-failure
+
+      - name: Test (Windows/macOS)
+        if: runner.os != 'Linux'
         run: ctest --test-dir "${{ matrix.build_dir }}" --output-on-failure
