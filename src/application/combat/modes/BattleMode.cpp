@@ -1,6 +1,6 @@
 #include "application/combat/modes/BattleMode.hpp"
 
-#include "application/combat/debug/DebugBattle.hpp"
+#include "../debug_battle/DebugBattle.hpp"
 #include "ecs/combat/prefabs/CombatSkill.hpp"
 #include "ecs/combat/prefabs/Enemy.hpp"
 #include "ecs/combat/systems/TurnOrder.hpp"
