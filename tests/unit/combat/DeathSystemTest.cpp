@@ -1,6 +1,6 @@
-#include "game_state/ecs/system/combat/death_system/DeathSystem.hpp"
-
 #include "CombatTestFixture.hpp"
+#include "ecs/combat/systems/DeathRules.hpp"
+
 #include <catch2/catch_test_macros.hpp>
 #include <utility>
 
@@ -16,7 +16,7 @@ class SystemForDeathSystemTests : public Engine::ECS::ISystem {
 
 	void Update(Engine::ECS::SystemContext &context, float deltaTime) override
 	{
-		Engine::ECS::DeathSystem::Update(context, combatants);
+		DeathRules::UpdateDeadComponents(context, combatants);
 	}
 };
 } // namespace

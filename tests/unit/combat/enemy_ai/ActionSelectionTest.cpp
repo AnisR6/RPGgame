@@ -1,4 +1,4 @@
-#include "game_state/ecs/system/combat/enemy_ai_system/action_selection/ActionSelection.hpp"
+#include "ecs/combat/systems/enemy_ai_system/action_selection/ActionSelection.hpp"
 #include "../CombatTestFixture.hpp"
 #include <algorithm>
 #include <catch2/catch_test_macros.hpp>

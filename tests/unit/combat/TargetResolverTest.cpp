@@ -1,5 +1,6 @@
+#include "ecs/combat/systems/target_resolver/TargetResolver.hpp"
+
 #include "CombatTestFixture.hpp"
-#include "game_state/ecs/components/combat/DeadComponent.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -19,7 +20,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Only living enemies can be targeted", "[com
 
 	SECTION("SingleEnemy")
 	{
-		const auto groups = targetResolver.resolve(TargetScope::SingleEnemy, actor, allies, enemies);
+		const auto groups = TargetResolver::Resolve(TargetScope::SingleEnemy, actor, allies, enemies, world);
 
 		REQUIRE(groups.size() == 2);
 
@@ -32,7 +33,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Only living enemies can be targeted", "[com
 
 	SECTION("AllEnemies")
 	{
-		const auto groups = targetResolver.resolve(TargetScope::AllEnemies, actor, allies, enemies);
+		const auto groups = TargetResolver::Resolve(TargetScope::AllEnemies, actor, allies, enemies, world);
 
 		REQUIRE(groups.size() == 1);
 		REQUIRE(groups.front().size() == 2);
@@ -55,7 +56,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Allies are targeted according to their deat
 
 	SECTION("SingleAlly")
 	{
-		const auto groups = targetResolver.resolve(TargetScope::SingleAlly, actor, allies, {});
+		const auto groups = TargetResolver::Resolve(TargetScope::SingleAlly, actor, allies, {}, world);
 
 		REQUIRE(groups.size() == 2);
 
@@ -68,7 +69,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Allies are targeted according to their deat
 
 	SECTION("SingleDeadAlly")
 	{
-		const auto groups = targetResolver.resolve(TargetScope::SingleDeadAlly, actor, allies, {});
+		const auto groups = TargetResolver::Resolve(TargetScope::SingleDeadAlly, actor, allies, {}, world);
 
 		REQUIRE(groups.size() == 1);
 		REQUIRE(groups.front().size() == 1);
@@ -78,7 +79,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Allies are targeted according to their deat
 
 	SECTION("AllAllies")
 	{
-		const auto groups = targetResolver.resolve(TargetScope::AllAllies, actor, allies, {});
+		const auto groups = TargetResolver::Resolve(TargetScope::AllAllies, actor, allies, {}, world);
 
 		REQUIRE(groups.size() == 1);
 		REQUIRE(groups.front().size() == 2);
@@ -89,7 +90,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Allies are targeted according to their deat
 
 	SECTION("Self")
 	{
-		const auto groups = targetResolver.resolve(TargetScope::Self, actor, allies, {});
+		const auto groups = TargetResolver::Resolve(TargetScope::Self, actor, allies, {}, world);
 
 		REQUIRE(groups.size() == 1);
 		REQUIRE(groups.front().size() == 1);
@@ -108,17 +109,17 @@ TEST_CASE_METHOD(CombatTestFixture, "No target groups are created without valid 
 
 	SECTION("SingleEnemy")
 	{
-		CHECK(targetResolver.resolve(TargetScope::SingleEnemy, actor, {actor}, {enemy}).empty());
+		CHECK(TargetResolver::Resolve(TargetScope::SingleEnemy, actor, {actor}, {enemy}, world).empty());
 	}
 
 	SECTION("AllEnemies")
 	{
-		CHECK(targetResolver.resolve(TargetScope::AllEnemies, actor, {actor}, {enemy}).empty());
+		CHECK(TargetResolver::Resolve(TargetScope::AllEnemies, actor, {actor}, {enemy}, world).empty());
 	}
 
 	SECTION("No dead allies to revive")
 	{
-		CHECK(targetResolver.resolve(TargetScope::SingleDeadAlly, actor, {actor}, {enemy}).empty());
+		CHECK(TargetResolver::Resolve(TargetScope::SingleDeadAlly, actor, {actor}, {enemy}, world).empty());
 	}
 }
 
@@ -139,7 +140,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Single enemy retargeting works correctly", 
 
 	SECTION("Valid target remains unchanged")
 	{
-		REQUIRE(targetResolver.retarget(battleState, action));
+		REQUIRE(TargetResolver::Retarget(battleState, action, world));
 
 		REQUIRE(action.targetEntities.size() == 1);
 		CHECK(action.targetEntities.front() == enemy2);
@@ -150,7 +151,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Single enemy retargeting works correctly", 
 		getStats(enemy2).currHP = 0;
 		world.EmplaceComponent<DeadComponent>(enemy2);
 
-		REQUIRE(targetResolver.retarget(battleState, action));
+		REQUIRE(TargetResolver::Retarget(battleState, action, world));
 
 		REQUIRE(action.targetEntities.size() == 1);
 		CHECK(action.targetEntities.front() == enemy1);
@@ -164,7 +165,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Single enemy retargeting works correctly", 
 		world.EmplaceComponent<DeadComponent>(enemy1);
 		world.EmplaceComponent<DeadComponent>(enemy2);
 
-		CHECK_FALSE(targetResolver.retarget(battleState, action));
+		CHECK_FALSE(TargetResolver::Retarget(battleState, action, world));
 	}
 }
 
@@ -175,7 +176,7 @@ TEST_CASE_METHOD(CombatTestFixture, "AoE retargeting updates target groups", "[c
 	const auto enemy2 = createEnemy(defaultStats);
 	const auto enemy3 = createEnemy(defaultStats);
 
-	const auto spell = createAttackSpell(10, TargetScope::AllEnemies, ElementType::FIRE);
+	const auto spell = createAttackSpell(10, TargetScope::AllEnemies, ElementType::Fire);
 
 	CombatAction action{.actorEntity = actor, .targetEntities = {enemy1, enemy2, enemy3}, .actionEntity = spell};
 
@@ -191,7 +192,7 @@ TEST_CASE_METHOD(CombatTestFixture, "AoE retargeting updates target groups", "[c
 	getStats(enemy2).currHP = 0;
 	world.EmplaceComponent<DeadComponent>(enemy2);
 
-	REQUIRE(targetResolver.retarget(battleState, action));
+	REQUIRE(TargetResolver::Retarget(battleState, action, world));
 
 	REQUIRE(action.targetEntities.size() == 2);
 
@@ -222,7 +223,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Enemy retargeting selects living party memb
 	getStats(hero2).currHP = 0;
 	world.EmplaceComponent<DeadComponent>(hero2);
 
-	REQUIRE(targetResolver.retarget(battleState, action));
+	REQUIRE(TargetResolver::Retarget(battleState, action, world));
 
 	REQUIRE(action.targetEntities.size() == 1);
 

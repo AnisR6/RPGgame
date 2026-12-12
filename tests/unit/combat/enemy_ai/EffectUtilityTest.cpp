@@ -1,4 +1,5 @@
-#include "game_state/ecs/system/combat/enemy_ai_system/action_selection/utility/EffectUtility.hpp"
+#include "ecs/combat/systems/enemy_ai_system/action_selection/utility/EffectUtility.hpp"
+#include "ecs/combat/systems/combat_action/ActionResult.hpp"
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 

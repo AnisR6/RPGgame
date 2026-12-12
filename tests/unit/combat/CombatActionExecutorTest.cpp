@@ -32,7 +32,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Magical damage is calculated correctly, MP 
 {
 	const auto actor = createPartyMember(defaultStats);
 	const auto target = createEnemy(defaultStats);
-	const auto fireball = createAttackSpell(10, TargetScope::SingleEnemy, ElementType::FIRE);
+	const auto fireball = createAttackSpell(10, TargetScope::SingleEnemy, ElementType::Fire);
 
 	const CombatAction action{.actorEntity = actor, .targetEntities = {target}, .actionEntity = fireball};
 
@@ -117,7 +117,7 @@ TEST_CASE_METHOD(CombatTestFixture, "AoE damage affects all targets", "[combat][
 	const auto enemy1 = createEnemy(defaultStats);
 	const auto enemy2 = createEnemy(defaultStats);
 
-	const auto spell = createAttackSpell(10, TargetScope::AllEnemies, ElementType::FIRE);
+	const auto spell = createAttackSpell(10, TargetScope::AllEnemies, ElementType::Fire);
 
 	const CombatAction action{.actorEntity = actor, .targetEntities = {enemy1, enemy2}, .actionEntity = spell};
 
@@ -180,7 +180,7 @@ TEST_CASE_METHOD(CombatTestFixture, "Spell simulation does not consume MP", "[co
 	const auto actor = createPartyMember(defaultStats);
 	const auto target = createEnemy(defaultStats);
 
-	const auto spell = createAttackSpell(10, TargetScope::SingleEnemy, ElementType::FIRE);
+	const auto spell = createAttackSpell(10, TargetScope::SingleEnemy, ElementType::Fire);
 
 	const CombatAction action{.actorEntity = actor, .targetEntities = {target}, .actionEntity = spell};
 

@@ -1,21 +1,18 @@
 #pragma once
-#include "game_state/ecs/components/combat/DeadComponent.hpp"
-#include "game_state/ecs/prefabs/characters/enemy/Enemy.hpp"
-#include "game_state/ecs/prefabs/characters/party_member/PartyMember.hpp"
-#include "game_state/ecs/prefabs/combat_action/BaseAttack.hpp"
-#include "game_state/ecs/prefabs/combat_action/CombatSkill.hpp"
-#include "game_state/ecs/prefabs/combat_action/Spell.hpp"
-#include "game_state/ecs/system/combat/combat_action/combat_action_executor/CombatActionExecutor.hpp"
-#include "game_state/ecs/system/combat/target_resolver/TargetResolver.hpp"
-#include "game_state/ecs/system/combat/turn_execution_system/BattleOutcomeEvaluator.hpp"
-#include "game_state/ecs/world/World.hpp"
+#include "ecs/combat/prefabs/BaseAttack.hpp"
+#include "ecs/combat/prefabs/CombatSkill.hpp"
+#include "ecs/combat/prefabs/Enemy.hpp"
+#include "ecs/combat/prefabs/PartyMember.hpp"
+#include "ecs/combat/prefabs/Spell.hpp"
+#include "ecs/combat/systems/combat_action/combat_action_executor/CombatActionExecutor.hpp"
+#include "ecs/combat/systems/turn_execution_system/BattleOutcomeEvaluator.hpp"
+#include "ecs/core/world/World.hpp"
 
 struct CombatTestFixture {
 	Engine::ECS::World world;
 
 	Engine::ECS::SystemManager systemManager;
 	CombatActionExecutor executor{world};
-	Engine::ECS::TargetResolver targetResolver{world};
 
 	BattleOutcomeEvaluator battleOutcomeEvaluator{};
 
@@ -42,27 +39,27 @@ struct CombatTestFixture {
 
 	Engine::ECS::Entity createEnemy(const StatsComponent &stats)
 	{
-		return Prefabs::createEnemy(world, {"Enemy", {}, stats, {}, {}, {}});
+		return Prefabs::CreateEnemy(world, {"Enemy", {}, stats, {}, {}, {}});
 	}
 
 	Engine::ECS::Entity createPartyMember(const StatsComponent &stats)
 	{
-		return Prefabs::createPartyMember(world, {"Hero", {}, stats, {}});
+		return Prefabs::CreatePartyMember(world, {"Hero", {}, stats, {}});
 	}
 
 	Engine::ECS::Entity createBaseAttack(const int power = 10)
 	{
-		return Prefabs::createBaseAttack(
+		return Prefabs::CreateBaseAttack(
 		    world, {{},
 		            {},
 		            "Base Attack",
 		            TargetScope::SingleEnemy,
-		            {{DamageEffect{.power = power, .element = ElementType::NEUTRAL, .magical = false}}}});
+		            {{DamageEffect{.power = power, .element = ElementType::Neutral, .magical = false}}}});
 	}
 
 	Engine::ECS::Entity createAttackSpell(const int power, const TargetScope targetScope, const ElementType element)
 	{
-		return Prefabs::createSpell(
+		return Prefabs::CreateSpell(
 		    world, {{},
 		            {},
 		            "Spell",
@@ -72,19 +69,19 @@ struct CombatTestFixture {
 
 	Engine::ECS::Entity createHealSpell(const int power, const TargetScope targetScope)
 	{
-		return Prefabs::createSpell(
+		return Prefabs::CreateSpell(
 		    world, {{}, {}, "Spell", targetScope, {{HealingEffect{.power = power}, CostMPEffect{.mpCost = 5}}}});
 	}
 
 	Engine::ECS::Entity createRevive(const int power)
 	{
-		return Prefabs::createSpell(world,
+		return Prefabs::CreateSpell(world,
 		                            {{}, {}, "Revive", TargetScope::SingleDeadAlly, {{HealingEffect{.power = power}}}});
 	}
 
 	Engine::ECS::Entity createSkill(const int power, const TargetScope targetScope, const ElementType element)
 	{
-		return Prefabs::createCombatSkill(
+		return Prefabs::CreateCombatSkill(
 		    world,
 		    {{}, {}, "Skill", targetScope, {{DamageEffect{.power = power, .element = element, .magical = false}}}});
 	}
