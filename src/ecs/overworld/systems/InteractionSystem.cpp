@@ -33,6 +33,7 @@ void InteractionSystem::Update(Engine::ECS::SystemContext& context, float) {
             interactingCenter = GetBoxCenter(position, collision);
         }
     });
+    overworldState.interactPressed = interactingCenter.has_value();
 
     if (!interactingCenter) {
         return;

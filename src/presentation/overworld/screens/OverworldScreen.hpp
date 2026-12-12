@@ -6,7 +6,7 @@
 
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Window/Event.hpp>
-
+#include <string>
 #include <memory>
 #include <vector>
 
@@ -29,12 +29,20 @@ class OverworldScreen {
 
         [[nodiscard]] bool IsWidgetLayerVisible(WidgetLayer layer) const;
 
+        void ShowDialog(std::string message);
+
+        void HideDialog();
+
+        bool IsDialogOpen() const;
+
     private:
         struct LayeredWidget {
                 WidgetLayer layer;
                 std::unique_ptr<Widget> root;
                 bool visible = true;
         };
+
+        std::unique_ptr<Widget> dialog;
 
         void DrawWidgetLayer(sf::RenderTarget& target, WidgetLayer layer);
 

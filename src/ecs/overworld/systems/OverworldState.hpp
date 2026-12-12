@@ -6,4 +6,5 @@
 
 struct OverworldState {
         std::optional<Engine::ECS::Entity> interactedNpc;
+        bool interactPressed = false;
 };

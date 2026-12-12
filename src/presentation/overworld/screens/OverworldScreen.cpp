@@ -31,6 +31,10 @@ void OverworldScreen::Render(sf::RenderTarget& target) {
     for (const WidgetLayer layer : WidgetLayerOrder) {
         DrawWidgetLayer(target, layer);
     }
+
+    if (dialog) {
+        renderer.DrawWidget(target, *dialog, { 40.f, 600.f });
+    }
 }
 
 bool OverworldScreen::HandleEvent(const sf::Event& event) {
@@ -84,4 +88,18 @@ void OverworldScreen::DrawWidgetLayer(sf::RenderTarget& target, WidgetLayer laye
             renderer.DrawWidget(target, *layeredWidget.root);
         }
     }
+}
+
+void OverworldScreen::ShowDialog(std::string message) {
+    dialog = padding(16.f, text(std::move(message), 24),
+        { .background = sf::Color(0, 0, 0, 200), .border = sf::Color::White,
+         .borderThickness = 2.f });
+}
+
+void OverworldScreen::HideDialog() {
+    dialog.reset();
+}
+
+bool OverworldScreen::IsDialogOpen() const {
+    return dialog != nullptr;
 }

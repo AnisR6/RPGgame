@@ -10,7 +10,6 @@
 #include "ecs/shared/prefabs/Player.hpp"
 #include "presentation/shared/assets/AssetManager.hpp"
 #include "presentation/shared/rendering/Renderer.hpp"
-
 #include <SFML/Graphics/Color.hpp>
 
 #include <array>
@@ -29,6 +28,10 @@ namespace {
         {"Villager", NpcRole::Villager},
         {"Priest", NpcRole::Priest},
         {"Seller", NpcRole::Seller},
+    };
+    const std::map<std::string, std::string> NpcLines = {
+         {"Elder_Village1", "Welcome to our village ! traveler."},
+         {"Priest_Village1", "May the light guide you."},
     };
 
 }
@@ -54,6 +57,7 @@ void OverworldMode::SubscribeToEvents() {
 
 void OverworldMode::SpawnNpcs(AssetManager& assets) {
     std::vector<Engine::ECS::Entity> mapPoints;
+
 
     world.CreateQuery<Engine::ECS::Including<MapPointComponent>>().ForEach(
         [&](Engine::ECS::Entity entity, MapPointComponent&) { mapPoints.push_back(entity); });
@@ -91,6 +95,14 @@ bool OverworldMode::HandleEvent(const sf::Event& event) {
 void OverworldMode::Update(const float deltaTime) {
     world.UpdateSystems(systemManager, deltaTime);
 
+    if (screen.IsDialogOpen()) {
+        if (state.interactPressed) {
+            screen.HideDialog();
+        }
+        state.interactedNpc.reset();
+        return;
+    }
+
     if (!state.interactedNpc) {
         return;
     }
@@ -100,14 +112,13 @@ void OverworldMode::Update(const float deltaTime) {
 
     switch (npc.role) {
     case NpcRole::Enemy:
-    case NpcRole::Boss:
-        if (callbacks.onStartBattle) {
-            callbacks.onStartBattle();
-        }
+    case NpcRole::Boss:  
+        callbacks.onStartBattle();
         break;
     case NpcRole::Villager:
     case NpcRole::Priest:
     case NpcRole::Seller:
+        screen.ShowDialog(NpcLines.contains(npc.name) ? NpcLines.at(npc.name) : "...");
         break;
     }
 }

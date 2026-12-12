@@ -17,7 +17,7 @@ namespace Prefabs {
     inline Engine::ECS::Entity CreateOverworldNpc(Engine::ECS::World& world, std::string name,
                                                     const NpcRole role,
                                                     const sf::Vector2f standingPoint,
-                                                    const sf::Texture* spriteSheet
+                                                    const sf::Texture* spriteSheet                                                 
                                                     ) {
         const auto npc = world.CreateEntity();
         const CollisionComponent collision;
@@ -26,7 +26,7 @@ namespace Prefabs {
         world.EmplaceComponent<PositionComponent>(
             npc, PositionComponent{standingPoint - sf::Vector2f(halfBox, halfBox)});
         world.EmplaceComponent<CollisionComponent>(npc, collision);
-        world.EmplaceComponent<NpcComponent>(npc, NpcComponent{ std::move(name), role });
+        world.EmplaceComponent<NpcComponent>(npc, NpcComponent{ name, role });
 
         auto& sprite = world.EmplaceComponent<SpriteComponent>(npc);
         sprite.spriteSheet = spriteSheet;
