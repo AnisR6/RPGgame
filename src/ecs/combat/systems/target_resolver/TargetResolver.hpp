@@ -39,6 +39,7 @@ template <TargetResolverContext TContext>
 		}
 		return result;
 	}
+	case TargetScope::Flee:
 	case TargetScope::AllAllies:
 	case TargetScope::AllEnemies: {
 		const auto &candidates = targetScope == TargetScope::AllAllies ? allies : enemies;
@@ -82,7 +83,6 @@ template <TargetResolverContext TContext>
 		return {std::move(targetGroup)};
 	}
 	}
-
 	return {};
 }
 

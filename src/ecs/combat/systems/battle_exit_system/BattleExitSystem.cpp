@@ -33,7 +33,7 @@ void BattleExitSystem::Update(SystemContext &context, float deltaTime)
 
 	if (outcomeDialogFinished) {
 		battleMessageBus.Publish(BattleExitRequest{});
-		outcomeDialogFinished = false;
+		Reset();
 	}
 }
 

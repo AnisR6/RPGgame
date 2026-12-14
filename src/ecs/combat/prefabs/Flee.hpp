@@ -11,7 +11,7 @@ struct FleeBlueprint {
 	ActionComponent actionComponent;
 	FleeComponent fleeComponent;
 	NameComponent nameComponent;
-	TargetScopeComponent targetScopeComponent{TargetScope::Self};
+	TargetScopeComponent targetScopeComponent{TargetScope::Flee};
 	ActionEffectsComponent actionEffectsComponent{.actionEffects = {FleeEffect{}}};
 };
 

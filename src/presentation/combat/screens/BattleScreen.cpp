@@ -160,6 +160,8 @@ std::optional<std::string> BattleScreen::GetTargetLabel(const TargetScope scope,
 	case TargetScope::AllDeadAllies: {
 		return "All Allies";
 	}
+	case TargetScope::Flee:
+		return "Flee";
 	}
 	return std::nullopt;
 }
