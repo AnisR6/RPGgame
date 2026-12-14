@@ -3,6 +3,9 @@
 #include "ecs/combat/systems/combat_action/ActionResult.hpp"
 #include "ecs/combat/systems/combat_action/combat_action_executor/StatsContext.hpp"
 
+#include <algorithm>
+#include <random>
+
 namespace Engine::ECS::EffectApplication {
 
 namespace {
@@ -47,6 +50,26 @@ namespace {
 	const auto previousMP = actorStats.currMP;
 	actorStats.currMP = std::max(0, actorStats.currMP - effect.mpCost);
 	return CostMPEffectResult{.consumedMP = previousMP - actorStats.currMP, .actorMaxMP = actorStats.maxHP};
+}
+
+EffectResult applyEffect(const FleeEffect &, const StatsContext &statsContext)
+{
+	const auto &actorStats = statsContext.actor.stats;
+	float enemyPartySpeed = 0.0f;
+	for (const auto &enemy : statsContext.targets) {
+		enemyPartySpeed += static_cast<float>(enemy.stats.speed);
+	}
+	const float avgEnemySpeed = enemyPartySpeed / static_cast<float>(statsContext.targets.size());
+	const float actorSpeed = actorStats.speed;
+
+	const float chance = std::ranges::clamp(0.50f + (actorSpeed - avgEnemySpeed) * 0.02f, 0.10f, 0.90f);
+
+	static std::mt19937 rng{std::random_device{}()};
+	std::uniform_real_distribution dist(0.0f, 1.0f);
+	if (dist(rng) < chance) {
+		return FleeEffectResult{FleeOutcome::Fled};
+	}
+	return FleeEffectResult{FleeOutcome::CouldNotFlee};
 }
 } // namespace
 

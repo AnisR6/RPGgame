@@ -47,7 +47,14 @@ void CreateParties(ECS::World &world, std::vector<ECS::Entity> &partyMembers, st
 	            {},
 	            "Ice Slash",
 	            TargetScope::AllEnemies,
-	            {{DamageEffect{.power = 10, .element = ElementType::Water, .magical = false}}}});
+	            {{DamageEffect{.power = 5, .element = ElementType::Water, .magical = false}}}});
+
+	auto omegaSlash = Prefabs::CreateCombatSkill(
+	    world, {{},
+	            {},
+	            "Omega Slash",
+	            TargetScope::AllEnemies,
+	            {{DamageEffect{.power = 1000, .element = ElementType::Neutral, .magical = false}}}});
 
 	auto baseAttack = Prefabs::CreateBaseAttack(
 	    world, {{},
@@ -59,7 +66,7 @@ void CreateParties(ECS::World &world, std::vector<ECS::Entity> &partyMembers, st
 	auto flee = Prefabs::CreateFlee(world, {{}, {}, "Flee"});
 
 	Prefabs::PlayerBlueprint playerBlueprint{
-	    "John Doe", {}, {}, {}, {}, {}, defaultStats, {{baseAttack, fireball, iceSlash, heal, flee}}};
+	    "John Doe", {}, {}, {}, {}, {}, defaultStats, {{baseAttack, fireball, iceSlash, omegaSlash, heal, flee}}};
 
 	// creating party members
 	Prefabs::PartyMemberBlueprint partyMember1{"Foo", {}, defaultStats, {{baseAttack, iceSlash, heal, flee}}};

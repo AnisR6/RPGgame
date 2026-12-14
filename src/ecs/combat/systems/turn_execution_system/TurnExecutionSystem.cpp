@@ -65,6 +65,12 @@ void TurnExecutionSystem::Update(SystemContext &context, float deltaTime)
 		return;
 	}
 	case ExecutionState::CheckBattleOutcome: {
+		if (escaped) {
+			escaped = false;
+			finishBattle(BattleOutcome::Escaped);
+			return;
+		}
+
 		const auto outcome = BattleOutcomeEvaluator::evaluate(context, battleState);
 		if (outcome != BattleOutcome::Ongoing) {
 			finishBattle(outcome);
@@ -74,6 +80,18 @@ void TurnExecutionSystem::Update(SystemContext &context, float deltaTime)
 		startNextAction(context);
 	}
 	}
+}
+
+void TurnExecutionSystem::Reset()
+{
+	battleState.roundActionsState.roundActions.clear();
+	currentActionIndex = 0;
+	currentActionResult.clear();
+	preActionDialogFinished = false;
+	animationFinished = false;
+	postActionDialogFinished = false;
+	escaped = false;
+	executionState = ExecutionState::Idle;
 }
 
 void TurnExecutionSystem::startPreActionDialog(const CombatAction &action)
@@ -137,6 +155,14 @@ void TurnExecutionSystem::executeCurrentAction(SystemContext &context)
 
 	currentActionResult = executor.execute(action, ExecutionMode::Execute);
 
+	for (const auto &result : currentActionResult) {
+		if (const auto *fleeResult = std::get_if<FleeEffectResult>(&result)) {
+			if (fleeResult->fleeOutcome == FleeOutcome::Fled) {
+				escaped = true;
+			}
+		}
+	}
+
 	const auto &partyMembers = battleState.turnOrderState.playerPartyEntities;
 	const auto &enemies = battleState.turnOrderState.enemyEntities;
 	std::vector<Entity> combatants;
@@ -151,12 +177,7 @@ void TurnExecutionSystem::executeCurrentAction(SystemContext &context)
 
 void TurnExecutionSystem::finishTurn(const SystemContext &context)
 {
-	battleState.roundActionsState.roundActions.clear();
-	currentActionIndex = 0;
-	preActionDialogFinished = false;
-	animationFinished = false;
-	postActionDialogFinished = false;
-	executionState = ExecutionState::Idle;
+	Reset();
 
 	const auto &turnOrder = battleState.turnOrderState;
 	battleState.turnOrderState.currentActorIndex =
@@ -166,14 +187,27 @@ void TurnExecutionSystem::finishTurn(const SystemContext &context)
 	battleMessageBus.Publish(PlayerTurnStarted{});
 }
 
-void TurnExecutionSystem::finishBattle(const BattleOutcome &outcome) const
+void TurnExecutionSystem::finishBattle(const BattleOutcome &outcome)
 {
-	if (outcome == BattleOutcome::Ongoing) {
+	Reset();
+
+	switch (outcome) {
+	case BattleOutcome::Ongoing: {
 		return;
 	}
-
-	battleState.battlePhaseState.currentPhase =
-	    outcome == BattleOutcome::Victory ? BattlePhase::WonBattle : BattlePhase::LostBattle;
+	case BattleOutcome::Victory: {
+		battleState.battlePhaseState.currentPhase = BattlePhase::WonBattle;
+		break;
+	}
+	case BattleOutcome::Defeat: {
+		battleState.battlePhaseState.currentPhase = BattlePhase::LostBattle;
+		break;
+	}
+	case BattleOutcome::Escaped: {
+		battleState.battlePhaseState.currentPhase = BattlePhase::Fled;
+		break;
+	}
+	}
 
 	battleState.roundActionsState.roundActions.clear();
 	battleMessageBus.Publish(ShowBattleOutcomeDialogRequest{outcome});

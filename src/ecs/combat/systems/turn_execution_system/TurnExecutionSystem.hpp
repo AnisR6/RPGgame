@@ -24,6 +24,7 @@ class TurnExecutionSystem : public ISystem {
 	ExecutionState executionState = ExecutionState::Idle;
 	bool preActionDialogFinished = false;
 	bool postActionDialogFinished = false;
+	bool escaped = false;
 	bool animationFinished = false;
 	std::size_t currentActionIndex = 0;
 	ActionResult currentActionResult;
@@ -37,10 +38,11 @@ class TurnExecutionSystem : public ISystem {
 	void executeCurrentAction(SystemContext &context);
 
 	void finishTurn(const SystemContext &context);
-	void finishBattle(const BattleOutcome &outcome) const;
+	void finishBattle(const BattleOutcome &outcome);
 
   public:
 	TurnExecutionSystem(BattleState &battleState, BattleMessageBus &messageBus, CombatActionExecutor &executor);
 	void Update(SystemContext &context, float deltaTime) override;
+	void Reset() override;
 };
 } // namespace Engine::ECS

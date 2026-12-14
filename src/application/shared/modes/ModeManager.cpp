@@ -2,54 +2,61 @@
 
 #include <stdexcept>
 
-void ModeManager::RegisterMode(Mode mode, IMode& implementation) {
-    const auto [iterator, inserted] = modes.emplace(mode, &implementation);
+void ModeManager::RegisterMode(Mode mode, IMode &implementation)
+{
+	const auto [iterator, inserted] = modes.emplace(mode, &implementation);
 
-    if (!inserted) {
-        throw std::invalid_argument("ModeManager: Mode is already registered.");
-    }
+	if (!inserted) {
+		throw std::invalid_argument("ModeManager: Mode is already registered.");
+	}
 }
 
-void ModeManager::SetMode(Mode mode) {
-    const auto iterator = modes.find(mode);
+void ModeManager::SetMode(const Mode mode)
+{
+	const auto iterator = modes.find(mode);
 
-    if (iterator == modes.end()) {
-        throw std::invalid_argument("ModeManager: Mode is not registered.");
-    }
+	if (iterator == modes.end()) {
+		throw std::invalid_argument("ModeManager: Mode is not registered.");
+	}
 
-    if (active == iterator->second) {
-        return;
-    }
+	if (active == iterator->second) {
+		return;
+	}
 
-    if (active != nullptr) {
-        active->OnExit();
-    }
+	if (active != nullptr) {
+		active->OnExit();
+	}
 
-    active = iterator->second;
-    activeMode = mode;
-    active->OnEnter();
+	active = iterator->second;
+	activeMode = mode;
+	active->OnEnter();
 }
 
-ModeManager::Mode ModeManager::GetActiveMode() const noexcept {
-    return activeMode;
+ModeManager::Mode ModeManager::GetActiveMode() const noexcept
+{
+	return activeMode;
 }
 
-bool ModeManager::IsActive(Mode mode) const noexcept {
-    return active != nullptr && activeMode == mode;
+bool ModeManager::IsActive(const Mode mode) const noexcept
+{
+	return active != nullptr && activeMode == mode;
 }
 
-bool ModeManager::HandleEvent(const sf::Event& event) {
-    return active != nullptr && active->HandleEvent(event);
+bool ModeManager::HandleEvent(const sf::Event &event)
+{
+	return active != nullptr && active->HandleEvent(event);
 }
 
-void ModeManager::Update(float deltaTime) {
-    if (active != nullptr) {
-        active->Update(deltaTime);
-    }
+void ModeManager::Update(const float deltaTime) const
+{
+	if (active != nullptr) {
+		active->Update(deltaTime);
+	}
 }
 
-void ModeManager::Render(sf::RenderWindow& window) {
-    if (active != nullptr) {
-        active->Render(window);
-    }
+void ModeManager::Render(sf::RenderWindow &window) const
+{
+	if (active != nullptr) {
+		active->Render(window);
+	}
 }
