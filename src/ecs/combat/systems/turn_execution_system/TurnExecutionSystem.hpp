@@ -43,5 +43,6 @@ class TurnExecutionSystem : public ISystem {
   public:
 	TurnExecutionSystem(BattleState &battleState, BattleMessageBus &messageBus, CombatActionExecutor &executor);
 	void Update(SystemContext &context, float deltaTime) override;
+	void Reset() override;
 };
 } // namespace Engine::ECS

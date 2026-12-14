@@ -22,6 +22,7 @@ class BattleMode : public IMode {
   private:
 	void SubscribeToEvents();
 	void RegisterSystems();
+	void ResetSystems();
 
 	void StartBattle();
 	void EndBattle();

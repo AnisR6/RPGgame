@@ -37,6 +37,11 @@ void BattleExitSystem::Update(SystemContext &context, float deltaTime)
 	}
 }
 
+void BattleExitSystem::Reset()
+{
+	outcomeDialogFinished = false;
+}
+
 void BattleExitSystem::HandleWon()
 {
 	// TODO: receiving XP and item drops, showing level up dialog

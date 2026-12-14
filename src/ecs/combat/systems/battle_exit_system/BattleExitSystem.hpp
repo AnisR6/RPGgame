@@ -17,5 +17,6 @@ class BattleExitSystem : public ISystem {
   public:
 	BattleExitSystem(BattleState &battleState, BattleMessageBus &battleMessageBus);
 	void Update(SystemContext &context, float deltaTime) override;
+	void Reset() override;
 };
 } // namespace Engine::ECS

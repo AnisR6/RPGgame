@@ -8,8 +8,6 @@
 #include "ecs/combat/systems/enemy_ai_system/EnemyAISystem.hpp"
 #include "ecs/combat/systems/turn_execution_system/TurnExecutionSystem.hpp"
 #include "presentation/shared/rendering/Renderer.hpp"
-
-#include <iostream>
 #include <utility>
 using Engine::ECS::Entity;
 
@@ -57,6 +55,11 @@ void BattleMode::RegisterSystems()
 	systemManager.RegisterSystem<Engine::ECS::BattleExitSystem>(battleState, messageBus);
 }
 
+void BattleMode::ResetSystems()
+{
+	systemManager.Reset();
+}
+
 void BattleMode::Update(const float deltaTime)
 {
 	world.UpdateSystems(systemManager, deltaTime);
@@ -64,6 +67,7 @@ void BattleMode::Update(const float deltaTime)
 
 void BattleMode::StartBattle()
 {
+	ResetSystems();
 	std::vector<Entity> playerPartyMembers;
 	std::vector<Entity> enemies;
 	Engine::Debug::Combat::CreateParties(world, playerPartyMembers, enemies);
@@ -76,12 +80,13 @@ void BattleMode::StartBattle()
 
 void BattleMode::EndBattle()
 {
-	for (auto enemyEntity : battleState.turnOrderState.enemyEntities) {
+	for (const auto enemyEntity : battleState.turnOrderState.enemyEntities) {
 		if (!world.DestroyEntity(enemyEntity)) {
 			throw std::logic_error("Enemy Entity could not be destroyed.");
 		}
 	}
 	battleState = {};
+	ResetSystems();
 }
 
 void BattleMode::HandleBattleInfoRequest() const

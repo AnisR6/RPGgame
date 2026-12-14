@@ -3,7 +3,6 @@
 #include "ecs/combat/systems/DeathRules.hpp"
 #include "ecs/combat/systems/TurnOrder.hpp"
 #include "ecs/combat/systems/target_resolver/TargetResolver.hpp"
-#include "ecs/shared/components/NameComponent.hpp"
 
 namespace Engine::ECS {
 
@@ -81,6 +80,18 @@ void TurnExecutionSystem::Update(SystemContext &context, float deltaTime)
 		startNextAction(context);
 	}
 	}
+}
+
+void TurnExecutionSystem::Reset()
+{
+	battleState.roundActionsState.roundActions.clear();
+	currentActionIndex = 0;
+	currentActionResult.clear();
+	preActionDialogFinished = false;
+	animationFinished = false;
+	postActionDialogFinished = false;
+	escaped = false;
+	executionState = ExecutionState::Idle;
 }
 
 void TurnExecutionSystem::startPreActionDialog(const CombatAction &action)
@@ -166,12 +177,7 @@ void TurnExecutionSystem::executeCurrentAction(SystemContext &context)
 
 void TurnExecutionSystem::finishTurn(const SystemContext &context)
 {
-	battleState.roundActionsState.roundActions.clear();
-	currentActionIndex = 0;
-	preActionDialogFinished = false;
-	animationFinished = false;
-	postActionDialogFinished = false;
-	executionState = ExecutionState::Idle;
+	Reset();
 
 	const auto &turnOrder = battleState.turnOrderState;
 	battleState.turnOrderState.currentActorIndex =
@@ -183,7 +189,7 @@ void TurnExecutionSystem::finishTurn(const SystemContext &context)
 
 void TurnExecutionSystem::finishBattle(const BattleOutcome &outcome)
 {
-	executionState = ExecutionState::Idle;
+	Reset();
 
 	switch (outcome) {
 	case BattleOutcome::Ongoing: {
