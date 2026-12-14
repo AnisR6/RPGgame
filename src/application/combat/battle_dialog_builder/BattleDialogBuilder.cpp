@@ -1,5 +1,6 @@
 #include "BattleDialogBuilder.hpp"
 
+#include "ecs/combat/components/FleeComponent.hpp"
 #include "ecs/combat/components/SpellComponent.hpp"
 #include "ecs/shared/components/NameComponent.hpp"
 
@@ -42,11 +43,23 @@ std::vector<std::string> buildEffectDialog(const Engine::ECS::World &world, cons
 {
 	return {};
 }
+std::vector<std::string> buildEffectDialog(const Engine::ECS::World &world, const FleeEffectResult &effectResult)
+{
+	if (effectResult.fleeOutcome == FleeOutcome::Fled) {
+		return {"Managed to flee from Battle!"};
+	}
+	return {"The party was not able to flee from the battle."};
+}
 } // namespace
 
 std::string buildPreActionDialog(const Engine::ECS::World &world, const CombatAction &combatAction)
 {
 	auto &actorName = world.GetComponent<NameComponent>(combatAction.actorEntity).name;
+
+	if (world.HasComponent<FleeComponent>(combatAction.actionEntity)) {
+		return actorName + " tries to flee.";
+	}
+
 	const auto &actionName = world.GetComponent<NameComponent>(combatAction.actionEntity).name;
 	const auto actionVerb = world.HasComponent<SpellComponent>(combatAction.actionEntity) ? "casts" : "uses";
 

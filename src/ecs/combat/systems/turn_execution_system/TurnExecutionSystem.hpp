@@ -24,6 +24,7 @@ class TurnExecutionSystem : public ISystem {
 	ExecutionState executionState = ExecutionState::Idle;
 	bool preActionDialogFinished = false;
 	bool postActionDialogFinished = false;
+	bool escaped = false;
 	bool animationFinished = false;
 	std::size_t currentActionIndex = 0;
 	ActionResult currentActionResult;

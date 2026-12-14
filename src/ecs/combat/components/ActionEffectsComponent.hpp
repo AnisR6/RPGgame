@@ -18,7 +18,9 @@ struct CostMPEffect {
 	int mpCost;
 };
 
-using ActionEffect = std::variant<DamageEffect, HealingEffect, CostMPEffect>;
+struct FleeEffect {};
+
+using ActionEffect = std::variant<DamageEffect, HealingEffect, CostMPEffect, FleeEffect>;
 
 struct ActionEffectsComponent {
 	std::vector<ActionEffect> actionEffects;

@@ -17,6 +17,8 @@ struct HealingOutcome {
 	int targetMaxHP{};
 };
 
+enum class FleeOutcome { Fled, CouldNotFlee };
+
 struct DamageEffectResult {
 	std::vector<DamageOutcome> outcomes;
 };
@@ -30,6 +32,10 @@ struct CostMPEffectResult {
 	int actorMaxMP;
 };
 
-using EffectResult = std::variant<DamageEffectResult, HealingEffectResult, CostMPEffectResult>;
+struct FleeEffectResult {
+	FleeOutcome fleeOutcome;
+};
+
+using EffectResult = std::variant<DamageEffectResult, HealingEffectResult, CostMPEffectResult, FleeEffectResult>;
 
 using ActionResult = std::vector<EffectResult>;

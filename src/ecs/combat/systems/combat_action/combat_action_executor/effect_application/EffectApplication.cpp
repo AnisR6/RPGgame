@@ -48,6 +48,12 @@ namespace {
 	actorStats.currMP = std::max(0, actorStats.currMP - effect.mpCost);
 	return CostMPEffectResult{.consumedMP = previousMP - actorStats.currMP, .actorMaxMP = actorStats.maxHP};
 }
+
+EffectResult applyEffect(const FleeEffect &, const StatsContext &)
+{
+	// TODO: likelihood of successful fleeing depends on stats / level
+	return FleeEffectResult{FleeOutcome::Fled};
+}
 } // namespace
 
 ActionResult applyEffects(const ActionEffectsComponent &actionEffectsComponent, const StatsContext &statsContext)
