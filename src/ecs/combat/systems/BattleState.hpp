@@ -3,7 +3,7 @@
 
 #include <vector>
 
-enum class BattlePhase { PlayerTurn, EnemyAITurn, ExecuteTurn, WonBattle, LostBattle };
+enum class BattlePhase { PlayerTurn, EnemyAITurn, ExecuteTurn, WonBattle, LostBattle, Fled };
 
 struct BattlePhaseState {
 	BattlePhase currentPhase = BattlePhase::PlayerTurn;

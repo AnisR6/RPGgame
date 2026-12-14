@@ -15,6 +15,8 @@ struct BattleInfoResponse {
 	std::size_t currentActorIndex;
 };
 
+struct BattleExitRequest {};
+
 struct CombatActionRequest {
 	CombatAction combatAction;
 };
@@ -46,7 +48,7 @@ struct PlayBattleAnimationFinished {};
 struct PlayerTurnStarted {};
 
 using BattleMessage =
-    std::variant<BattleInfoRequest, BattleInfoResponse, CombatActionRequest, ShowPreActionDialogRequest,
-                 ShowPostActionDialogRequest, ShowPreActionDialogFinished, ShowPostActionDialogFinished,
-                 ShowBattleOutcomeDialogRequest, ShowBattleOutcomeDialogFinished, PlayBattleAnimationRequest,
-                 PlayBattleAnimationFinished, PlayerTurnStarted>;
+    std::variant<BattleInfoRequest, BattleInfoResponse, BattleExitRequest, CombatActionRequest,
+                 ShowPreActionDialogRequest, ShowPostActionDialogRequest, ShowPreActionDialogFinished,
+                 ShowPostActionDialogFinished, ShowBattleOutcomeDialogRequest, ShowBattleOutcomeDialogFinished,
+                 PlayBattleAnimationRequest, PlayBattleAnimationFinished, PlayerTurnStarted>;

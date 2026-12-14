@@ -23,8 +23,7 @@ void EnemyAISystem::Update(SystemContext &context, float)
 		const ActionSelectionContext actionSelectionContext{
 		    .battleState = battleState, .knownActionsComponent = knownActions, .enemyAiComponent = ai, .actor = actor};
 
-		const auto chosenAction =
-		    Engine::ECS::ActionSelection::chooseAction(context, actionSelectionContext, executor, rng);
+		const auto chosenAction = ActionSelection::chooseAction(context, actionSelectionContext, executor, rng);
 
 		battleState.roundActionsState.roundActions.push_back(chosenAction);
 	});

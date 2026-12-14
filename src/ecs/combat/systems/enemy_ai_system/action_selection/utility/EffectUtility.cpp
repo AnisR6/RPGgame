@@ -68,6 +68,11 @@ float valuateConcreteEffectResult(const CostMPEffectResult &effectResult, const 
 	const float value = static_cast<float>(effectResult.consumedMP) / static_cast<float>(effectResult.actorMaxMP);
 	return -value * baseCostFactor * weights.resourceCost;
 }
+
+float valuateConcreteEffectResult(const FleeEffectResult &, const UtilityWeights &)
+{
+	return 0.f;
+}
 } // namespace
 
 float valuateEffectResult(const EffectResult &effectResult, const EnemyAIProfile &profile)

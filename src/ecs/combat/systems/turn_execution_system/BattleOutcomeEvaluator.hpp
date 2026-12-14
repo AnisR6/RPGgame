@@ -3,7 +3,6 @@
 #include "ecs/combat/systems/BattleState.hpp"
 #include "ecs/core/systems/SystemContext.hpp"
 
-// TODO: implement Escaped outcome for Flee
 enum class BattleOutcome { Ongoing, Victory, Defeat, Escaped };
 
 class BattleOutcomeEvaluator {
