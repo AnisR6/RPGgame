@@ -23,7 +23,7 @@ class BattleMode : public IMode {
 	void RegisterSystems();
 
 	void StartBattle();
-	void EndBattle() const;
+	void EndBattle();
 
 	void HandleBattleInfoRequest() const;
 	void HandleCombatActionRequest(const CombatActionRequest &combatActionRequest);

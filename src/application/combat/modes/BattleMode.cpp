@@ -71,7 +71,15 @@ void BattleMode::StartBattle()
 	    .roundActionsState = {}};
 }
 
-void BattleMode::EndBattle() const {}
+void BattleMode::EndBattle()
+{
+	for (auto enemyEntity : battleState.turnOrderState.enemyEntities) {
+		if (!world.DestroyEntity(enemyEntity)) {
+			throw std::logic_error("Enemy Entity could not be destroyed.");
+		}
+	}
+	battleState = {};
+}
 
 void BattleMode::HandleBattleInfoRequest() const
 {
