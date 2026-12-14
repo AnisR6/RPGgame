@@ -45,13 +45,14 @@ void BattleMode::SubscribeToEvents()
 	messageBus.Subscribe<BattleInfoRequest>([this](const BattleInfoRequest &) { HandleBattleInfoRequest(); });
 	messageBus.Subscribe<CombatActionRequest>(
 	    [this](const CombatActionRequest &request) { HandleCombatActionRequest(request); });
+	messageBus.Subscribe<BattleExitRequest>([this](const BattleExitRequest &) { OnExit(); });
 }
 
 void BattleMode::RegisterSystems()
 {
 	systemManager.RegisterSystem<Engine::ECS::EnemyAISystem>(battleState, executor);
 	systemManager.RegisterSystem<Engine::ECS::TurnExecutionSystem>(battleState, messageBus, executor);
-	systemManager.RegisterSystem<Engine::ECS::BattleExitSystem>(battleState);
+	systemManager.RegisterSystem<Engine::ECS::BattleExitSystem>(battleState, messageBus);
 }
 
 void BattleMode::Update(const float deltaTime)
