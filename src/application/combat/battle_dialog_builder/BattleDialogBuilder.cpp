@@ -115,7 +115,6 @@ std::string buildBattleOutcomeDialog(const BattleOutcome &battleOutcome)
 		return "Your party has been defeated!";
 	}
 	case BattleOutcome::Escaped: {
-		// TODO: flee logic
 		return "The party escaped.";
 	}
 	}

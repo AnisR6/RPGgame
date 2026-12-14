@@ -3,6 +3,7 @@
 #include "ecs/combat/systems/DeathRules.hpp"
 #include "ecs/combat/systems/TurnOrder.hpp"
 #include "ecs/combat/systems/target_resolver/TargetResolver.hpp"
+#include "ecs/shared/components/NameComponent.hpp"
 
 namespace Engine::ECS {
 
@@ -180,17 +181,11 @@ void TurnExecutionSystem::finishTurn(const SystemContext &context)
 	battleMessageBus.Publish(PlayerTurnStarted{});
 }
 
-void TurnExecutionSystem::finishBattle(const BattleOutcome &outcome) const
+void TurnExecutionSystem::finishBattle(const BattleOutcome &outcome)
 {
-	if (outcome == BattleOutcome::Ongoing) {
-		return;
-	}
-
-	battleState.battlePhaseState.currentPhase =
-	    outcome == BattleOutcome::Victory ? BattlePhase::WonBattle : BattlePhase::LostBattle;
+	executionState = ExecutionState::Idle;
 
 	switch (outcome) {
-
 	case BattleOutcome::Ongoing: {
 		return;
 	}
