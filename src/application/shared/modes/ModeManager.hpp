@@ -19,8 +19,8 @@ class ModeManager {
         [[nodiscard]] bool IsActive(Mode mode) const noexcept;
 
         bool HandleEvent(const sf::Event& event);
-        void Update(float deltaTime);
-        void Render(sf::RenderWindow& window);
+        void Update(float deltaTime) const;
+        void Render(sf::RenderWindow& window) const;
 
     private:
         std::unordered_map<Mode, IMode*> modes;

@@ -1,5 +1,4 @@
 #pragma once
-
 #include "application/combat/bus/BattleMessageBus.hpp"
 #include "application/combat/controllers/BattleController.hpp"
 #include "application/shared/modes/IMode.hpp"
@@ -8,10 +7,7 @@
 #include "ecs/core/systems/SystemManager.hpp"
 #include "ecs/core/world/World.hpp"
 #include "presentation/combat/screens/BattleScreen.hpp"
-
-#include <vector>
-
-class Renderer;
+#include "presentation/shared/rendering/Renderer.hpp"
 
 class BattleMode : public IMode {
   public:

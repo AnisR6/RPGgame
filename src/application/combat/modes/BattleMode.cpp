@@ -4,6 +4,7 @@
 #include "ecs/combat/prefabs/CombatSkill.hpp"
 #include "ecs/combat/prefabs/Enemy.hpp"
 #include "ecs/combat/systems/TurnOrder.hpp"
+#include "ecs/combat/systems/battle_exit_system/BattleExitSystem.hpp"
 #include "ecs/combat/systems/enemy_ai_system/EnemyAISystem.hpp"
 #include "ecs/combat/systems/turn_execution_system/TurnExecutionSystem.hpp"
 #include "presentation/shared/rendering/Renderer.hpp"
@@ -50,6 +51,7 @@ void BattleMode::RegisterSystems()
 {
 	systemManager.RegisterSystem<Engine::ECS::EnemyAISystem>(battleState, executor);
 	systemManager.RegisterSystem<Engine::ECS::TurnExecutionSystem>(battleState, messageBus, executor);
+	systemManager.RegisterSystem<Engine::ECS::BattleExitSystem>(battleState);
 }
 
 void BattleMode::Update(const float deltaTime)
