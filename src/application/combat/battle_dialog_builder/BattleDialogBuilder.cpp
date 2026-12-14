@@ -103,6 +103,7 @@ std::string buildBattleOutcomeDialog(const BattleOutcome &battleOutcome)
 	}
 	case BattleOutcome::Escaped: {
 		// TODO: flee logic
+		return "The party escaped.";
 	}
 	}
 

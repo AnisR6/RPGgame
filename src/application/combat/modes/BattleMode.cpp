@@ -9,11 +9,13 @@
 #include "ecs/combat/systems/turn_execution_system/TurnExecutionSystem.hpp"
 #include "presentation/shared/rendering/Renderer.hpp"
 
+#include <iostream>
 #include <utility>
 using Engine::ECS::Entity;
 
-BattleMode::BattleMode(Engine::ECS::World &world, Renderer &renderer)
-    : world(world), renderer(renderer), executor(world), controller(messageBus, screen, world)
+BattleMode::BattleMode(Engine::ECS::World &world, Renderer &renderer, BattleModeCallbacks battleModeCallbacks)
+    : world(world), renderer(renderer), battleModeCallbacks(std::move(battleModeCallbacks)), executor(world),
+      controller(messageBus, screen, world)
 {
 	SubscribeToEvents();
 	RegisterSystems();
@@ -45,7 +47,7 @@ void BattleMode::SubscribeToEvents()
 	messageBus.Subscribe<BattleInfoRequest>([this](const BattleInfoRequest &) { HandleBattleInfoRequest(); });
 	messageBus.Subscribe<CombatActionRequest>(
 	    [this](const CombatActionRequest &request) { HandleCombatActionRequest(request); });
-	messageBus.Subscribe<BattleExitRequest>([this](const BattleExitRequest &) { OnExit(); });
+	messageBus.Subscribe<BattleExitRequest>([this](const BattleExitRequest &) { battleModeCallbacks.onBattleEnd(); });
 }
 
 void BattleMode::RegisterSystems()

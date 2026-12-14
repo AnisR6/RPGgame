@@ -8,6 +8,7 @@ class BattleExitSystem : public ISystem {
   private:
 	BattleState &battleState;
 	BattleMessageBus &battleMessageBus;
+	bool outcomeDialogFinished = false;
 
 	void HandleWon();
 	void HandleLost();
